@@ -1,0 +1,14 @@
+{
+  "note": "Fictional data for checking the pipeline. Scores here say nothing about real forecasting skill.",
+  "news": [
+    {"date": "2030-01-02", "text": "Two towns report progress on a shared bridge."},
+    {"date": "2030-01-20", "text": "A dispute over the ferry contract begins."},
+    {"date": "2030-02-10", "text": "The ferry operator warns of another delay."},
+    {"date": "2030-03-05", "text": "Residents support the new market plan."}
+  ],
+  "questions": [
+    {"id": "bridge", "text": "Will the bridge deal be signed by 15 January?", "asked": "2030-01-05", "resolved": "2030-01-15", "outcome": 1},
+    {"id": "ferry", "text": "Will the ferry reopen by the end of February?", "asked": "2030-02-15", "resolved": "2030-02-28", "outcome": 0},
+    {"id": "market", "text": "Will the market open by the end of March?", "asked": "2030-03-10", "resolved": "2030-03-31", "outcome": 1}
+  ]
+}
