@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tomorrow-mirror"
+version = "0.1.0"
+description = "A world model of real events that can be backtested: forecast from a past day, score against what happened."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = []  # replay, scoring and the role agents need only the standard library
+
+[project.optional-dependencies]
+model = ["torch>=2.6", "transformers>=5.2", "peft>=0.17", "accelerate>=1.0"]
+
+[tool.setuptools]
+packages = ["mirror"]
+
+[tool.setuptools.package-data]
+mirror = ["weights.json"]

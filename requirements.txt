@@ -1,0 +1,5 @@
+# Needed to run or train the world model. Replaying, scoring and the web demo need only Python 3.10+.
+torch>=2.6
+transformers>=5.2
+peft>=0.17
+accelerate>=1.0

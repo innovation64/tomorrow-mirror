@@ -1,0 +1,177 @@
+{
+ "questions": 779,
+ "asked": [
+  "2026-07-09",
+  "2026-12-01"
+ ],
+ "dates": 10,
+ "yes_rate": 0.399,
+ "with_news": 82,
+ "failed_agent_answers": 0,
+ "market_questions": {
+  "always 50%": {
+   "brier": 0.25
+  },
+  "past yes rate": {
+   "brier": 0.28
+  },
+  "untuned base model": {
+   "brier": 0.3037
+  },
+  "world model": {
+   "brier": 0.2396,
+   "seeds": [
+    0.2391,
+    0.2419,
+    0.2377
+   ]
+  },
+  "world model, no news": {
+   "brier": 0.2404,
+   "seeds": [
+    0.2397,
+    0.2427,
+    0.2388
+   ]
+  },
+  "historian, round 1": {
+   "brier": 0.3155
+  },
+  "insider, round 1": {
+   "brier": 0.2924
+  },
+  "newsreader, round 1": {
+   "brier": 0.2746
+  },
+  "sceptic, round 1": {
+   "brier": 0.2813
+  },
+  "historian, round 2": {
+   "brier": 0.2948
+  },
+  "insider, round 2": {
+   "brier": 0.3095
+  },
+  "newsreader, round 2": {
+   "brier": 0.2886
+  },
+  "sceptic, round 2": {
+   "brier": 0.2917
+  },
+  "agents, equal weights": {
+   "brier": 0.2749
+  },
+  "crowd, equal weights": {
+   "brier": 0.2547,
+   "seeds": [
+    0.2551,
+    0.2551,
+    0.254
+   ]
+  },
+  "crowd": {
+   "brier": 0.2473,
+   "seeds": [
+    0.2475,
+    0.2517,
+    0.2428
+   ]
+  },
+  "market price": {
+   "brier": 0.1359
+  }
+ },
+ "differences": {
+  "world model - untuned base": {
+   "difference": -0.0641,
+   "low": -0.0831,
+   "high": -0.0408
+  },
+  "world model - always 50%": {
+   "difference": -0.0104,
+   "low": -0.0365,
+   "high": 0.0124
+  },
+  "world model - past yes rate": {
+   "difference": -0.0404,
+   "low": -0.0599,
+   "high": -0.0238
+  },
+  "world model - without news": {
+   "difference": -0.0008,
+   "low": -0.0049,
+   "high": 0.0016
+  },
+  "crowd - world model": {
+   "difference": 0.0077,
+   "low": -0.0071,
+   "high": 0.027
+  },
+  "crowd - equal weights": {
+   "difference": -0.0074,
+   "low": -0.022,
+   "high": 0.0113
+  },
+  "crowd - always 50%": {
+   "difference": -0.0027,
+   "low": -0.037,
+   "high": 0.0243
+  },
+  "crowd - market price": {
+   "difference": 0.1115,
+   "low": 0.0782,
+   "high": 0.1367
+  }
+ },
+ "with news, on questions that have news": {
+  "difference": -0.0076,
+  "low": -0.049,
+  "high": 0.0122
+ },
+ "statistics_questions": {
+  "questions": 2626,
+  "always 50%": 0.25,
+  "past yes rate": 0.2307,
+  "untuned base model": 0.2701,
+  "world model": {
+   "brier": 0.20496348511551155,
+   "seeds": [
+    0.2066,
+    0.2054,
+    0.2028
+   ]
+  },
+  "world model - past yes rate": {
+   "difference": -0.0258,
+   "low": -0.0464,
+   "high": -0.0072
+  }
+ },
+ "by_source": {
+  "infer": {
+   "questions": 1,
+   "world model": 0.3286,
+   "market price": 0.6395
+  },
+  "manifold": {
+   "questions": 68,
+   "world model": 0.2468,
+   "market price": 0.0919
+  },
+  "metaculus": {
+   "questions": 84,
+   "world model": 0.1704,
+   "market price": 0.1441
+  },
+  "polymarket": {
+   "questions": 383,
+   "world model": 0.236,
+   "market price": 0.1414
+  },
+  "kalshi": {
+   "questions": 243,
+   "world model": 0.2667,
+   "market price": 0.1346
+  }
+ }
+}
