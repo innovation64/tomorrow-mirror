@@ -147,6 +147,10 @@ python3 scripts/evaluate.py
 - An agent's reasons are text written by a model. We check that the news it cites exists, not that the reasons are what drove its number.
 - This is a research prototype. Do not use it to trade, bet or make decisions that affect people.
 
+## Paper
+
+A paper about this work will be made public on arXiv. The link will be added here when it is out.
+
 ## Contributing
 
 New roles, news sources and languages are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Built for the Hackbridge × neXus AI Hackathon 2027, World Model track.

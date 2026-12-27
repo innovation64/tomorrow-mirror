@@ -119,6 +119,10 @@ python3 scripts/evaluate.py
 - 智能体的理由是模型写出来的文字。我们能检查它引用的新闻确实存在，不能证明它的概率真是这样算出来的。
 - 这是研究原型，请不要用它交易、下注，或做影响他人的决定。
 
+## 论文
+
+相关论文之后会在 arXiv 公开，届时在这里附上链接。
+
 ## 参与
 
 欢迎新增角色、新闻来源和语言，见 [CONTRIBUTING.md](CONTRIBUTING.md)。本项目为 Hackbridge × neXus AI Hackathon 2027 世界模型赛道而做。
