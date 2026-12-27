@@ -8,7 +8,7 @@ import os
 from .agents import Forecast
 from .prompts import world_model_messages
 
-BASE = "Qwen/Qwen3.5-4B"
+BASE = "Qwen/Qwen3.8-27B"
 
 
 def device():

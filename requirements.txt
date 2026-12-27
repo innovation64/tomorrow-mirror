@@ -3,3 +3,6 @@ torch>=2.6
 transformers>=5.2
 peft>=0.17
 accelerate>=1.0
+# Optional, NVIDIA only: makes training much faster.
+# fla-core==0.6.2
+# flash-linear-attention==0.6.2

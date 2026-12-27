@@ -2,7 +2,7 @@
 
     MIRROR_API=... python3 scripts/build_demo.py
 
-The questions are the test market questions that have at least two related news items, those with the most news
+The questions are the test market questions that have related news, those with the most news
 first and further questions about the same news last. Results play no part in the choice or the order. Chinese text
 is machine translated by the model behind MIRROR_API; zh_fixes.json holds corrections made by hand.
 """
@@ -19,7 +19,7 @@ from mirror.roles import complete  # noqa: E402
 
 NAMES = {  # rows of the results chart: name in summary.json -> label
     "always 50%": ("Always say 50%", "永远猜 50%", ""),
-    "untuned base model": ("Qwen3.5-4B, untuned", "未训练的 Qwen3.5-4B", ""),
+    "untuned base model": ("Qwen3.8-27B, untuned", "未训练的 Qwen3.8-27B", ""),
     "world model": ("World model", "世界模型", "ours"),
     "agents, equal weights": ("Role agents, averaged", "角色智能体平均", ""),
     "crowd": ("Whole crowd", "整个群体", "ours"),
@@ -82,7 +82,7 @@ def main():
     members = {"world model": world,
                **{n: {q["id"]: roles[q["id"]][n]["second"]["probability"] for q in market} for n in names}}
     crowd = {r["id"]: r["crowd"] for r in replay(market, members)}
-    able = [q for q in market if len(q["news"]) >= 2]
+    able = [q for q in market if q["news"]]
 
     def card(q):
         said = {n: {"first": a["first"]["probability"], "second": a["second"]["probability"],

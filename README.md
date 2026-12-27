@@ -20,42 +20,41 @@ Pick a past day. Show the model only what was known then. Ask what happens next.
 
 <p align="center"><img src="docs/images/hero.jpg" alt="Four people in a library at dusk look into a tall gold mirror that shows branching paths" width="100%"></p>
 
-<p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/"><img src="docs/images/demo.gif" alt="The web demo: read the news of 9 July 2026, set your forecast, see the agents' reasons, then the result and everyone's score" width="100%"></a></p>
+<p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/"><img src="docs/images/demo.gif" alt="The web demo: read the news of 29 October 2026, set your forecast, see the agents' reasons, then the result and everyone's score" width="100%"></a></p>
 
 Anyone can ask a language model about the future. The hard part is knowing whether to believe the answer. Tomorrow Mirror replays real questions from the day they were asked, with the news that was public that week, and keeps score.
 
 This repository has everything needed to do that:
 
-- **A world model with open weights.** Qwen3.5-4B tuned on 10,797 settled questions to give the probability of an event.
+- **A world model with open weights.** Qwen3.8-27B tuned on 10,797 settled questions to give the probability of an event.
 - **Four agents that argue.** A historian, an insider, a newsreader and a sceptic each give a chain of reasons, cite the news item behind each step, read each other, and revise.
 - **A crowd that learns whom to trust.** It weighs each forecaster by its record on questions already settled at that moment.
-- **A dataset.** 14,202 real questions with dated news, market prices and outcomes.
+- **A dataset.** 13,199 real questions with dated news, market prices and outcomes.
 - **A game.** Make your own forecast in the browser, then see how you did against the agents and the market.
 
 ## Results
 
-Average Brier score on questions the model had never seen, asked from July to December 2026. Lower is better.
+Average Brier score on questions the model had never seen, asked from 20 August to 1 December 2026. Lower is better.
 
-| Forecaster | 779 market questions | 2,626 statistics questions |
+| Forecaster | 518 market questions | 1,884 statistics questions |
 |---|---:|---:|
 | Always 50% | 0.250 | 0.250 |
-| How often such questions came true in the past | 0.280 | 0.231 |
-| Qwen3.5-4B before tuning | 0.304 | 0.270 |
-| Four role agents, averaged | 0.275 | not run |
-| Whole crowd: agents and world model | 0.247 | not run |
-| **World model (ours)** | **0.240** | **0.205** |
-| Market price | **0.136** | none |
+| How often such questions came true in the past | 0.312 | 0.232 |
+| Qwen3.8-27B before tuning | 0.323 | 0.254 |
+| Four role agents, averaged | 0.303 | not run |
+| Whole crowd: agents and world model | 0.264 | not run |
+| **World model (ours)** | **0.258** | **0.213** |
+| Market price | **0.145** | none |
 
 World model and crowd figures are averages over three training runs; the runs differ by less than 0.01. Brackets below are 95% intervals.
 
-**What works.** Tuning helps a lot: the score on market questions falls by 0.064 [0.041, 0.083]. On statistics questions, such as whether a stock or temperature will be higher by a date, the model beats the past rate by 0.026 [0.007, 0.046].
+**What works.** Tuning helps a lot: the score on market questions falls by 0.065 [0.043, 0.080]. On statistics questions, such as whether a stock or temperature will be higher by a date, the model beats the past rate by 0.019 [0.007, 0.035].
 
 **What does not work yet.**
-- On market questions the lead over always saying 50% is 0.010 [-0.012, 0.037], too small to be sure of. The market is far ahead.
+- On market questions the model does not beat always saying 50%: it is 0.008 worse [0.034 worse to 0.028 better]. The market is far ahead.
 - Each role agent alone scores worse than 50%, and reading each other made three of the four worse. Adding them to the crowd does not improve on the world model.
-- News made no measurable difference. Only 82 of the 779 market questions had any related news.
-
-**Being rerun.** In this first run the agents sometimes miscounted the days left before a deadline. The code now tells them the number. The agent and crowd figures above are from before that fix and will be replaced by the new run, better or worse.
+- News made no measurable difference. Only 36 of the 518 market questions had any related news.
+- A bigger base model is not enough. Our first version, built on a 4B model, scored 0.256 and 0.219 on these same questions: the 27B model is better on statistics and no better on markets.
 
 Closing the gap to the market price is the open challenge of this repository. Every forecast is in `results/`, so you can test an idea against these numbers with one command.
 
@@ -70,19 +69,19 @@ git clone https://github.com/innovation64/tomorrow-mirror && cd tomorrow-mirror
 python3 -m mirror replay examples/toy.json
 ```
 
-**Ask your own question.** The first run downloads the base model and the search model (about 10.5 GB together) and our weights (37 MB).
+**Ask your own question.** The first run downloads the base model and the search model (about 57 GB together) and our weights (139 MB).
 
 ```bash
 pip install -r requirements.txt
 python3 -m mirror ask "Will ... happen by 31 March 2027?" --closes 2027-03-31
 ```
 
-It fetches the past week's news, picks what is related, and prints a probability. An NVIDIA GPU with 12 GB or more is recommended. Without one it runs on the processor, much more slowly.
+It fetches the past week's news, picks what is related, and prints a probability. The model has 27 billion parameters, so plan for an NVIDIA GPU with 64 GB or more. The browser demo and the small example above need no GPU.
 
 **Add the agents.** They talk to any server with an OpenAI-style chat API:
 
 ```bash
-python3 -m sglang.launch_server --model-path Qwen/Qwen3.5-9B --port 8000 --reasoning-parser qwen3
+python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B --port 8000 --reasoning-parser qwen3
 export MIRROR_API=http://127.0.0.1:8000/v1
 python3 -m mirror ask "Will ... happen by 31 March 2027?" --closes 2027-03-31 --agents
 ```
@@ -114,20 +113,22 @@ print(model.probabilities([{
 Four rules keep the score honest:
 
 - News must be older than the question. Loading a file that breaks this is an error.
-- Test questions were asked from July 2026 on: four months after the base model came out, and after every training question had been settled.
+- Test questions were asked from 20 August 2026 on: after the base model came out, and after every training question had been settled. This is also why we do not use the newer Qwen4: it came out after the last test question was asked, so it may already know some of the answers.
 - No forecaster is ever shown a market price. During training, the world model's target on market questions is 30% the outcome and 70% the market price on the day of the question, because one outcome alone is a noisy lesson. On test questions the price is used only for comparison.
-- Settings were chosen on part of the training period. The test questions played no part in any choice. The world model ran on them once; the agents are being run a second time, for the reason given under Results.
+- Settings were chosen on part of the training period. An earlier version of this project used a smaller, older model and was scored on a test set that included these questions. We then moved to Qwen3.8 because it is newer and stronger, kept every training setting, and fixed the start date of the test set before scoring the new model.
 
 [Design notes](docs/design.md) (Chinese) go into more detail.
 
 ## Reproduce it
 
 ```bash
-python3 scripts/train_world_model.py --out weights/seed0 --seed 0 --balance --teacher 0.7 --epochs 1    # 15 minutes on one RTX 5090
+python3 scripts/train_world_model.py --out weights/seed0 --seed 0 --balance --teacher 0.7 --epochs 1    # 50 minutes on one H100
 python3 scripts/predict.py data/test.jsonl.gz results/world_seed0.json --adapter weights/seed0
 MIRROR_API=http://127.0.0.1:8000/v1 python3 scripts/run_roles.py data/test.jsonl.gz results/roles.jsonl
 python3 scripts/evaluate.py
 ```
+
+Training needs a GPU with 80 GB. Install the two optional packages named in `requirements.txt` first, or it will be several times slower; the first run then spends some minutes compiling.
 
 `evaluate.py` alone recomputes the results table from the forecasts saved in `results/`. To rebuild the dataset from its sources, see the notes at the top of `scripts/fetch_news.py` and `scripts/build_dataset.py`.
 
@@ -143,7 +144,7 @@ python3 scripts/evaluate.py
 ## Limits
 
 - It is far behind market prices, as the results show.
-- The test questions were asked on only 10 different days, so the intervals are rough.
+- The test questions were asked on only 7 different days, so the intervals are rough.
 - News covers major world events only. Most market questions have no related item.
 - It answers yes/no questions only.
 - An agent's reasons are text written by a model. We check that the news it cites exists, not that the reasons are what drove its number.
@@ -159,4 +160,4 @@ New roles, news sources and languages are welcome: see [CONTRIBUTING.md](CONTRIB
 
 ## Licence and thanks
 
-Code and model weights: [Apache 2.0](LICENSE). Data: [CC BY-SA 4.0](data/README.md#licence). Questions come from [ForecastBench](https://www.forecastbench.org) and news from [Wikipedia](https://en.wikipedia.org/wiki/Portal:Current_events). The base models are [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-9B). Illustrations were made with ChatGPT.
+Code and model weights: [Apache 2.0](LICENSE). Data: [CC BY-SA 4.0](data/README.md#licence). Questions come from [ForecastBench](https://www.forecastbench.org) and news from [Wikipedia](https://en.wikipedia.org/wiki/Portal:Current_events). The base model is [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B). Illustrations were made with ChatGPT.

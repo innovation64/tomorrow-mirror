@@ -2,7 +2,7 @@
 
 Works with any OpenAI-compatible endpoint (a local model server or a hosted API):
 
-    export MIRROR_API=http://127.0.0.1:8000/v1  MIRROR_MODEL=Qwen/Qwen3.5-9B  MIRROR_KEY=...
+    export MIRROR_API=http://127.0.0.1:8000/v1  MIRROR_MODEL=Qwen/Qwen3.8-27B  MIRROR_KEY=...
 """
 import datetime
 import json
@@ -41,7 +41,7 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["chain",
 
 def complete(messages, schema, seed=0, temperature=0.7, max_tokens=1200):
     """One chat call that returns text meant to match `schema`."""
-    body = {"model": os.environ.get("MIRROR_MODEL", "Qwen/Qwen3.5-9B"), "messages": messages,
+    body = {"model": os.environ.get("MIRROR_MODEL", "Qwen/Qwen3.8-27B"), "messages": messages,
             "temperature": temperature, "max_tokens": max_tokens, "seed": seed,
             "chat_template_kwargs": {"enable_thinking": False},
             "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}}}

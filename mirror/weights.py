@@ -5,7 +5,8 @@ import os
 import tarfile
 import urllib.request
 
-RELEASE = "https://github.com/innovation64/tomorrow-mirror/releases/download/v0.1.0/"
+VERSION = "v0.2.0"
+RELEASE = f"https://github.com/innovation64/tomorrow-mirror/releases/download/{VERSION}/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -13,7 +14,7 @@ def adapter(name="world-model-seed0"):
     """Path of an unpacked adapter. MIRROR_ADAPTER, when set, points at your own instead."""
     if os.environ.get("MIRROR_ADAPTER"):
         return os.environ["MIRROR_ADAPTER"]
-    home = os.path.join(os.path.expanduser("~"), ".cache", "tomorrow-mirror")
+    home = os.path.join(os.path.expanduser("~"), ".cache", "tomorrow-mirror", VERSION)
     folder = os.path.join(home, name)
     if os.path.exists(os.path.join(folder, "adapter_config.json")):
         return folder

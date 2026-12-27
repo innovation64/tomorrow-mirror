@@ -29,7 +29,7 @@ def main():
     a.add_argument("--lr", type=float, default=1e-4)
     a.add_argument("--rank", type=int, default=16)
     a.add_argument("--batch", type=int, default=16)
-    a.add_argument("--micro", type=int, default=8, help="rows per forward pass; 8 needs about 13 GB")
+    a.add_argument("--micro", type=int, default=8, help="rows per forward pass; lower it if memory runs out")
     a.add_argument("--market-weight", type=float, default=2.0)
     a.add_argument("--balance", action="store_true",
                    help="weigh Yes and No market questions equally; the share of Yes jumped in early 2026")

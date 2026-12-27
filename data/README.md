@@ -3,7 +3,7 @@
 | File | Rows | Market questions | Asked |
 |---|---|---|---|
 | `train.jsonl.gz` | 10,797 | 2,681 | 2024-07-12 to 2026-06-11, all settled before 2026-07-01 |
-| `test.jsonl.gz` | 3,405 | 779 | 2026-07-09 to 2026-12-01 |
+| `test.jsonl.gz` | 2,402 | 518 | 2026-08-20 to 2026-12-01 |
 
 One JSON object per line:
 
@@ -27,10 +27,10 @@ One JSON object per line:
 
 ## Know before you use it
 
-- **News is sparse.** Only 82 of the 779 test market questions have a related item. Wikipedia's page covers large world events, not sport fixtures or single companies.
-- **One source is new in the test set.** 243 of the 779 test market questions come from Kalshi, which has none in training.
+- **News is sparse.** Only 36 of the 518 test market questions have a related item. Wikipedia's page covers large world events, not sport fixtures or single companies.
+- **One source is new in the test set.** 243 of the 518 test market questions come from Kalshi, which has none in training.
 - **The share of Yes moved.** Among market questions it is 7 to 22% in every month up to January 2026 and mostly 27 to 46% after. Market prices moved with it, so the mix of questions changed, not the way they are settled.
-- Early training questions were asked before the base model was released, so the base model may have read about their outcomes. The test period starts four months after its release.
+- Early training questions were asked before the base model was released, so the base model may have read about their outcomes. Test questions were all asked after its release in mid-August 2026. The first version of this file started on 2026-07-09; when the project moved to a newer base model, questions asked before that model came out were dropped, before the new model had been scored on any of them.
 
 ## Licence
 
