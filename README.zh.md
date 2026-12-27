@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/hero.jpg" alt="黄昏的图书馆里，四个人望向一面金色的镜子，镜中有许多分岔的路" width="100%"></p>
+<p align="center"><img src="docs/images/logo.svg" alt="明日镜的标志：椭圆金镜里一条路分成两支，其中一支通向升起的太阳" width="130"></p>
 
 <h1 align="center">明日镜 Tomorrow Mirror</h1>
 
@@ -11,6 +11,8 @@
 <a href="data/README.md">数据</a> &nbsp;|&nbsp;
 <a href="README.md">English</a>
 </p>
+
+<p align="center"><img src="docs/images/hero.jpg" alt="黄昏的图书馆里，四个人望向一面金色的镜子，镜中有许多分岔的路" width="100%"></p>
 
 <p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/?lang=zh"><img src="docs/images/demo.gif" alt="网页演示：读 2026 年 7 月 9 日的新闻，给出预测，看智能体的理由，再看结果和各方得分" width="100%"></a></p>
 

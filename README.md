@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/hero.jpg" alt="Four people in a library at dusk look into a tall gold mirror that shows branching paths" width="100%"></p>
+<p align="center"><img src="docs/images/logo.svg" alt="Tomorrow Mirror logo: an oval gold mirror in which a path splits in two, one branch ending in a rising sun" width="130"></p>
 
 <h1 align="center">Tomorrow Mirror</h1>
 
@@ -17,6 +17,8 @@ Pick a past day. Show the model only what was known then. Ask what happens next.
 <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache--2.0-blue" alt="Code licence: Apache 2.0"></a>
 <a href="data/README.md"><img src="https://img.shields.io/badge/data-CC%20BY--SA%204.0-blue" alt="Data licence: CC BY-SA 4.0"></a>
 </p>
+
+<p align="center"><img src="docs/images/hero.jpg" alt="Four people in a library at dusk look into a tall gold mirror that shows branching paths" width="100%"></p>
 
 <p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/"><img src="docs/images/demo.gif" alt="The web demo: read the news of 9 July 2026, set your forecast, see the agents' reasons, then the result and everyone's score" width="100%"></a></p>
 
