@@ -7,8 +7,8 @@ Pick a past day. Show the model only what was known then. Ask what happens next.
 
 <p align="center">
 <a href="https://innovation64.github.io/tomorrow-mirror/">Play the demo</a> &nbsp;|&nbsp;
-<a href="https://github.com/innovation64/tomorrow-mirror/releases">Model weights</a> &nbsp;|&nbsp;
-<a href="data/README.md">Data</a> &nbsp;|&nbsp;
+<a href="https://modelscope.cn/models/innovation64/Tomorrow-Mirror-27B">Model on ModelScope</a> &nbsp;|&nbsp;
+<a href="https://modelscope.cn/datasets/innovation64/Tomorrow-Mirror">Dataset on ModelScope</a> &nbsp;|&nbsp;
 <a href="README.zh.md">中文</a>
 </p>
 
@@ -26,10 +26,10 @@ Anyone can ask a language model about the future. The hard part is knowing wheth
 
 This repository has everything needed to do that:
 
-- **A world model with open weights.** Qwen3.8-27B tuned on 10,797 settled questions to give the probability of an event.
+- **A world model with open weights.** [Tomorrow-Mirror-27B](MODEL_CARD.md) is Qwen3.8-27B tuned on 10,797 settled questions to give the probability of an event.
 - **Four agents that argue.** A historian, an insider, a newsreader and a sceptic each give a chain of reasons, cite the news item behind each step, read each other, and revise.
 - **A crowd that learns whom to trust.** It weighs each forecaster by its record on questions already settled at that moment.
-- **A dataset.** 13,199 real questions with dated news, market prices and outcomes.
+- **A dataset.** [Described here](data/README.md): 13,199 real questions with dated news, market prices and outcomes.
 - **A game.** Make your own forecast in the browser, then see how you did against the agents and the market.
 
 ## Results
@@ -60,7 +60,7 @@ Closing the gap to the market price is the open challenge of this repository. Ev
 
 ## Try it
 
-**In the browser.** [Open the demo](https://innovation64.github.io/tomorrow-mirror/). Nothing to install.
+**In the browser.** [Open the demo](https://innovation64.github.io/tomorrow-mirror/), or use the [second address](https://mirror.davenger.top/) if GitHub is slow for you. Nothing to install.
 
 **Replay a small example.** Needs only Python 3.10 or later.
 

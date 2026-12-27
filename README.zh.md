@@ -7,8 +7,8 @@
 
 <p align="center">
 <a href="https://innovation64.github.io/tomorrow-mirror/?lang=zh">玩一下演示</a> &nbsp;|&nbsp;
-<a href="https://github.com/innovation64/tomorrow-mirror/releases">模型权重</a> &nbsp;|&nbsp;
-<a href="data/README.md">数据</a> &nbsp;|&nbsp;
+<a href="https://modelscope.cn/models/innovation64/Tomorrow-Mirror-27B">模型（ModelScope）</a> &nbsp;|&nbsp;
+<a href="https://modelscope.cn/datasets/innovation64/Tomorrow-Mirror">数据集（ModelScope）</a> &nbsp;|&nbsp;
 <a href="README.md">English</a>
 </p>
 
@@ -20,10 +20,10 @@
 
 这个仓库里有：
 
-- **开放权重的世界模型。** 在 10,797 道已揭晓的题上训练 Qwen3.8-27B，直接给出事件发生的概率。
+- **开放权重的世界模型。** [Tomorrow-Mirror-27B](MODEL_CARD.md) 是在 10,797 道已揭晓的题上训练的 Qwen3.8-27B，直接给出事件发生的概率。
 - **四个会争论的智能体。** 历史学者、局内人、新闻记者、怀疑者各写一条因果链，每一步注明依据哪条新闻，读过彼此的理由后再修改判断。
 - **会看成绩的群体。** 按每个成员在当时已揭晓题目上的表现分配权重。
-- **一份数据集。** 13,199 道真实题目，带日期的新闻、市场价格和真实结果。
+- **一份数据集。** [说明在这里](data/README.md)：13,199 道真实题目，带日期的新闻、市场价格和真实结果。
 - **一个小游戏。** 在浏览器里先写下你的预测，再看看你和智能体、市场谁更准。
 
 ## 结果
@@ -54,7 +54,7 @@
 
 ## 怎么用
 
-**浏览器里玩。** [打开演示](https://innovation64.github.io/tomorrow-mirror/?lang=zh)，什么都不用装。
+**浏览器里玩。** [打开演示](https://innovation64.github.io/tomorrow-mirror/?lang=zh)，GitHub 打不开时用[国内地址](https://mirror.davenger.top/?lang=zh)，什么都不用装。
 
 **回放一个小例子。** 只需要 Python 3.10 以上。
 
