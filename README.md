@@ -7,8 +7,8 @@ Pick a past day. Show the model only what was known then. Ask what happens next.
 
 <p align="center">
 <a href="https://innovation64.github.io/tomorrow-mirror/">Play the demo</a> &nbsp;|&nbsp;
-<a href="https://modelscope.cn/models/innovation64/Tomorrow-Mirror-27B">Model on ModelScope</a> &nbsp;|&nbsp;
-<a href="https://modelscope.cn/datasets/innovation64/Tomorrow-Mirror">Dataset on ModelScope</a> &nbsp;|&nbsp;
+Model: <a href="https://huggingface.co/innovation64/Tomorrow-Mirror-27B">Hugging Face</a>, <a href="https://modelscope.cn/models/innovation64/Tomorrow-Mirror-27B">ModelScope</a> &nbsp;|&nbsp;
+Dataset: <a href="https://huggingface.co/datasets/innovation64/Tomorrow-Mirror">Hugging Face</a>, <a href="https://modelscope.cn/datasets/innovation64/Tomorrow-Mirror">ModelScope</a> &nbsp;|&nbsp;
 <a href="README.zh.md">中文</a>
 </p>
 

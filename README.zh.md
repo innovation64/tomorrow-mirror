@@ -7,8 +7,8 @@
 
 <p align="center">
 <a href="https://innovation64.github.io/tomorrow-mirror/?lang=zh">玩一下演示</a> &nbsp;|&nbsp;
-<a href="https://modelscope.cn/models/innovation64/Tomorrow-Mirror-27B">模型（ModelScope）</a> &nbsp;|&nbsp;
-<a href="https://modelscope.cn/datasets/innovation64/Tomorrow-Mirror">数据集（ModelScope）</a> &nbsp;|&nbsp;
+模型：<a href="https://huggingface.co/innovation64/Tomorrow-Mirror-27B">Hugging Face</a>、<a href="https://modelscope.cn/models/innovation64/Tomorrow-Mirror-27B">ModelScope</a> &nbsp;|&nbsp;
+数据集：<a href="https://huggingface.co/datasets/innovation64/Tomorrow-Mirror">Hugging Face</a>、<a href="https://modelscope.cn/datasets/innovation64/Tomorrow-Mirror">ModelScope</a> &nbsp;|&nbsp;
 <a href="README.md">English</a>
 </p>
 

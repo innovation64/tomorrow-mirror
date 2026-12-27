@@ -1,5 +1,7 @@
 # Data
 
+Also published on [Hugging Face](https://huggingface.co/datasets/innovation64/Tomorrow-Mirror) and [ModelScope](https://modelscope.cn/datasets/innovation64/Tomorrow-Mirror).
+
 | File | Rows | Market questions | Asked |
 |---|---|---|---|
 | `train.jsonl.gz` | 10,797 | 2,681 | 2024-07-12 to 2026-06-11, all settled before 2026-07-01 |
