@@ -132,6 +132,7 @@
   "questions": 1884,
   "always 50%": 0.25,
   "past yes rate": 0.2317,
+  "past yes rate, same kind": 0.2261,
   "untuned base model": 0.2543,
   "world model": {
    "brier": 0.21266960541224345,
@@ -145,6 +146,11 @@
    "difference": -0.0191,
    "low": -0.0349,
    "high": -0.0069
+  },
+  "world model - past yes rate, same kind": {
+   "difference": -0.0134,
+   "low": -0.0264,
+   "high": 0.0053
   }
  },
  "by_source": {

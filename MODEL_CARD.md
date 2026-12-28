@@ -74,12 +74,13 @@ Average Brier score on questions asked from 20 August to 1 December 2026, lower 
 | Forecaster | 518 market questions | 1,884 statistics questions |
 |---|---:|---:|
 | Always 50% | 0.250 | 0.250 |
-| How often such questions came true in the past | 0.312 | 0.232 |
+| How often past questions came true, one rate for all | 0.312 | 0.232 |
+| The same, one rate for each kind of question | – | 0.226 |
 | Qwen3.8-27B before tuning | 0.323 | 0.254 |
 | **This model, seeds 0 / 1 / 2** | **0.255 / 0.258 / 0.260** | **0.215 / 0.209 / 0.214** |
 | Market price | 0.145 | none |
 
-The gain over the untuned model is clear, and so is the gain over the past rate on statistics questions. On market questions the model does not beat always saying 50%, and withholding the news changes the score by less than 0.001.
+The gain over the untuned model is clear. On statistics questions the model beats one past rate for all questions by 0.019 [0.007, 0.035], but its lead over a past rate for each kind of question, 0.013 [−0.005, 0.026], is not certain. On market questions the model does not beat always saying 50%, and withholding the news changes the score by less than 0.001.
 
 ## Limits
 

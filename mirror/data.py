@@ -15,3 +15,13 @@ def load(path):
         if any(n["date"] >= q["asked"] for n in q.get("news", [])):
             raise ValueError(f"{q['id']}: news from the future")
     return rows
+
+
+def kind(q):
+    """Questions of one source can be of very different kinds: world records nearly always stand, vaccines nearly never arrive."""
+    t = q["text"]
+    if q["source"] == "wikipedia":
+        return next((k for k in ("vaccine", "world record", "Elo rating", "ranking") if k in t), "wikipedia")
+    if q["source"] == "acled":
+        return "acled ten times" if "ten times" in t else "acled more"
+    return q["source"]

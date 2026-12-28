@@ -39,7 +39,8 @@ Average Brier score on questions the model had never seen, asked from 20 August 
 | Forecaster | 518 market questions | 1,884 statistics questions |
 |---|---:|---:|
 | Always 50% | 0.250 | 0.250 |
-| How often such questions came true in the past | 0.312 | 0.232 |
+| How often past questions came true, one rate for all | 0.312 | 0.232 |
+| The same, one rate for each kind of question | – | 0.226 |
 | Qwen3.8-27B before tuning | 0.323 | 0.254 |
 | Four role agents, averaged | 0.303 | not run |
 | Whole crowd: agents and world model | 0.264 | not run |
@@ -48,7 +49,7 @@ Average Brier score on questions the model had never seen, asked from 20 August 
 
 World model and crowd figures are averages over three training runs; the runs differ by less than 0.01. Brackets below are 95% intervals.
 
-**What works.** Tuning helps a lot: the score on market questions falls by 0.065 [0.043, 0.080]. On statistics questions, such as whether a stock or temperature will be higher by a date, the model beats the past rate by 0.019 [0.007, 0.035].
+**What works.** Tuning helps a lot: the score on market questions falls by 0.065 [0.043, 0.080]. On statistics questions, such as whether a stock or temperature will be higher by a date, the model beats one past rate for all questions by 0.019 [0.007, 0.035]. Against a past rate for each kind of question it is 0.013 ahead, and that lead is not certain [−0.005, 0.026].
 
 **What does not work yet.**
 - On market questions the model does not beat always saying 50%: it is 0.008 worse [0.034 worse to 0.028 better]. The market is far ahead.

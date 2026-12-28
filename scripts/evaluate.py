@@ -13,7 +13,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from mirror.crowd import brier, interval, replay  # noqa: E402
-from mirror.data import load  # noqa: E402
+from mirror.data import kind, load  # noqa: E402
 
 SEEDS = (0, 1, 2)
 
@@ -99,9 +99,15 @@ def main():
     }
     covered = [q for q in market if q["news"]]
     usual = rate([q for q in train if "market" not in q])
-    settled = [(statistics.mean(brier(world[s][q["id"]], q["outcome"]) for s in SEEDS), brier(usual, q["outcome"]))
-               for q in stats]
-    gap = [round(x, 4) for x in interval(settled, [q["asked"] for q in stats])]
+    by_kind = {k: rate([q for q in train if "market" not in q and kind(q) == k])
+               for k in {kind(q) for q in train if "market" not in q}}
+    usual_kind = {q["id"]: by_kind.get(kind(q), usual) for q in stats}  # shop prices never appear in training
+    ours = [statistics.mean(brier(world[s][q["id"]], q["outcome"]) for s in SEEDS) for q in stats]
+
+    def ahead(other):
+        d = interval([(o, brier(other[q["id"]], q["outcome"])) for o, q in zip(ours, stats)], [q["asked"] for q in stats])
+        return dict(zip(("difference", "low", "high"), (round(x, 4) for x in d)))
+
     news_gap = [round(x, 4) for x in interval([(mean[q["id"]], nonews[q["id"]]) for q in covered],
                                               [q["asked"] for q in covered])]
     out = {
@@ -113,10 +119,12 @@ def main():
         "with news, on questions that have news": dict(zip(("difference", "low", "high"), news_gap)),
         "statistics_questions": {
             "questions": len(stats), "always 50%": 0.25,
-            "past yes rate": round(score(same(rate([q for q in train if "market" not in q]), stats), stats), 4),
+            "past yes rate": round(score(same(usual, stats), stats), 4),
+            "past yes rate, same kind": round(score(usual_kind, stats), 4),
             "untuned base model": round(score(base, stats), 4),
             "world model": seeds(world.values(), stats),
-            "world model - past yes rate": dict(zip(("difference", "low", "high"), gap))},
+            "world model - past yes rate": ahead(same(usual, stats)),
+            "world model - past yes rate, same kind": ahead(usual_kind)},
         "by_source": {s: {"questions": n, "world model": round(statistics.mean(
             score(world[k], [q for q in market if q["source"] == s]) for k in SEEDS), 4), "market price": round(
             score(price, [q for q in market if q["source"] == s]), 4)}
