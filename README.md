@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/logo.svg" alt="Tomorrow Mirror logo: an oval gold mirror in which a path splits in two, one branch ending in a rising sun" width="130"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-white.svg"><img src="docs/images/logo.svg" alt="Tomorrow Mirror logo: a sun rising inside an oval mirror" width="130"></picture></p>
 
 <h1 align="center">Tomorrow Mirror</h1>
 
@@ -20,17 +20,31 @@ Dataset: <a href="https://huggingface.co/datasets/innovation64/Tomorrow-Mirror">
 
 <p align="center"><img src="docs/images/hero.jpg" alt="Four people in a library at dusk look into a tall gold mirror that shows branching paths" width="100%"></p>
 
-<p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/"><img src="docs/images/demo.gif" alt="The web demo: read the news of 29 October 2026, set your forecast, see the agents' reasons, then the result and everyone's score" width="100%"></a></p>
+<p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/"><img src="docs/images/demo.gif" alt="The web demo: put a shop opening into the mirror, see where it could go wrong and which step helps most, then walk one of its roads to the end" width="100%"></a></p>
+
+## Walk it before you live it
+
+You have something with a date on it: a shop to open, a thesis to hand in, a trip with your parents. Put it in the mirror and you get
+
+- **where it is most likely to go wrong,** and around which day;
+- **the one small step that helps most today,** out of six, with a message ready to send;
+- **the days to look again,** what you should see by then, and a calendar file that reminds you.
+
+Then walk in. The time up to your date is played in three stretches, and at each one the world can go three ways. Change one small thing and follow it from fork to fork: it may grow, or be swallowed on the way. Every number opens into [the reasons behind it](#where-a-number-comes-from).
+
+The demo has 32 plans to try, from weddings and cafés to farms, factories and exams, and 33 real days from last autumn whose endings are known, so you can test the mirror itself.
+
+## Why check it
 
 Anyone can ask a language model about the future. The hard part is knowing whether to believe the answer. Tomorrow Mirror replays real questions from the day they were asked, with the news that was public that week, and keeps score.
 
-This repository has everything needed to do that:
+The repository also holds the forecasting model, its data and its scores:
 
 - **A world model with open weights.** [Tomorrow-Mirror-27B](MODEL_CARD.md) is Qwen3.8-27B tuned on 10,797 settled questions to give the probability of an event.
 - **Four agents that argue.** A historian, an insider, a newsreader and a sceptic each give a chain of reasons, cite the news item behind each step, read each other, and revise.
 - **A crowd that learns whom to trust.** It weighs each forecaster by its record on questions already settled at that moment.
 - **A dataset.** [Described here](data/README.md): 13,199 real questions with dated news, market prices and outcomes.
-- **A game.** Make your own forecast in the browser, then see how you did against the agents and the market.
+- **A test you can play.** Guess how a real day ended, walk the roads, then see how you did against the mirror, our model and the market.
 
 ## Results
 
@@ -102,7 +116,28 @@ print(model.probabilities([{
 }]))
 ```
 
-## How it works
+## The world in the mirror
+
+| Part of the world model | In the mirror |
+|---|---|
+| State | what is known on the day, and three things that describe the situation |
+| Action | one small thing you change, out of six |
+| Transition | three ways the next stretch could go, each with a cause and a chance |
+| Rollout | three stretches, so 27 roads from today to the date |
+| Cause and effect | each change is followed through the same roads, and can act only through something it has already altered |
+| Check | the ending of each road against what really happened |
+
+This world is played by [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) as released. We have not trained it for this yet.
+
+**How far to trust it.** On 36 past days, 33 of them in the demo, its Brier score is 0.255, and always saying 50% scores 0.250, so its chances are not yet better than a coin. The chances for personal plans have not been tested at all. Use it to find what could go wrong and what to ask about, not as odds. The results table above belongs to the separate forecasting model, Tomorrow-Mirror-27B.
+
+### Where a number comes from
+
+The page lays out six links and says what kind each one is: the facts today, how often similar things worked out in published figures, the model's steps, your change, what research says about acting on it, and the day to check. Where we found no reliable figures, it says so.
+
+Beside this chain, never inside it, are 27 rites and tests people have used to face what is coming: tortoise shell, yarrow stalks, moon blocks, tarot, runes, Roman augury, palm lines, personality tests and more. You perform them by hand. They point at a part of the world to look at. They never change a chance, and they do not tell your fortune.
+
+## How the forecasts are made
 
 <p align="center"><img src="docs/images/story.jpg" alt="Four scenes: a morning desk with newspapers, four people arguing at a round table, a gold mirror showing branching paths, and a scale beside a calendar at sunrise" width="100%"></p>
 
@@ -148,6 +183,7 @@ Training needs a GPU with 80 GB. Install the two optional packages named in `req
 - The test questions were asked on only 7 different days, so the intervals are rough.
 - News covers major world events only. Most market questions have no related item.
 - It answers yes/no questions only.
+- The branching world in the demo is untrained and has not beaten a coin on past days. Only endings can be checked; the roads between are imagined.
 - An agent's reasons are text written by a model. We check that the news it cites exists, not that the reasons are what drove its number.
 - This is a research prototype. Do not use it to trade, bet or make decisions that affect people.
 
@@ -161,4 +197,4 @@ New roles, news sources and languages are welcome: see [CONTRIBUTING.md](CONTRIB
 
 ## Licence and thanks
 
-Code and model weights: [Apache 2.0](LICENSE). Data: [CC BY-SA 4.0](data/README.md#licence). Questions come from [ForecastBench](https://www.forecastbench.org) and news from [Wikipedia](https://en.wikipedia.org/wiki/Portal:Current_events). The base model is [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B). Illustrations were made with ChatGPT.
+Code and model weights: [Apache 2.0](LICENSE). Data: [CC BY-SA 4.0](data/README.md#licence). Questions come from [ForecastBench](https://www.forecastbench.org) and news from [Wikipedia](https://en.wikipedia.org/wiki/Portal:Current_events). The base model is [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B), and the world in the demo is played by [Qwen4](https://huggingface.co/Qwen/Qwen4-35B-A3B). Illustrations were made with ChatGPT.

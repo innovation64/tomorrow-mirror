@@ -1,0 +1,427 @@
+{
+ "wedding": {
+  "rate": null,
+  "class": {
+   "en": "March days in Hangzhou",
+   "zh": "杭州三月的天气"
+  },
+  "fact": {
+   "en": "On average 14.9 of the 31 days in March have at least 0.1 mm of rain or snow in Hangzhou.",
+   "zh": "杭州三月平均有 14.9 天出现 0.1 毫米以上的降水，约占全月一半。"
+  },
+  "differs": {
+   "en": "A day with any rain is not a cancelled wedding: many wet days have only light or brief rain.",
+   "zh": "有降水不等于婚礼办不成：不少雨天只是小雨或只下一阵。"
+  },
+  "source": "China Meteorological Administration, 1991-2020 normals (via Wikipedia, Hangzhou)",
+  "url": "https://en.wikipedia.org/wiki/Hangzhou"
+ },
+ "samples": {
+  "rate": 0.456,
+  "class": {
+   "en": "Small creators sending out promised goods by their own date on Kickstarter",
+   "zh": "Kickstarter 上的小团队按自己定的日期交付承诺的东西"
+  },
+  "fact": {
+   "en": "Of 2,198 funded projects that could be checked, 1,003 delivered everything by the promised date.",
+   "zh": "在能查清的 2,198 个筹款成功的项目里，有 1,003 个按承诺日期全部交付。"
+  },
+  "differs": {
+   "en": "These are crowdfunding projects of many kinds, not trade fair samples, and 751 projects that could not be checked were left out.",
+   "zh": "这些是各种类型的众筹项目，不是展会样品，另有 751 个查不清的项目没有计入。"
+  },
+  "source": "Tran et al., 2017 (arXiv 1705.08501)",
+  "url": "https://arxiv.org/pdf/1705.08501"
+ },
+ "home": {
+  "rate": null,
+  "class": {
+   "en": "Waitlist orders for train tickets on China's official booking site",
+   "zh": "12306 上的火车票候补订单"
+  },
+  "fact": {
+   "en": "The railway says more than 70% of waitlist orders currently end with a ticket.",
+   "zh": "铁路部门称，目前候补订单的兑现成功率在 70% 以上。"
+  },
+  "differs": {
+   "en": "The figure is an all-route average published in April, not for the days before the Spring Festival, and a ticket alone does not get the traveller home by dinner.",
+   "zh": "这是 4 月公布的全路平均数，不是春节前几天的数字；而且有了票也不等于晚饭前能到家。"
+  },
+  "source": "China State Railway / 12306, 2026 (via Xinhua)",
+  "url": "https://www.news.cn/fortune/20260429/94f665e731664aef81023244e24efab9/c.html"
+ },
+ "japan": {
+  "rate": 0.46,
+  "class": {
+   "en": "Tokyo springs in which full bloom was declared between 27 and 31 March",
+   "zh": "东京在 3 月 27 日到 31 日之间宣布满开的年份"
+  },
+  "fact": {
+   "en": "Full bloom in Tokyo was declared between 27 and 31 March in 12 of the 26 years from 2001 to 2026.",
+   "zh": "2001 到 2026 年的 26 年里，有 12 年东京的满开日落在 3 月 27 日到 31 日之间。"
+  },
+  "differs": {
+   "en": "This is our count from the official dates; trees that reached full bloom a few days before the stay may still look full, so the real chance may be higher. Travel and visa problems are not included.",
+   "zh": "这是按官方日期数出来的；如果满开日比行程早几天，花可能还很盛，实际机会或许更高。签证和行程变动没有算进去。"
+  },
+  "source": "Japan Meteorological Agency, 2001-2026",
+  "url": "https://www.data.jma.go.jp/sakura/data/sakura004_07.html"
+ },
+ "thesis": {
+  "rate": 0.297,
+  "class": {
+   "en": "Honours students finishing their thesis by the date they themselves predicted",
+   "zh": "本科荣誉论文学生按自己预计的日期完成论文"
+  },
+  "fact": {
+   "en": "29.7% of the students finished in the time they had given as their best guess.",
+   "zh": "只有 29.7% 的学生在自己估计的时间内完成了论文。"
+  },
+  "differs": {
+   "en": "That was the students' own guess, not a fixed deadline; in the same paper, 80.6% of 62 students with an outside deadline for a mostly short course project met it.",
+   "zh": "那是学生自己估的日期，不是硬性截止日；同一篇论文里，62 名有外部截止日的学生中有 80.6% 按时交了作业，不过那些大多是短期作业。"
+  },
+  "source": "Buehler, Griffin & Ross, 1994",
+  "url": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf"
+ },
+ "launch": {
+  "rate": 0.55,
+  "class": {
+   "en": "Product launches at companies with product managers",
+   "zh": "设有产品经理的公司的新品上市"
+  },
+  "fact": {
+   "en": "About 55% of product launches took place on schedule.",
+   "zh": "大约 55% 的新品按计划日期上市。"
+  },
+  "differs": {
+   "en": "The survey covers larger companies, many in technology, not a two-person shop working around the Spring Festival.",
+   "zh": "调查对象是较大的公司，不少是科技企业，不是要赶在春节前上架的两人小店。"
+  },
+  "source": "Gartner product manager survey, 2019 (via DevOps Digest)",
+  "url": "https://devopsdigest.com/gartner-45-of-product-launches-are-delayed-by-at-least-one-month"
+ },
+ "concert": {
+  "rate": null,
+  "class": {
+   "en": "Performances at UK regional theatres",
+   "zh": "英国地方剧院的演出"
+  },
+  "fact": {
+   "en": "On average the halls were only about half full.",
+   "zh": "平均下来，剧场只坐满了一半左右。"
+  },
+  "differs": {
+   "en": "This is average attendance at professional venues, not the share of student shows that sell 80% of their seats.",
+   "zh": "这是专业剧院的平均上座率，不是学生演出卖出八成票的比例。"
+  },
+  "source": "UK Theatre, 2014 data (via Playbill, 2015)",
+  "url": "https://playbill.com/article/uk-regional-theatres-see-rise-in-attendance-but-at-overall-cost-com-369893"
+ },
+ "farm": {
+  "rate": 0.4,
+  "class": {
+   "en": "Building projects in the UK",
+   "zh": "英国的建筑工程项目"
+  },
+  "fact": {
+   "en": "40% of projects were finished on time or early in 2015.",
+   "zh": "2015 年有 40% 的项目按时或提前完工。"
+  },
+  "differs": {
+   "en": "These are general building projects in the UK, not a farm packhouse that has already slipped twice and still waits for its machines.",
+   "zh": "这些是英国的一般建筑项目，不是已经拖了两次、设备还没到的果园包装厂。"
+  },
+  "source": "Glenigan / UK Industry Performance Report, 2015 (via Construction Management)",
+  "url": "https://constructionmanagement.co.uk/clie7nt-satisfact4ion-dips-60-constru4ction/"
+ },
+ "fishery": {
+  "rate": null,
+  "class": {
+   "en": "Small US firms that applied for a loan or other finance",
+   "zh": "申请贷款或其他融资的美国小企业"
+  },
+  "fact": {
+   "en": "42% got the full amount they asked for, 36% got part of it and 22% got nothing.",
+   "zh": "42% 拿到了全部申请金额，36% 拿到一部分，22% 一分没拿到。"
+  },
+  "differs": {
+   "en": "This covers only the loan step, in the US; digging, water and fish delivery are not included.",
+   "zh": "这只涉及贷款这一步，而且是美国的数据；挖塘、水源和鱼苗到货都没有算进去。"
+  },
+  "source": "Federal Reserve Banks, Small Business Credit Survey, 2026 report",
+  "url": "https://www.fedsmallbusiness.org/2026-report-on-employer-firms"
+ },
+ "export": {
+  "rate": null,
+  "class": {
+   "en": "Container ships arriving on schedule worldwide",
+   "zh": "全球集装箱船准班情况"
+  },
+  "fact": {
+   "en": "59.0% of container ships kept to schedule in February 2026.",
+   "zh": "2026 年 2 月，全球集装箱船的准班率是 59.0%。"
+  },
+  "differs": {
+   "en": "This measures whether ships are on time, not whether one container clears customs and makes its sailing.",
+   "zh": "这说的是船准不准时，不是一个货柜能不能清关并赶上船。"
+  },
+  "source": "Sea-Intelligence, 2026",
+  "url": "https://www.sea-intelligence.com/press-room/379-february-2026-global-schedule-reliability-falls-to-59-0"
+ },
+ "logistics": {
+  "rate": 0.977,
+  "class": {
+   "en": "Small US firms paying wages in a given quarter",
+   "zh": "美国小企业某一季度的发薪情况"
+  },
+  "fact": {
+   "en": "About 2.3% of small firms had a payroll payment bounce for lack of money in a quarter, so about 97.7% did not.",
+   "zh": "一个季度里约有 2.3% 的小企业因账上钱不够而发薪失败，也就是约 97.7% 没有出现这种情况。"
+  },
+  "differs": {
+   "en": "This covers all small firms, most of them not short of cash; a firm waiting on unpaid invoices is at higher risk.",
+   "zh": "这包括所有小企业，多数并不缺现金；还在等客户付款的公司风险更高。"
+  },
+  "source": "Gusto, 2026",
+  "url": "https://gusto.com/resources/gusto-insights/impact-of-missing-payroll-2026"
+ },
+ "building": {
+  "rate": null,
+  "class": {
+   "en": "The building phase of UK non-housing projects",
+   "zh": "英国非住宅项目的施工阶段"
+  },
+  "fact": {
+   "en": "The building phase finished on time in 45% of projects.",
+   "zh": "45% 的项目施工阶段按时完成。"
+  },
+  "differs": {
+   "en": "This is about finishing a whole building phase, not one concrete pour that waits for an inspection.",
+   "zh": "这说的是整个施工阶段按时完成，不是等验收后浇一次混凝土。"
+  },
+  "source": "Glenigan / UK Industry Performance Report, 2015 (via Construction Management)",
+  "url": "https://constructionmanagement.co.uk/clie7nt-satisfact4ion-dips-60-constru4ction/"
+ },
+ "renovation": {
+  "rate": 0.57,
+  "class": {
+   "en": "Home improvement jobs in the US",
+   "zh": "美国的家庭装修工程"
+  },
+  "fact": {
+   "en": "Just over 57% of homeowners said the job was finished on time.",
+   "zh": "略多于 57% 的房主说装修按时完工。"
+  },
+  "differs": {
+   "en": "The survey covers all kinds of home jobs, most without a delay already known; this one is two weeks behind.",
+   "zh": "调查包括各类家装，并不是已经落后的工程；这一家已经晚了两周。"
+  },
+  "source": "Modernize, 2020 (via Kitchen & Bath Business)",
+  "url": "https://kbbonline.com/?p=76224"
+ },
+ "software": {
+  "rate": null,
+  "class": {
+   "en": "Small software projects, under 1 million dollars of labour",
+   "zh": "人工成本低于 100 万美元的小型软件项目"
+  },
+  "fact": {
+   "en": "76% of small projects were delivered on time, on budget and with the planned features; across all sizes it was 39%.",
+   "zh": "76% 的小项目按时、按预算、按功能交付；所有规模合计只有 39%。"
+  },
+  "differs": {
+   "zh": "这份报告的统计方法有争议，所以只列出来，不当作起点。",
+   "en": "How this report counts is disputed, so we show it but do not start from it."
+  },
+  "source": "Standish Group, 2013",
+  "url": "https://people.eecs.ku.edu/~saiedian/Teaching/811/Papers/Proj-Success-Failure/standish-2013-report.pdf"
+ },
+ "game": {
+  "rate": null,
+  "class": {
+   "en": "New games on Steam in 2025",
+   "zh": "2025 年在 Steam 上新发行的游戏"
+  },
+  "fact": {
+   "en": "An estimated 65.9% earned under 1,000 dollars and about 8% earned over 100,000 dollars.",
+   "zh": "估计有 65.9% 的游戏收入不到 1,000 美元，约 8% 超过 10 万美元。"
+  },
+  "differs": {
+   "en": "These are outside estimates of sales before the store's cut, and none of the levels matches one year of living costs.",
+   "zh": "这是第三方估算的、平台抽成前的销售额，也没有一档正好对应一年的生活费。"
+  },
+  "source": "Gamalytic estimates, 2025 (via OpenCritic)",
+  "url": "https://opencritic.com/news/22399/only-8-of-steam-games-gross-over-100-thousand-40-make-less-than-steam-listing-fees"
+ },
+ "video": {
+  "rate": 0.273,
+  "class": {
+   "en": "Brands that sponsored a YouTube channel once",
+   "zh": "赞助过某个 YouTube 频道的品牌"
+  },
+  "fact": {
+   "en": "In 27.3% of pairs the brand appeared on the same channel again 60 to 365 days later.",
+   "zh": "27.3% 的品牌在 60 到 365 天后又出现在同一个频道上。"
+  },
+  "differs": {
+   "en": "Most of these were single paid spots seen from outside, not one sponsor that paid for a whole season.",
+   "zh": "这些多是从公开视频里看到的单次广告，不是包下整季的独家赞助。"
+  },
+  "source": "Creators Agency, YouTube sponsorship study",
+  "url": "https://creatorsagency.co/blog/youtube-brand-deal-renewal-rate-benchmarks"
+ },
+ "design": {
+  "rate": null,
+  "class": {
+   "en": "Freelancers' invoices sent through Bonsai",
+   "zh": "自由职业者通过 Bonsai 开出的账单"
+  },
+  "fact": {
+   "en": "29% of invoices were paid late, and 90% of the late ones were paid within a month.",
+   "zh": "29% 的账单付款晚了，其中 90% 在一个月内付清。"
+  },
+  "differs": {
+   "en": "This invoice has already been put off three times, so it belongs to the slow few, not to the average.",
+   "zh": "这笔账已经被推迟了三次，属于拖得最久的少数，不能按平均情况看。"
+  },
+  "source": "Bonsai",
+  "url": "https://www.hellobonsai.com/blog/late-freelance-payment"
+ },
+ "exam": {
+  "rate": 0.45,
+  "class": {
+   "en": "People sitting the CFA Level I exam",
+   "zh": "参加 CFA 一级考试的人"
+  },
+  "fact": {
+   "en": "45% passed in February 2026; the ten-year average is 40%.",
+   "zh": "2026 年 2 月的通过率是 45%，十年平均是 40%。"
+  },
+  "differs": {
+   "en": "The plan does not name its exam; CFA Level I is one finance exam, while this one has three papers.",
+   "zh": "计划里没说是哪门考试；CFA 一级是一门金融考试，而这里要考三科。"
+  },
+  "source": "CFA Institute, 2026",
+  "url": "https://www.cfainstitute.org/about/press-room/2026/cfa-program-level-i-results-feb-2026"
+ },
+ "research": {
+  "rate": 0.1156,
+  "class": {
+   "en": "General Program applications to China's national science fund",
+   "zh": "国家自然科学基金面上项目申请"
+  },
+  "fact": {
+   "en": "23,034 of 199,223 applications were funded, or 11.56%.",
+   "zh": "199,223 项申请中有 23,034 项获得资助，资助率 11.56%。"
+  },
+  "differs": {
+   "en": "The plan does not name its funder, and other grants can have quite different success rates.",
+   "zh": "计划里没说是哪个基金，别的项目资助率可能差很多。"
+  },
+  "source": "NSFC annual report 2025 (via Yicai)",
+  "url": "https://www.yicai.com/news/103256098.html"
+ },
+ "hotel": {
+  "rate": null,
+  "class": {
+   "en": "Guesthouses in China over the Spring Festival holiday",
+   "zh": "春节假期的国内民宿"
+  },
+  "fact": {
+   "en": "Guesthouses were 55.91% full on average, and 75.14% full on the busiest night.",
+   "zh": "民宿平均入住率是 55.91%，最满的一晚是 75.14%。"
+  },
+  "differs": {
+   "en": "This is average occupancy, not the share of guesthouses that sell every room for the week.",
+   "zh": "这是平均入住率，不是整周全部订满的民宿占多少。"
+  },
+  "source": "Dingdanlaile (订单来了), 2026",
+  "url": "https://m.tech.china.com/hea/articles/20260225/202602251815130.html"
+ },
+ "hiring": {
+  "rate": null,
+  "class": {
+   "en": "Job candidates surveyed by Gartner",
+   "zh": "Gartner 调查的求职者"
+  },
+  "fact": {
+   "en": "About half had accepted a job offer and then backed out within the past year.",
+   "zh": "大约一半的人在一年内接受过录用后又反悔。"
+  },
+  "differs": {
+   "en": "This covers one risk only, counted per person and not per job; it says nothing about filling four sales posts by a date.",
+   "zh": "这只是其中一个风险，而且按人算不是按岗位算，说明不了四个销售岗能否按期招满。"
+  },
+  "source": "Gartner, 2023 (via SHRM)",
+  "url": "https://www.shrm.org/topics-tools/news/talent-acquisition/survey-finds-half-candidates-accepted-job-offer-reneging"
+ },
+ "agent": {
+  "rate": 0.62,
+  "class": {
+   "en": "Tenancies that ended in England",
+   "zh": "英格兰已结束的租约"
+  },
+  "fact": {
+   "en": "62% of landlords returned the whole deposit at the end of their last tenancy.",
+   "zh": "62% 的房东在上一次租约结束时退还了全部押金。"
+  },
+  "differs": {
+   "en": "The figure comes from landlords in England and covers flats in any state; here the stains and cracked tile are already known.",
+   "zh": "数字来自英格兰的房东，房子状况各不相同；而这里的污渍和裂砖已经被指出来了。"
+  },
+  "source": "UK government, English Private Landlord Survey 2021",
+  "url": "https://www.gov.uk/government/statistics/english-private-landlord-survey-2021-main-report/english-private-landlord-survey-2021-main-report--2"
+ },
+ "charity": {
+  "rate": null,
+  "class": {
+   "en": "Fundraising events by charities in one US city area",
+   "zh": "美国一个城市地区的慈善筹款活动"
+  },
+  "fact": {
+   "en": "Together the events raised about 27.2 million dollars and cost 9.4 million to hold.",
+   "zh": "这些活动一共筹得约 2,720 万美元，花费 940 万美元。"
+  },
+  "differs": {
+   "en": "This is a total, led by large events; it does not say how many small fairs lost money.",
+   "zh": "这是总数，大型活动占了大头，看不出有多少小型义卖亏了钱。"
+  },
+  "source": "WCPO analysis of tax returns",
+  "url": "https://wcpo.com/longform/nonprofit-fundraisers-following-the-dollars"
+ },
+ "sport": {
+  "rate": null,
+  "class": {
+   "en": "UK voluntary organisations looking for volunteers",
+   "zh": "英国公益组织招募志愿者的情况"
+  },
+  "fact": {
+   "en": "Four in ten did not have enough volunteers to meet their goals, and about six in ten found recruiting hard.",
+   "zh": "四成组织的志愿者不够用，约六成觉得招人难。"
+  },
+  "differs": {
+   "en": "This is about year-round charity work, not finding 15 helpers for one race day.",
+   "zh": "这说的是公益组织的长期工作，不是为一天的比赛找 15 个帮手。"
+  },
+  "source": "Nottingham Trent University & Pro Bono Economics, 2024 (via Phys.org)",
+  "url": "https://phys.org/news/2024-05-volunteer-tough-uk-survey.html"
+ },
+ "energy": {
+  "rate": null,
+  "class": {
+   "en": "Small rooftop solar systems in the US",
+   "zh": "美国的小型屋顶光伏系统"
+  },
+  "fact": {
+   "en": "The median time from application to permission to switch on was 53 working days; building took about 4 days on average.",
+   "zh": "从申请到获准并网，中位数是 53 个工作日；安装本身平均只要 4 天左右。"
+  },
+  "differs": {
+   "en": "US utility rules from about ten years ago differ from local ones, and this is a waiting time, not a success rate.",
+   "zh": "这是美国约十年前的并网规定，和本地不同；而且说的是等待时间，不是成功率。"
+  },
+  "source": "NREL, 2015 (via pv magazine)",
+  "url": "https://www.pv-magazine.com/2015/02/12/nrel-study-finds-us-solar-interconnection-delays-a-common-problem_100018200/"
+ }
+}

@@ -4,52 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tomorrow Mirror 明日镜</title>
-<meta name="description" content="Go back to a real day, forecast what happens next, and see how you score against AI agents and the market.">
+<meta name="description" content="Something coming up? Live it once before it happens. See where it is likely to go wrong and which small step today helps most.">
 <meta property="og:image" content="https://innovation64.github.io/tomorrow-mirror/images/hero.jpg">
-<link rel="icon" type="image/svg+xml" href="images/logo.svg">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0b1a3a">
+<link rel="icon" type="image/svg+xml" href="images/icon.svg">
+<link rel="stylesheet" href="style.css?v=1229">
 </head>
 <body>
-<header class="top">
-  <div class="title">
-    <h1>Tomorrow Mirror <span lang="zh">明日镜</span></h1>
-    <p data-t="lead"></p>
-    <nav>
-      <a href="#play" class="start" data-t="start"></a>
-      <a href="https://github.com/innovation64/tomorrow-mirror" data-t="code"></a>
-      <button id="lang" type="button"></button>
-    </nav>
-  </div>
-</header>
-
 <main>
-  <section id="play" class="stage" aria-live="polite">
-    <div class="then">
-      <div class="leaf"><span id="leaf-month"></span><strong id="leaf-day"></strong><span id="leaf-year"></span></div>
-      <h2 id="question"></h2>
-      <p class="closes" id="closes"></p>
-      <details><summary data-t="rules"></summary><p id="criteria"></p><p><a id="source" target="_blank" rel="noopener"></a></p></details>
-      <h3 data-t="news"></h3>
-      <ol id="news"></ol>
-    </div>
-    <div class="now">
-      <h3 id="step"></h3>
-      <div class="rail" id="rail"><div class="line"></div></div>
-      <div class="ends"><span data-t="no"></span><span data-t="yes"></span></div>
-      <div id="guess">
-        <label for="mine" data-t="ask"></label>
-        <input id="mine" type="range" min="1" max="99" value="50">
-        <output id="mine-out" for="mine">50%</output>
-      </div>
-      <div id="talk"></div>
-      <div id="verdict"></div>
-      <button id="go" type="button" class="start"></button>
-    </div>
+  <section class="stage" id="stage" data-view="door" data-side="left">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="chances" id="chances" aria-hidden="true"></div>
+    <header>
+      <button type="button" id="home"><img src="images/logo-white.svg" alt=""><span>Tomorrow Mirror <span lang="zh">明日镜</span></span></button>
+      <button type="button" id="lang"></button>
+    </header>
+    <dl id="state"></dl>
+    <canvas id="keeper" aria-hidden="true"></canvas>
+    <div class="talk"><p id="heard" role="status"></p><button type="button" id="voice" hidden></button><button type="button" id="mic" hidden></button></div>
+    <div class="words" id="words" aria-live="polite"></div>
   </section>
 
-  <section class="tally" id="tally" hidden></section>
-
-  <section class="results">
+  <section class="results" id="proof">
     <h2 data-t="resultsTitle"></h2>
     <p id="results-note"></p>
     <div id="results"></div>
@@ -57,12 +34,19 @@
 
   <section class="how">
     <h2 data-t="howTitle"></h2>
+    <p data-t="how0"></p>
     <p data-t="how1"></p>
     <p data-t="how2"></p>
+    <p data-t="how4"></p>
     <p data-t="how3"></p>
+    <p><a href="https://github.com/innovation64/tomorrow-mirror" data-t="code"></a></p>
   </section>
 </main>
 <footer data-t="foot"></footer>
-<script src="app.js"></script>
+
+<script src="world.js?v=1229"></script>
+<script src="keeper.js?v=1229"></script>
+<script src="rites.js?v=1229"></script>
+<script src="app.js?v=1229"></script>
 </body>
 </html>

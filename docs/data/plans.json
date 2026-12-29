@@ -1,0 +1,930 @@
+[
+ {
+  "id": "wedding",
+  "asked": "2026-12-29",
+  "closes": "2027-03-20",
+  "ask": {
+   "en": "Can we hold the wedding outdoors on 20 March?",
+   "zh": "3 月 20 日，草坪婚礼办得成吗？"
+  },
+  "yes": {
+   "en": "Held outdoors",
+   "zh": "在草坪上办成了"
+  },
+  "no": {
+   "en": "Moved or changed",
+   "zh": "临时换地方或改期"
+  },
+  "text": {
+   "en": "Will the wedding on 20 March 2027 take place outdoors on the lawn as planned?",
+   "zh": "2027 年 3 月 20 日的婚礼能按计划在草坪上举行吗？"
+  },
+  "criteria": "",
+  "background": {
+   "en": "80 guests, a hotel lawn near Hangzhou, deposit paid. March there is often wet. The hotel has one indoor hall that others can still book. No tent is reserved. Some guests fly in.",
+   "zh": "80 位客人，杭州近郊一家酒店的草坪，定金已付。当地三月常下雨。酒店只有一个室内厅，别人也还能订。没有订帐篷。有些客人要坐飞机来。"
+  },
+  "news": [],
+  "outcome": null,
+  "n": 36
+ },
+ {
+  "id": "samples",
+  "asked": "2026-12-29",
+  "closes": "2027-04-12",
+  "ask": {
+   "en": "Will my samples reach the trade fair in time?",
+   "zh": "样品赶得上 4 月的展会吗？"
+  },
+  "yes": {
+   "en": "On the stand in time",
+   "zh": "准时摆上展台"
+  },
+  "no": {
+   "en": "Late or incomplete",
+   "zh": "没赶上，或缺了几款"
+  },
+  "text": {
+   "en": "Will all twelve new lamp samples be on the stand when the trade fair opens on 12 April 2027?",
+   "zh": "2027 年 4 月 12 日展会开幕时，十二款新灯样品能全部摆上展台吗？"
+  },
+  "criteria": "",
+  "background": {
+   "en": "A shop of five people that designs lamps. The stand is paid for. Two factories make the parts; both close for about three weeks around the Spring Festival on 6 February. One mould is not approved yet. Shipping takes about a week by road.",
+   "zh": "五个人的灯具小公司，展位费已付。零件由两家工厂做，春节（2 月 6 日）前后都要停工三周左右。有一套模具还没确认。陆运大约一周。"
+  },
+  "news": [],
+  "outcome": null,
+  "n": 37
+ },
+ {
+  "id": "cafe",
+  "asked": "2026-12-29",
+  "closes": "2027-03-29",
+  "ask": {
+   "en": "I sign this shop. Will it be open in three months?",
+   "zh": "签下这间店，三个月内开得了张吗？"
+  },
+  "yes": {
+   "en": "Open for business",
+   "zh": "顺利开张"
+  },
+  "no": {
+   "en": "Still paying empty rent",
+   "zh": "还在白交房租"
+  },
+  "text": {
+   "en": "If the lease is signed this week, will the small café be open for business by 29 March 2027?",
+   "zh": "如果这周签约，这家小咖啡馆能在 2027 年 3 月 29 日前开张营业吗？"
+  },
+  "criteria": "",
+  "background": {
+   "en": "A 40 square metre ground-floor shop, a clothes shop before, no water drain at the counter. The landlord offers 20 days free of rent. A food business licence and a fire safety check are needed. Builders stop for the Spring Festival on 6 February. First-time owner with savings for five months of rent.",
+   "zh": "40 平米临街铺面，之前是服装店，吧台位置没有下水。房东给 20 天免租期。要办食品经营许可，还要过消防。装修队春节（2 月 6 日）前后停工。第一次开店，积蓄够付五个月房租。"
+  },
+  "news": [],
+  "outcome": null,
+  "n": 38
+ },
+ {
+  "id": "home",
+  "asked": "2026-12-29",
+  "closes": "2027-02-05",
+  "ask": {
+   "en": "Will I be home for New Year's Eve dinner?",
+   "zh": "年夜饭前，我到得了家吗？"
+  },
+  "yes": {
+   "en": "Home for dinner",
+   "zh": "赶上年夜饭"
+  },
+  "no": {
+   "en": "Still on the way",
+   "zh": "还在路上"
+  },
+  "text": {
+   "en": "Will the traveller be home before dinner on 5 February 2027, the eve of the Spring Festival?",
+   "zh": "能在 2027 年 2 月 5 日除夕的年夜饭之前到家吗？"
+  },
+  "criteria": "",
+  "background": {
+   "en": "From Shenzhen to a small town in Hunan: a fast train, then a two-hour bus. Leave starts on 4 February and the boss may ask people to stay. Train tickets go on sale about two weeks before and sell out in minutes. A friend is driving the same way on the 4th with one seat that may be free.",
+   "zh": "从深圳回湖南的一个小镇：先坐高铁，再坐两小时大巴。2 月 4 日开始放假，老板可能会留人。火车票大约提前两周开售，几分钟就抢光。有个朋友 4 日开车走同一个方向，可能空一个座位。"
+  },
+  "news": [],
+  "outcome": null,
+  "n": 39
+ },
+ {
+  "id": "japan",
+  "asked": "2026-12-29",
+  "closes": "2027-03-31",
+  "ask": {
+   "en": "Will my parents see the cherry blossom in full bloom?",
+   "zh": "带爸妈去东京，赶得上樱花满开吗？"
+  },
+  "yes": {
+   "en": "Full bloom",
+   "zh": "看到满开"
+  },
+  "no": {
+   "en": "Too early or too late",
+   "zh": "早了，或者谢了"
+  },
+  "text": {
+   "en": "Will the family see the cherry trees in Tokyo in full bloom during their stay from 27 to 31 March 2027?",
+   "zh": "一家人在 2027 年 3 月 27 日至 31 日停留东京期间，能看到樱花满开吗？"
+  },
+  "criteria": "",
+  "background": {
+   "en": "Flights for three are booked and can be changed once for a fee. Hotel can be cancelled until 13 March. Visas are not applied for yet. The first bloom forecasts come out in January and are updated every week or two. In warm years full bloom in Tokyo comes before 27 March.",
+   "zh": "三个人的机票已订，付手续费可以改一次。酒店 3 月 13 日前可以取消。签证还没办。一月开始有首批开花预测，每一两周更新。暖和的年份，东京满开会早于 3 月 27 日。"
+  },
+  "news": [],
+  "outcome": null,
+  "n": 40
+ },
+ {
+  "id": "thesis",
+  "asked": "2026-12-29",
+  "closes": "2027-03-15",
+  "ask": {
+   "en": "Will I hand in my thesis on 15 March?",
+   "zh": "论文 3 月 15 日交得上吗？"
+  },
+  "yes": {
+   "en": "Handed in on time",
+   "zh": "按时交上"
+  },
+  "no": {
+   "en": "Asked for more time",
+   "zh": "只能申请延期"
+  },
+  "text": {
+   "en": "Will the master's thesis be handed in complete by the deadline of 15 March 2027?",
+   "zh": "硕士论文能在 2027 年 3 月 15 日截止前完整提交吗？"
+  },
+  "criteria": "",
+  "background": {
+   "en": "Two of five chapters are written. One experiment has to be repeated and the lab machine is shared by four people. The supervisor answers slowly and travels for two weeks in February. The student also works two days a week.",
+   "zh": "五章写完了两章。有一个实验要重做，仪器四个人轮流用。导师回复慢，二月还要出差两周。学生每周还要打工两天。"
+  },
+  "news": [],
+  "outcome": null,
+  "n": 41
+ },
+ {
+  "id": "launch",
+  "asked": "2026-12-29",
+  "closes": "2027-02-10",
+  "ask": {
+   "en": "Will my new product be on sale before Valentine's Day?",
+   "zh": "新品赶得上情人节上架吗？"
+  },
+  "yes": {
+   "en": "On sale in time",
+   "zh": "准时开卖"
+  },
+  "no": {
+   "en": "Missed the season",
+   "zh": "错过这一波"
+  },
+  "text": {
+   "en": "Will the scented candle gift box be on sale in the online shop, with stock ready to send, by 10 February 2027?",
+   "zh": "香薰蜡烛礼盒能在 2027 年 2 月 10 日前上架，并且有现货可发吗？"
+  },
+  "criteria": "",
+  "background": {
+   "en": "A two-person online shop. The candles are ready. The printed box is at its second proof and the printer closes for the Spring Festival from 28 January. Couriers slow down from about 1 to 12 February. 600 boxes are planned and half the savings are in the stock.",
+   "zh": "两个人的网店。蜡烛已经做好，礼盒印到第二次打样，印刷厂 1 月 28 日起春节停工。快递大约 2 月 1 日到 12 日会变慢。计划做 600 盒，一半积蓄压在货上。"
+  },
+  "news": [],
+  "outcome": null,
+  "n": 42
+ },
+ {
+  "id": "concert",
+  "asked": "2026-12-29",
+  "closes": "2027-01-31",
+  "ask": {
+   "en": "Will we fill the hall on 31 January?",
+   "zh": "1 月 31 日的演出，坐得满吗？"
+  },
+  "yes": {
+   "en": "At least 240 seats sold",
+   "zh": "卖出 240 张以上"
+  },
+  "no": {
+   "en": "Too many empty seats",
+   "zh": "空座太多"
+  },
+  "text": {
+   "en": "Will the student theatre group sell at least 240 of 300 tickets for its show on 31 January 2027?",
+   "zh": "学生剧团 2027 年 1 月 31 日的演出，300 张票能卖出至少 240 张吗？"
+  },
+  "criteria": "",
+  "background": {
+   "en": "The hall is rented and needs 240 tickets to pay for itself. 65 are sold. Many students leave for the winter holiday from 20 January. The group has 1,900 followers and no budget for advertising. A local café has offered to put up posters.",
+   "zh": "场地已租，卖出 240 张才回本，目前卖了 65 张。很多学生 1 月 20 日起放寒假离校。剧团有 1900 个关注者，没有广告预算。附近一家咖啡馆愿意帮忙贴海报。"
+  },
+  "news": [],
+  "outcome": null,
+  "n": 43
+ },
+ {
+  "id": "farm",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the new packhouse be ready for the April harvest?",
+   "zh": "新包装厂四月前能投产吗？"
+  },
+  "yes": {
+   "en": "Packed on the farm",
+   "zh": "自己包装，卖全价"
+  },
+  "no": {
+   "en": "Sold unpacked, cheap",
+   "zh": "毛货贱卖"
+  },
+  "closes": "2027-03-26",
+  "text": {
+   "en": "Will the farm's new packhouse be operational and able to pack at least forty tonnes per day before 2027-04-01?",
+   "zh": "该农场的包装厂能否在2027年4月1日前投入运营，并达到每天至少四十吨的包装能力？"
+  },
+  "background": {
+   "en": "A small orchard operation grows stone fruit and table grapes on about twelve hectares. Currently all produce is sold as raw bulk to a cooperative packing station thirty kilometres away, which takes a fifteen percent cut and has turned away loads twice in the last two seasons when capacity was tight. A packhouse with a cold chain has been half-built since October, funded by a bank loan against the land. The steel frame is up but the refrigeration units and sorting line are still on order. If the building is not ready by April, the harvest will go to the cooperative again at whatever price they offer, and the loan payments will eat into margins for the next three years. The builder says March completion is possible but has already slipped twice.",
+   "zh": "一个小型果园在约十二公顷土地上种植核果和鲜食葡萄。目前全部农产品以毛货形式运往三十公里外的一家合作社包装站，对方抽成百分之十五，且过去两个产季曾因产能紧张两次拒收。包装厂自十月起动工，以土地抵押贷款，钢结构已立起，但制冷设备和分选线仍在订购中。若四月前无法投产，收成就得再次以合作社定价出售毛货，而贷款还款将侵蚀未来三年的利润。施工方称三月完工有可能，但工期已延误两次。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 44
+ },
+ {
+  "id": "fishery",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the new pond be stocked by March?",
+   "zh": "新鱼塘三月能投苗吗？"
+  },
+  "yes": {
+   "en": "Fish in the new pond",
+   "zh": "顺利投苗"
+  },
+  "no": {
+   "en": "The pond sits empty",
+   "zh": "新塘再空一年"
+  },
+  "closes": "2027-03-19",
+  "text": {
+   "en": "Will the new third pond be stocked with its first fish by 19 March 2027?",
+   "zh": "2027 年 3 月 19 日前，新挖的第三个鱼塘能投下第一批鱼苗吗？"
+  },
+  "background": {
+   "en": "Two ponds have run well for three seasons; the ground was leveled in October to dig a third. The bank loan covers about forty percent of the cost, and the application is still under review. Water source depends on a single well that drew low in last August's drought. Fingerling suppliers have quoted a March delivery but won't guarantee it without a deposit. If the loan doesn't come through by late February, the pond stays empty another year and the old ponds keep absorbing all the growth.",
+   "zh": "两个鱼塘已连续养了三季，十月刚平整地面准备挖第三个。银行贷款能覆盖约四成费用，但审批尚未下来。水源只靠一口井，去年八月旱季时水位很低。鱼苗供应商报了三月的交期，但不愿在没收到定金的情况下承诺。若二月底前贷款放不下来，新塘就再空一年，扩张只能靠老塘硬扛。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 45
+ },
+ {
+  "id": "restaurant",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the new menu pay for itself?",
+   "zh": "换新菜单，划得来吗？"
+  },
+  "yes": {
+   "en": "The menu catches on",
+   "zh": "新菜单站住了"
+  },
+  "no": {
+   "en": "Back to the old menu",
+   "zh": "退回老菜单"
+  },
+  "closes": "2027-03-05",
+  "text": {
+   "en": "Will the new dishes make up at least a quarter of all orders by 5 March 2027?",
+   "zh": "到 2027 年 3 月 5 日，新菜能占到全部点单的四分之一以上吗？"
+  },
+  "background": {
+   "en": "A 40-seat restaurant has been losing regulars to two new places nearby. A seasonal menu with eight new dishes is drafted. The contracts for the main ingredients are not signed, and they cost 15% more than now. The new dishes pay off only if they make up a quarter of orders. The head chef is reluctant because they take longer and the kitchen is small. The dearest dishes can still be dropped in mid-February.",
+   "zh": "四十座的小餐馆，最近被附近两家新店抢走不少老客。拟好了八道新时令菜。主要食材的供货合同还没签，成本比现在高一成半。新菜要占点单的四分之一才划得来。主厨不太愿意，因为费工，厨房又小。二月中旬前还来得及撤掉最贵的几道。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 46
+ },
+ {
+  "id": "retail",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Can I clear the winter stock before spring?",
+   "zh": "冬装清得掉，接得上春装吗？"
+  },
+  "yes": {
+   "en": "Season ends in profit",
+   "zh": "旺季收得漂亮"
+  },
+  "no": {
+   "en": "Rent eats the quarter",
+   "zh": "房租吞掉整季"
+  },
+  "closes": "2027-02-15",
+  "text": {
+   "en": "Will the shop clear at least thirty thousand in total sales from the holiday window through February 15, 2027 — yes if the till and online orders together reach that number, no if they fall short?",
+   "zh": "从元旦到2027年2月15日，门店加线上合计营收能否达到三万元——达到算「是」，没达到算「否」？"
+  },
+  "background": {
+   "en": "The shop carries mid-range women's clothing, about two hundred styles on the floor. It has been trading three years and is stable but not busy. The winter collection is half-sold and the spring shipment arrives in January. A full winter sale is planned to clear old stock before new arrivals land. The owner has about twelve thousand tied up in leftover autumn inventory that needs to move. Rent for January and February together runs close to eight thousand. If the clearance draws foot traffic, spring stock sells faster; if it only discounts, margins vanish and the autumn debt stays.",
+   "zh": "这家店做中档女装，在售大约两百个款式。开了三年，能维持但谈不上红火。冬装只剩一半库存，春装一月中旬到货。老板打算搞一轮冬装清仓，赶在新货上架前把旧款走掉。秋装还压了一万二左右的货没动。一二月房租加起来将近八千。清仓若能拉来客流，春装就好卖；若只是打折，利润没了，秋装的债还在。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 47
+ },
+ {
+  "id": "factory",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the new line pass acceptance by March?",
+   "zh": "新产线三月能验收吗？"
+  },
+  "yes": {
+   "en": "line qualifies for the big order",
+   "zh": "产线达标，拿下大单"
+  },
+  "no": {
+   "en": "order goes to a competitor",
+   "zh": "大单落入对手"
+  },
+  "closes": "2027-03-15",
+  "text": {
+   "en": "Will the newly installed packaging line pass the client's acceptance test by 2027-03-15, meaning it runs at rated speed with defect rate below two percent for a full shift?",
+   "zh": "新装的包装产线能否在2027年3月15日前通过客户验收测试，即整班运行达到额定速度且不良率低于百分之二？"
+  },
+  "background": {
+   "en": "The factory makes plastic components for a large consumer goods brand. A contract worth roughly a third of annual revenue is on the table, but it is conditional on a new automated packaging line being installed and passing a joint acceptance test at the client's site. The line was ordered in October and is due on the floor by late January, though the supplier has slipped once already. Two months of commissioning remain after installation, which is tight. The team depends on one senior technician who knows the control system; a second person is still training. If the schedule slips past the client's window, the order goes to a rival factory in another province. The factory has offered overtime and weekend work to compress the timeline, and the owner is willing to pay a penalty clause if the line is late but functional.",
+   "zh": "工厂为一家大型消费品品牌生产塑料零件。一笔约占年收入三分之一的订单已经谈妥，但条件是新自动化包装线安装完成后须通过客户现场联合验收。产线十月下单，预计一月底到厂，不过供应商已经延误过一次。安装后只有两个月调试时间，非常紧。整个调试依赖一位熟悉控制系统的资深技师，第二个人还在培训中。如果工期错过客户窗口，订单就转到外省竞争对手那里。工厂已提出加班和周末赶工来压缩时间，老板愿意在产线延迟但能用的情况下支付违约罚金。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 48
+ },
+ {
+  "id": "export",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the container clear customs before the deadline?",
+   "zh": "货能赶上船期吗？"
+  },
+  "yes": {
+   "en": "Container ships on schedule",
+   "zh": "如期出运"
+  },
+  "no": {
+   "en": "Container rolls to next vessel",
+   "zh": "货柜被延到下航次"
+  },
+  "closes": "2027-02-05",
+  "text": {
+   "en": "Will the single export container clear customs and be loaded onto the vessel before February 5, 2027, such that the shipment departs on the planned sailing?",
+   "zh": "一个出口货柜能否在2027年2月5日前完成报关并装上船，使货物按计划航次出运？"
+  },
+  "background": {
+   "en": "A small exporter has one container of goods ready to ship to a buyer overseas. The booking is on a vessel sailing in early February. Chinese New Year falls on February 6, and many ports and customs offices slow down significantly in the weeks around it. The goods are not yet cleared through customs, and a missing certification could delay the process. The exporter depends on a freight forwarder and a customs broker who are also affected by the holiday schedule. If the container misses this vessel, the next sailing may not be for another three to four weeks, and the contract with the buyer has a delivery window. The exporter could air-freight a sample to keep the buyer calm, but that would cost more.",
+   "zh": "一个小出口商有一整柜货准备发往海外买家，订了二月初的船。春节在二月六日，前后几周边检和港口都会慢下来。货还没报关，缺一份认证就可能卡住。出口商依赖货代和报关行，他们也受假期影响。如果错过这班船，下一班可能要等三到四周，而合同有交期。可以先空运样品安抚买家，但费用更高。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 49
+ },
+ {
+  "id": "logistics",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will I pay the drivers before the holiday?",
+   "zh": "年前发得出司机工资吗？"
+  },
+  "yes": {
+   "en": "Paid on time",
+   "zh": "工资按时发"
+  },
+  "no": {
+   "en": "Wages are late",
+   "zh": "工资拖欠"
+  },
+  "closes": "2027-01-26",
+  "text": {
+   "en": "Will the company have the money to pay its seven drivers and two office staff in full by 26 January 2027?",
+   "zh": "2027 年 1 月 26 日前，公司能凑够钱，足额发放七名司机和两名办公室员工的工资吗？"
+  },
+  "background": {
+   "en": "The company runs eleven trucks and is paid 45 days after delivery, so money comes in six weeks after it goes out. Three invoices from the last two weeks are unpaid. A finance firm offers to advance 85% of them but wants a visit and copies of three customer contracts, and takes nothing on after mid-January. The owner has a small credit line that can be used only if the firm says no.",
+   "zh": "公司有十一辆卡车，客户四十五天后才付款，钱进来比花出去晚六周。最近两周开出的三张运费发票都还没收到钱。一家保理公司愿意先垫付八成半，但要上门看一次，还要三份客户合同，一月中旬以后就不接单了。老板另有一小笔信用额度，保理公司拒绝了才能动用。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 50
+ },
+ {
+  "id": "building",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Can we pour the foundation in March as booked?",
+   "zh": "三月的地基能按时浇吗？"
+  },
+  "yes": {
+   "en": "Poured on time",
+   "zh": "按时浇完"
+  },
+  "no": {
+   "en": "Put off, crew leaves",
+   "zh": "改期，队伍走人"
+  },
+  "closes": "2027-03-20",
+  "text": {
+   "en": "Will the concrete foundation be poured by 20 March 2027?",
+   "zh": "2027 年 3 月 20 日前，混凝土地基能浇筑完成吗？"
+  },
+  "background": {
+   "en": "The steel for the foundation is tied. The concrete plant has a provisional slot on 16 March but wants a deposit to hold it. The city's quality station must sign off the steel and is about three weeks behind after the Spring Festival. If the pour slips, the crane costs about a thousand yuan more a day. The crew can move once before it takes another job.",
+   "zh": "地基钢筋已经绑好。搅拌站暂留了 3 月 16 日的名额，不交定金就不保证。钢筋要质监站签字，春节后他们积压约三周。浇筑一推迟，塔吊每天多花约一千元。施工队只能改期一次，之后要接别的活。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 51
+ },
+ {
+  "id": "renovation",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the heating work before our guests arrive?",
+   "zh": "客人来之前，暖气修得好吗？"
+  },
+  "yes": {
+   "en": "Warm in every room",
+   "zh": "屋里暖了"
+  },
+  "no": {
+   "en": "A cold New Year",
+   "zh": "过年挨冷"
+  },
+  "closes": "2027-01-28",
+  "text": {
+   "en": "Will the underfloor heating in the renovated flat be warm in every room by 28 January 2027?",
+   "zh": "2027 年 1 月 28 日前，新装修的房子每个房间的地暖都能热起来吗？"
+  },
+  "background": {
+   "en": "The flat has been under renovation for about eight months. The contractor is two weeks behind schedule on the heating installation. The landlord's management company needs to sign off on the plumbing changes before the system can be fully tested. Friends are coming for New Year's week. The couple has asked the contractor to prioritise heating but the electrician is booked elsewhere until mid-January. If the heating isn't ready, they plan to use portable electric heaters, which they know will strain the building's electrical supply. They have no fallback plan for a guaranteed warm flat.",
+   "zh": "这套公寓装修了大约八个月，施工方在暖气管道安装上拖了两周。物业需要签字确认水路改造合格后才能进行整体测试。新年那周有朋友来做客。夫妻俩已催施工方优先处理供暖，但电工档期排到了中旬。如果暖气装不好，打算用电暖器凑合，但他们清楚整栋楼的电路负荷可能撑不住。目前没有任何确保屋里暖和的备选方案。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 52
+ },
+ {
+  "id": "software",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will we ship in March as we promised?",
+   "zh": "答应客户三月上线，做得到吗？"
+  },
+  "yes": {
+   "en": "Live on time",
+   "zh": "如期上线"
+  },
+  "no": {
+   "en": "Tell clients it is late",
+   "zh": "通知客户延期"
+  },
+  "closes": "2027-03-12",
+  "text": {
+   "en": "Will the new version pass its final tests and go live by 12 March 2027?",
+   "zh": "新版本能在 2027 年 3 月 12 日前通过最后测试并上线吗？"
+  },
+  "background": {
+   "en": "A team of about six people has been building a new version of their product for eight months. The core features are mostly done, but two integrations still have known bugs and the documentation lagging behind. They promised paying customers a launch in early March. The Spring Festival break wipes out roughly three working weeks in February, so the real runway is short. If they cut the second integration from the release, they could ship on schedule but would disappoint one key account. The decision point is whether the remaining work fits before the holiday crunch or right after it.",
+   "zh": "一个六人团队已经做了八个月的新版本，核心功能基本完成，但两项集成仍有已知缺陷，文档也严重滞后。他们向付费客户承诺三月上线。春节假期吃掉大约三个工作周，时间非常紧。如果砍掉第二项集成，可以按时发布，但会让一个重要客户失望。关键决定是剩余工作能否在假期前或假期刚结束时收尾。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 53
+ },
+ {
+  "id": "game",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will my game earn back the year I spent?",
+   "zh": "做了一年的游戏，回得了本吗？"
+  },
+  "yes": {
+   "en": "Revenue covers the year",
+   "zh": "收入覆盖成本"
+  },
+  "no": {
+   "en": "Savings run out",
+   "zh": "存款见底"
+  },
+  "closes": "2027-04-05",
+  "text": {
+   "en": "Will the independently developed game, launching on a digital storefront on 2027-03-15, generate enough revenue by 2027-04-05 to cover the developer's living costs for the year of work?",
+   "zh": "独立开发的游戏于2027年3月15日在数字发行平台上线后，截至2027年4月5日，收入能否覆盖开发者这一年的生活成本？"
+  },
+  "background": {
+   "en": "An independent developer has spent roughly twelve months building a single-player game and plans to release it on a major digital distribution platform in mid-March 2027. Savings can cover about two more months of living expenses. The launch depends on finishing the build and passing platform review by early March. Wishlists and pre-orders are the only early revenue signal. If the first month underperforms, the only fallback is to take contract work part-time, but that means stopping post-launch updates. A publisher advance was explored but not secured.",
+   "zh": "一名独立开发者花了大约十二个月制作一款单机游戏，计划2027年3月中旬在主流数字发行平台上线。存款仅够再维持两个月生活开支。上线前提是三月初完成构建并通过平台审核。预售和愿望单是早期收入的主要信号。若首月销售不及预期，唯一退路是接外包维持收入，但就得停更后续内容。曾与发行商洽谈预付款，但未达成。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 54
+ },
+ {
+  "id": "video",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the sponsor stay for another season?",
+   "zh": "赞助商还会续下一季吗？"
+  },
+  "yes": {
+   "en": "Second-season sponsorship deal",
+   "zh": "拿到第二季赞助"
+  },
+  "no": {
+   "en": "Series goes dark",
+   "zh": "系列停更"
+  },
+  "closes": "2027-03-29",
+  "text": {
+   "en": "By 29 March 2027, will the current sponsor commit to funding a second season of the video series, making at least one payment or signing a renewal agreement?",
+   "zh": "到2027年3月29日，当前赞助商是否会承诺为视频系列第二季提供资金，至少支付一笔款项或签署续约协议？"
+  },
+  "background": {
+   "en": "The creator produces a weekly video series that runs on a single sponsor's budget, roughly covering production costs but leaving little margin. The first season ends in late January 2027, and the sponsor has not yet said whether they will continue. The sponsor's marketing team evaluates view counts, engagement rates, and whether the brand received enough exposure during the season. If numbers dip even slightly below the agreed targets, the sponsor may redirect funds elsewhere. The creator could try to bring in a second sponsor to reduce risk, but that would require reshaping content and takes time. A decision is expected by mid-March, timed for the sponsor's next budget cycle.",
+   "zh": "这位创作者每周制作一个视频系列，预算全靠单一赞助商，大致能覆盖制作成本但利润很薄。第一季将于2027年1月底结束，赞助商尚未表态是否继续。赞助商的营销团队会根据播放量、互动率和品牌曝光度来评估效果。如果数据哪怕略低于约定目标，赞助商就可能把预算转向其他项目。创作者可以尝试拉第二个赞助商来分散风险，但需要调整内容方向，而且很费时间。决定预计在三月中旬出炉，以配合赞助商下一个预算周期。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 55
+ },
+ {
+  "id": "design",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the client finally pay me?",
+   "zh": "拖了三次的尾款，这次能到账吗？"
+  },
+  "yes": {
+   "en": "Invoice cleared on schedule",
+   "zh": "如期结清尾款"
+  },
+  "no": {
+   "en": "Another round of chasing",
+   "zh": "再次催款无果"
+  },
+  "closes": "2027-03-09",
+  "text": {
+   "en": "Will the full outstanding fee be in the designer's account by 9 March 2027?",
+   "zh": "2027 年 3 月 9 日前，拖欠的尾款能全额到账吗？"
+  },
+  "background": {
+   "en": "A freelance designer finished a branding project in October and issued the final invoice for roughly 60% of the total fee. The client's accounts payable team has pushed payment to the next cycle three times already. Each delay is justified by a different internal approval step. The designer still has to cover rent and software subscriptions in the coming months. Withdrawing the delivered source files is one option, but the designer fears it will burn the relationship and kill any chance of a referral next quarter. Setting a hard deadline before Q2 is the only way to force a decision.",
+   "zh": "一名自由设计师在十月完成了一个品牌设计项目，并开具了占总额约六成的尾款发票。客户财务部门已连续三次将付款推迟到下个审批周期。每次延迟的理由都是不同的内部流程。设计师未来几个月还需要用这笔钱支付房租和软件订阅费。暂停交付源文件是一个选项，但设计师担心这会破坏关系，失去下季度转介绍的机会。在第二季度前设定一个硬性期限，是逼迫对方做出决定的唯一办法。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 56
+ },
+ {
+  "id": "teacher",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will enough pupils sign up for the trip?",
+   "zh": "研学报名，凑得够人吗？"
+  },
+  "yes": {
+   "en": "Trip confirmed and booked",
+   "zh": "研学确认成行"
+  },
+  "no": {
+   "en": "Trip cancelled, fees refunded",
+   "zh": "取消研学退费用"
+  },
+  "closes": "2027-03-22",
+  "text": {
+   "en": "Will the teacher have enough signed-up students and collected fees by 22 March 2027 to confirm the school trip, meaning at least twenty students paid in full?",
+   "zh": "到2027年3月22日，这位老师能否招满至少二十名全额缴费的学生，从而确认研学旅行成行？"
+  },
+  "background": {
+   "en": "A primary school teacher is planning a three-day residential trip for about twenty-five students in mid-April 2027. A quote has been received from a rural outdoor education centre, and a deposit of roughly two thousand yuan is due in early January to hold the dates. Only nine parents have confirmed so far. The school will subsidise part of the cost, but a per-student shortfall of about four hundred yuan remains. Other teachers have offered to chaperone only if the trip goes ahead. If numbers stay low, the deposit is non-refundable and the class will lose the outing.",
+   "zh": "一位小学教师正筹划2027年四月中旬约二十五名学生的三天研学活动。乡下实践教育基地已报价，一月初需缴约两千元定金以保留日期。目前仅九位家长确认。学校会补贴部分费用，但每名学生仍有约四百元缺口。其他老师表示只有成行才愿意带队。若人数不足，定金不退，全班将失去此次出行机会。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 57
+ },
+ {
+  "id": "exam",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will I pass this time?",
+   "zh": "边上班边考证，这次能过吗？"
+  },
+  "yes": {
+   "en": "Passed",
+   "zh": "拿到证书"
+  },
+  "no": {
+   "en": "Again in autumn",
+   "zh": "秋天重考"
+  },
+  "closes": "2027-03-12",
+  "text": {
+   "en": "Will the sitting candidate receive a pass result for the professional certificate exam by 2027-03-12, the date scores are released, confirming enough marks were earned?",
+   "zh": "到2027年3月12日成绩公布时，这位在职考生能否拿到职业资格证书考试的合格结果，确认分数达标？"
+  },
+  "background": {
+   "en": "A full-time job, and study on about five evenings a week. The exam is in mid-January and results come out on 12 March. Fees and books cost nearly two months of spare money. Two of the three papers cover things never met at work, and practice scores are just around the pass mark. The next chance is in autumn.",
+   "zh": "全职上班，每周大约五个晚上备考。一月中旬考试，3 月 12 日出成绩。报名费和教材花了近两个月的闲钱。三科里有两科是工作中没碰过的内容，模拟分一直在及格线上下。这次不过，要等秋天再考。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 58
+ },
+ {
+  "id": "research",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will this grant keep my team together?",
+   "zh": "这次基金，保得住团队吗？"
+  },
+  "yes": {
+   "en": "Funded",
+   "zh": "基金获批"
+  },
+  "no": {
+   "en": "The team breaks up",
+   "zh": "团队散了"
+  },
+  "closes": "2027-03-12",
+  "text": {
+   "en": "Will the grant application submitted before the 2027-01-15 deadline receive funding sufficient to retain the three postdoctoral researchers by the notification date of 2027-03-12?",
+   "zh": "2027年1月15日截止前提交的基金申请，能否在2027年3月12日通知日前获得足以留任三名博士后研究人员的资助？"
+  },
+  "background": {
+   "en": "The group has lived on short-term money for eighteen months. The contracts of three postdocs end in March. The grant would pay two years of wages and materials. The proposal is due on 15 January and rests on first results that are still being collected; if they are weak, reviewers will mark it down. There is no other money in sight.",
+   "zh": "课题组靠短期经费撑了十八个月。三名博士后的合同三月到期。基金若批下来，够发两年工资和买耗材。申请书 1 月 15 日截止，里面要用的初步数据还在收集，数据不够有力就会被压分。目前没有别的经费来源。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 59
+ },
+ {
+  "id": "hotel",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will my rooms fill for the holiday?",
+   "zh": "春节这周，房间订得满吗？"
+  },
+  "yes": {
+   "en": "Fully booked",
+   "zh": "满房"
+  },
+  "no": {
+   "en": "Half empty rooms",
+   "zh": "半空"
+  },
+  "closes": "2027-01-25",
+  "text": {
+   "en": "Will the guesthouse have every room booked for the week of the Spring Festival by 25 January 2027?",
+   "zh": "到2027年1月25日，这家民宿春节那周的房间能全部订完吗？"
+  },
+  "background": {
+   "en": "A small guesthouse of eight rooms in a tourist town near the mountains. The Spring Festival rush is the one week that decides most of the yearly profit. Bookings opened in October but are running two weeks behind the same period last year. Two nearby guesthouses lowered their rates, squeezing prices. The owner has not yet decided whether to cut rates further or hold firm and risk empty rooms. The last day to accept free cancellations is 25 January; after that the numbers are locked in.",
+   "zh": "山区旅游小镇上有一家八间房的小民宿。春节那周的生意决定全年大部分利润。十月开始接受预订，但进度比去年同期慢了两周。附近两家民宿降价抢客，压低了整体价格。房东还没决定是继续降价还是咬牙撑住、冒空房的风险。1月25日是免费取消的最后期限，过了这天数字就定死了。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 60
+ },
+ {
+  "id": "tour",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the January group have enough people?",
+   "zh": "一月的团，凑得够 16 个人吗？"
+  },
+  "yes": {
+   "en": "The group goes",
+   "zh": "按期成团"
+  },
+  "no": {
+   "en": "Cancelled at a loss",
+   "zh": "取消，还亏钱"
+  },
+  "closes": "2027-01-20",
+  "text": {
+   "en": "Will at least 16 paying guests be signed up when the group leaves on 20 January 2027?",
+   "zh": "2027 年 1 月 20 日出发时，付费报名的客人能达到 16 人吗？"
+  },
+  "background": {
+   "en": "A six-day mountain tour leaves on 20 January. It needs 16 guests to pay for the bus and the group rate at the hotels. Nine have signed up. January is low season. Another operator in town runs a similar tour. The guide can lose money on it or move it to February, but the hotels give nothing back after 5 January.",
+   "zh": "六天的山区线路，1 月 20 日出发，满 16 人才够付包车和酒店团队价。目前 9 人报名。一月是淡季。同城还有一家做类似线路。人数不够，要么贴钱，要么改到二月，但 1 月 5 日后酒店不退款。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 61
+ },
+ {
+  "id": "hiring",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Can I fill all four sales jobs by March?",
+   "zh": "四个销售，三月前招得齐吗？"
+  },
+  "yes": {
+   "en": "Full quota filled",
+   "zh": "满编达标"
+  },
+  "no": {
+   "en": "Seats stay empty",
+   "zh": "还是缺人"
+  },
+  "closes": "2027-03-19",
+  "text": {
+   "en": "By 19 March 2027, will all four sales representatives promised to the leadership team have signed contracts and confirmed a start date within two weeks of that deadline? Yes only if every one of the four is past the offer stage with a concrete onboarding date.",
+   "zh": "到2027年3月19日，管理层承诺招的四名销售代表是否都已签约、且确认在截止日期两周内到岗？仅当四人均已发offer并确定入职日期，才算Yes。"
+  },
+  "background": {
+   "en": "One person handles all hiring for a sixty-person company. Four sales roles have been open since October and the head of sales needs them for a new-quarter push. The market for experienced reps in this city is thin and two candidates have already walked after accepting. A freelance agency was brought in as backup but costs money the finance team has not approved yet. If the four are not filled by mid-March, the sales targets for the new quarter will be missed and the recruiter's own position comes under review.",
+   "zh": "一人负责六十人公司的全部招聘。四个销售岗从十月开到现在，销售负责人等着新人撑新季度。本地资深销售候选人稀缺，已有两人接了offer又跑掉。找了家猎头做后备，费用财务还没批。三月中最少两个没到岗，新季度目标就要落空，招聘负责人自身岗位也受质疑。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 62
+ },
+ {
+  "id": "agent",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will I get my whole deposit back?",
+   "zh": "退租，押金拿得回全部吗？"
+  },
+  "yes": {
+   "en": "Full deposit returned",
+   "zh": "全额退押金"
+  },
+  "no": {
+   "en": "Heavy deductions taken",
+   "zh": "押金被大幅扣减"
+  },
+  "closes": "2027-03-05",
+  "text": {
+   "en": "Will the tenant pass the end-of-lease inspection by 5 March 2027 without deductions beyond the agreed wear-and-tear allowance, such that the full security deposit is returned?",
+   "zh": "到2027年3月5日，租户能否通过退租验房，扣款不超过约定的自然损耗范围，从而拿回全部押金？"
+  },
+  "background": {
+   "en": "A small one-bedroom flat has been rented for just over two years and the lease ends in early March. The walls near the kitchen have stains and one bathroom tile is cracked. The landlord's agent has said these will be charged against the deposit, which is roughly one month's rent. The tenant has kept the original move-in photos but has not done a professional repair. A handyman quoted a modest sum for touch-up paint and tile replacement. The tenant is not sure whether the agent will accept the repairs or insist on deductions anyway. If the agent is firm, the tenant may have to pay out of pocket or negotiate a partial settlement.",
+   "zh": "一间小一居室租了刚满两年，租约三月初到期。厨房附近墙面有污渍，卫生间一块瓷砖裂了。中介说过这些要从押金里扣，押金大约一个月租金。租户留着当初入住时拍的照片，但还没找人专业维修。师傅报了个不高的价，够补漆和换瓷砖。租户拿不准中介会接受维修还是照样扣钱。如果中介态度强硬，可能得自掏腰包或争取部分协商。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 63
+ },
+ {
+  "id": "charity",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the fair cover its costs this year?",
+   "zh": "今年义卖会能回本吗？"
+  },
+  "yes": {
+   "en": "The fair turns a profit",
+   "zh": "义卖会盈利"
+  },
+  "no": {
+   "en": "The fair loses money",
+   "zh": "义卖会亏本"
+  },
+  "closes": "2027-03-05",
+  "text": {
+   "en": "Will the charity fair on 5 March 2027 take in more than it costs?",
+   "zh": "2027 年 3 月 5 日的义卖会，收入能超过开支吗？"
+  },
+  "background": {
+   "en": "Eight volunteers hold a fair every year for a local charity. They rent a hall, invite about twenty stalls and sell donated things. This year the rent is higher and new permits and insurance are needed, about twenty thousand yuan in all. Last year it barely broke even. It is not clear yet how many stalls will come or whether the raffle will be allowed in time. Without the raffle the fair still runs but earns much less.",
+   "zh": "八名志愿者每年办一场义卖会，为本地慈善机构筹款。租礼堂，请大约二十个摊位，卖捐来的东西。今年租金涨了，还要办新的许可和保险，一共约两万元。去年刚好持平。有多少摊位来、抽奖能不能及时批下来，都还不清楚。没有抽奖也能办，但收入会少很多。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 64
+ },
+ {
+  "id": "sport",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will I find fifteen volunteers for the race?",
+   "zh": "跑步赛，招得到 15 个志愿者吗？"
+  },
+  "yes": {
+   "en": "Volunteer roster filled",
+   "zh": "志愿者名单招满"
+  },
+  "no": {
+   "en": "Roster too thin to race",
+   "zh": "人手不够开不了赛"
+  },
+  "closes": "2027-03-12",
+  "text": {
+   "en": "By 2027-03-12, will the organiser have confirmed at least fifteen volunteers signed up for the spring 5K, counting only people who have replied yes in writing?",
+   "zh": "到2027年3月12日，组织者是否已确认至少十五名志愿者书面回复同意参加春季五公里跑的赛事服务？"
+  },
+  "background": {
+   "en": "A running club of sixty holds a five-kilometre race every spring. The route is approved, but there are no helpers yet for water, timing and the course. Last year only nine came and the start was an hour late. January and February are slow months. There can be fewer water points, but with fewer than five the city withdraws its permit. The city needs the final plan in mid-March.",
+   "zh": "六十人的跑步团每年春天办一场五公里赛。路线已获批，但补水、计时、引导的志愿者还没有着落。去年只来了九人，起跑晚了一小时。一二月很难招人。补给站可以减少，但少于五个，市里就不给许可。三月中旬要向市里交最终方案。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 65
+ },
+ {
+  "id": "museum",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Will the exhibition open in mid-March as planned?",
+   "zh": "展览三月中能按时开幕吗？"
+  },
+  "yes": {
+   "en": "Exhibition opens on time",
+   "zh": "展览如期开幕"
+  },
+  "no": {
+   "en": "Opening put off",
+   "zh": "开幕推迟"
+  },
+  "closes": "2027-03-15",
+  "text": {
+   "en": "Will the exhibition open to the public by 15 March 2027?",
+   "zh": "2027 年 3 月 15 日前，这场小展览能向公众开放吗？"
+  },
+  "background": {
+   "en": "A curator has assembled roughly twenty works by three emerging artists for a show in a small independent space. Loans from two private collectors are still unconfirmed, and the venue's installation crew is booked solid through January. The budget covers printing and framing but not shipping, which will require an emergency fundraise. One artist insists on a piece that may not pass the venue's climate controls. A bilingual catalogue is planned but no translator has been hired yet.",
+   "zh": "一位策展人正在为独立小空间筹备一个约二十件作品、涉及三位年轻艺术家的展览。两位私人收藏家的借展意向尚未最终确认，场地的布展团队一月份档期已满。预算仅够覆盖印刷和装框，运输费需要通过紧急筹款解决。其中一位艺术家坚持展出的一件作品可能不符合场地的温湿度条件。双语图录已有计划，但尚未聘请翻译。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 66
+ },
+ {
+  "id": "energy",
+  "asked": "2026-12-29",
+  "ask": {
+   "en": "Can we finish three roofs before the holiday?",
+   "zh": "年前装得完三户光伏吗？"
+  },
+  "yes": {
+   "en": "Three roofs running",
+   "zh": "三户都通电"
+  },
+  "no": {
+   "en": "Slips past the holiday",
+   "zh": "拖到年后"
+  },
+  "closes": "2027-02-03",
+  "text": {
+   "en": "Will the crew have three rooftop solar systems switched on and signed off by 3 February 2027?",
+   "zh": "2027 年 2 月 3 日前，小队能完成三套屋顶光伏，并且通电、由客户签收吗？"
+  },
+  "background": {
+   "en": "A small crew of four installs rooftop solar panels for homes and shops across the city. The winter rush before year-end left two jobs half-finished: one roof needs new flashing, another is waiting on an inverter shipment that was delayed. January is normally quiet, so the boss set a target of three completed installations before the Spring Festival break to keep cash flow healthy. The crew depends on a single warehouse for panels and brackets, and stock is running low. If one more job slips past the holiday, the crew risks losing two of its electricians to a competitor who is hiring aggressively right now.",
+   "zh": "一支四人小队在市区为住户和商铺安装屋顶光伏。年底前赶工留下两套未完工的活：一套屋顶需要重新做防水，另一套在等延迟到货的逆变器。一月本是淡季，老板定下春节前完成三套的目标以保证现金流。全队依赖一个仓库供应光伏板和支架，库存已经偏低。若再多一单拖过假期，全队可能因此流失两名电工——目前有同行在高薪抢人。"
+  },
+  "criteria": "",
+  "news": [],
+  "outcome": null,
+  "n": 67
+ }
+]

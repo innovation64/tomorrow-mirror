@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/logo.svg" alt="明日镜的标志：椭圆金镜里一条路分成两支，其中一支通向升起的太阳" width="130"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-white.svg"><img src="docs/images/logo.svg" alt="明日镜的标志：椭圆镜里升起半轮太阳" width="130"></picture></p>
 
 <h1 align="center">明日镜 Tomorrow Mirror</h1>
 
@@ -14,17 +14,31 @@
 
 <p align="center"><img src="docs/images/hero.jpg" alt="黄昏的图书馆里，四个人望向一面金色的镜子，镜中有许多分岔的路" width="100%"></p>
 
-<p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/?lang=zh"><img src="docs/images/demo.gif" alt="网页演示：读 2026 年 10 月 29 日的新闻，给出预测，看智能体的理由，再看结果和各方得分" width="100%"></a></p>
+<p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/?lang=zh"><img src="docs/images/demo.zh.gif" alt="网页演示：把开店这件事放进镜子，看哪里会出岔子、哪一步最管用，再沿一条路走到底" width="100%"></a></p>
+
+## 在它发生之前，先走一遍
+
+你手上有件有日子的事：店要开张，论文要交，要带爸妈出门。把它放进镜子，你会拿到：
+
+- **最容易在哪里出岔子，** 大概在哪一天前后；
+- **今天做哪一小步最管用，** 六个里挑，要说的话已经写好，复制就能发；
+- **哪几天该回头看一眼，** 到时应该看到什么，还能存进日历提醒你。
+
+然后走进去。从今天到那一天分成三段，每一段世界都有三种走法。改动一件小事，再一个岔口一个岔口地跟着它：它可能越传越大，也可能半路就被吸收。每个数字都能点开，看[它是怎么来的](#一个数字是怎么来的)。
+
+演示里有 32 件事可以试，从婚礼、咖啡馆到农场、工厂和考试；还有去年秋天的 33 个真实日子，结局都已揭晓，用来考考这面镜子。
+
+## 为什么要检验
 
 谁都可以问语言模型未来会怎样，难的是知道该不该信。明日镜把真实的题目放回提问的那一天，只给当周公开的新闻，然后逐题记分。
 
-这个仓库里有：
+仓库里还有做预测的模型、数据和成绩：
 
 - **开放权重的世界模型。** [Tomorrow-Mirror-27B](MODEL_CARD.md) 是在 10,797 道已揭晓的题上训练的 Qwen3.8-27B，直接给出事件发生的概率。
 - **四个会争论的智能体。** 历史学者、局内人、新闻记者、怀疑者各写一条因果链，每一步注明依据哪条新闻，读过彼此的理由后再修改判断。
 - **会看成绩的群体。** 按每个成员在当时已揭晓题目上的表现分配权重。
 - **一份数据集。** [说明在这里](data/README.md)：13,199 道真实题目，带日期的新闻、市场价格和真实结果。
-- **一个小游戏。** 在浏览器里先写下你的预测，再看看你和智能体、市场谁更准。
+- **一场能玩的测试。** 先猜一个真实日子的结局，走一遍，再看看你和镜子、我们的模型、市场谁更准。
 
 ## 结果
 
@@ -83,7 +97,28 @@ python3 -m mirror ask "Will ... happen by 31 March 2027?" --closes 2027-03-31 --
 
 用云端服务时设置 `MIRROR_API`、`MIRROR_KEY`、`MIRROR_MODEL`；如果对方不支持结构化输出，再加 `MIRROR_PLAIN=1`。
 
-## 它是怎么做的
+## 镜子里的世界
+
+| 世界模型的组成 | 在镜子里是什么 |
+|---|---|
+| 状态 | 当天已知的情况，加上描述局势的三件事 |
+| 动作 | 你改动的一件小事，六个里选一个 |
+| 转移 | 下一段的三种走法，各有原因和可能性 |
+| 推演 | 走三段，从今天到那一天共 27 条路 |
+| 因果 | 每个改动沿同样的路追下去，只能通过它已经改变的东西起作用 |
+| 检验 | 每条路的结局与真实结果对照 |
+
+这个世界由原版的 [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) 推演，我们还没有为此训练过它。
+
+**能信几分。** 在 36 个过去的日子上（演示里能选到其中 33 个），它的 Brier 分数是 0.255，永远猜 50% 是 0.250，也就是说这些可能性目前还不比抛硬币准。个人事情上的可能性完全没有检验过。请用它找出哪里会出岔子、该去问什么，不要当成胜算。上面的成绩表属于另一个专做预测的模型 Tomorrow-Mirror-27B。
+
+### 一个数字是怎么来的
+
+页面把六个环节依次摆出来，并标明每一环是什么性质：今天的事实，公开统计里同类事情成了多少，模型的一步步推演，你的改动，关于怎样把它做成的研究，以及哪天检验。找不到可靠统计的地方，页面会直说。
+
+在这条链的旁边，而不是里面，有 27 种人们用来面对未来的仪式和测验：龟卜、蓍草、掷筊、塔罗、卢恩、罗马观鸟、手相、人格测验等等，都要你亲手做一遍。它们指出世界里值得看一眼的地方，不改变任何可能性，也不替你算命。
+
+## 预测是怎么做的
 
 <p align="center"><img src="docs/images/story.jpg" alt="四幅画面：清晨书桌上的报纸，四个人围桌争论，镜中分岔的路，日出窗前的天平和日历" width="100%"></p>
 
@@ -120,6 +155,7 @@ python3 scripts/evaluate.py
 - 测试题只来自 7 个提问日，所以区间是粗略的。
 - 新闻只覆盖世界大事，多数市场题找不到相关新闻。
 - 只能回答“是或否”的题。
+- 演示里分岔的世界没有训练过，在过去的日子上还没有胜过抛硬币。能检验的只有结局，中间的路是想象出来的。
 - 智能体的理由是模型写出来的文字。我们能检查它引用的新闻确实存在，不能证明它的概率真是这样算出来的。
 - 这是研究原型，请不要用它交易、下注，或做影响他人的决定。
 
@@ -133,4 +169,4 @@ python3 scripts/evaluate.py
 
 ## 许可与致谢
 
-代码和模型权重采用 [Apache 2.0](LICENSE)，数据采用 [CC BY-SA 4.0](data/README.md#licence)。题目来自 [ForecastBench](https://www.forecastbench.org)，新闻来自[维基百科](https://en.wikipedia.org/wiki/Portal:Current_events)，基座模型是 [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B)，插图由 ChatGPT 绘制。
+代码和模型权重采用 [Apache 2.0](LICENSE)，数据采用 [CC BY-SA 4.0](data/README.md#licence)。题目来自 [ForecastBench](https://www.forecastbench.org)，新闻来自[维基百科](https://en.wikipedia.org/wiki/Portal:Current_events)，基座模型是 [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B)，演示里的世界由 [Qwen4](https://huggingface.co/Qwen/Qwen4-35B-A3B) 推演，插图由 ChatGPT 绘制。
