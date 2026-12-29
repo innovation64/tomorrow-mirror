@@ -3,8 +3,15 @@ const T = {
   en: {
     lead: "What have you got coming up?", leadNote: "Put it in the mirror and live it once before it happens. See where it is likely to go wrong, and which small step today helps most.",
     test: "Put the mirror to the test", testNote: "Real days from last autumn, already settled. Guess, walk in, then compare with what really happened.", by: d => `by ${d}`, left: n => `${n} days to go`,
+    alone: {
+      note: "No chance is given here: the model that works out new matters is not running on this page. What follows is yours to fill in, and it stays in this browser.",
+      near: "Close to yours, already worked out", nearNote: "Not your matter, but the weak links are often the same.", none: "Nothing in the list comes close to it.",
+      weak: "Where could it go wrong?", weakHint: "The one thing that, if it slips, takes the rest with it", when: "How will you notice?", whenHint: "e.g. the sign maker has not confirmed by Friday", then: "What do you do then?", thenHint: "e.g. open with a printed banner",
+      look: "Look again on these days", first: "Has the weak link held? If not, start the other way now.", second: "Last day on which a change still helps. Keep going, or give something up?", last: "The day itself. Write down how it went.", save: "Save the days to my calendar", again: "Change what I wrote",
+      no: "The mirror does not answer matters of life and death, illness, lawsuits or investments. Please ask someone who is trained for it.", care: "This sounds heavy. Please talk to someone now: a person you trust, or the emergency or crisis line where you live. The mirror is not the right place for this.",
+    },
     mine: "Something else? Say it in a sentence", mineHint: "e.g. I open my flower shop, the sign is not up yet", mineDay: "The day it has to be done", mineGo: "Look ahead", minePast: "Choose a day from next week on.", mineFail: "The mirror could not build this one. Try again.",
-    building: ["Laying out where things stand today", "Looking for the steps you can take", "Trying each step on every road"], buildNote: "This takes about a minute or two.",
+    building: ["Looking up what it hangs on", "Laying out where things stand today", "Looking for the steps you can take", "Trying each step on every road"], buildNote: "This takes about a minute or two.",
     gut: "Gut feeling: will it work out?", asIs: (p, y) => `As things stand: ${p} for “${y}”`, gutYes: "You felt it would work out.", gutNo: "You felt it would not.",
     weak: "Where it is likely to go wrong", weakAt: (d, p) => `Around ${d}, ${p} likely`, weakDrop: (a, b) => `If it does, your chance falls from ${a} to ${b}.`,
     best: "What helps most today", bestNone: "No single step moves this much. The first one still costs least to try.", cost: "It costs you", ready: "Ready to send", copy: "Copy the message", copied: "Copied", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "Other steps",
@@ -13,7 +20,7 @@ const T = {
     pick: "Choose a day",
     lang: "中文", code: "Code and model weights on GitHub", load: "The mirror is still misty. One moment.",
     broken: "This day could not be loaded. Choose another one, or reload the page.",
-    news: "In the news", noNews: "No news from that week bears on this.", rules: "What counts as Yes", source: "Original question",
+    news: "In the news", searching: "Searching for", kept: "Kept", nothing: "Nothing usable found. Going on with what is usual for such matters.", noNews: "No news from that week bears on this.", rules: "What counts as Yes", source: "Original question",
     guess: "What do you think?", yes: "Yes", no: "No", back: "Other days",
     next: d => `By ${d}, what happens?`, self: "Let chance choose", likely: p => `${p} likely`,
     seen: "You arrive at one possible tomorrow", rise: "See the other roads", was: p => `was ${p}`,
@@ -47,8 +54,15 @@ const T = {
   zh: {
     lead: "你手上有什么快到日子的事？", leadNote: "把它放进镜子，在它发生之前先走一遍。看看哪里最可能出岔子，今天做哪件小事最管用。",
     test: "考考这面镜子", testNote: "去年秋天的真实日子，结果都已揭晓。先猜，再走进去，最后和真实结果对一对。", by: d => `${d}前`, left: n => `还有 ${n} 天`,
+    alone: {
+      note: "这里不给可能性：推演新事情的模型没有接在这个网页上。下面几栏由你来填，只留在你的浏览器里。",
+      near: "和你这件最像、已经推演过的", nearNote: "不是你的事，但容易出错的地方常常一样。", none: "列表里没有和它相近的事。",
+      weak: "最可能卡在哪里？", weakHint: "哪一样一拖，后面全跟着拖", when: "到时候怎么看得出来？", whenHint: "例如：周五前招牌厂还没回话", then: "那时你就做什么？", thenHint: "例如：先挂打印的横幅开张",
+      look: "这几天回来看一眼", first: "最容易卡住的那一样，稳住了吗？没有，就现在换办法。", second: "再往后，改什么都难来得及。照原样走，还是舍掉一样？", last: "到日子了。记下结果如何。", save: "把这几天存进日历", again: "改一改我写的",
+      no: "生死、疾病、官司和投资的事，镜子不回答。请去问懂行的人。", care: "这听起来很沉重。请现在就找人说说：你信得过的人，或者当地的急救、心理援助热线。这面镜子帮不上这件事。",
+    },
     mine: "不在上面？用一句话说说你的事", mineHint: "例如：我的花店要开张，招牌还没装好", mineDay: "哪天之前要办成", mineGo: "照一照", minePast: "请选一周以后的日子。", mineFail: "镜子没能照出这件事，请再试一次。",
-    building: ["正在摆出现在的情形", "正在找你能做的几步", "正在把每一步放到每条路上试"], buildNote: "大约要一两分钟。",
+    building: ["正在查这件事靠什么成", "正在摆出现在的情形", "正在找你能做的几步", "正在把每一步放到每条路上试"], buildNote: "大约要一两分钟。",
     gut: "凭感觉，这事能成吗？", asIs: (p, y) => `照现在这样走，「${y}」的可能性是 ${p}`, gutYes: "你凭感觉觉得能成。", gutNo: "你凭感觉觉得悬。",
     weak: "最容易出岔子的地方", weakAt: (d, p) => `${d}前后，可能性 ${p}`, weakDrop: (a, b) => `真这样的话，把握会从 ${a} 掉到 ${b}。`,
     best: "今天做什么最管用", bestNone: "没有哪一步能明显改变结果，先做最省事的就好。", cost: "要花", ready: "现在就能发出去的话", copy: "复制这段话", copied: "已复制", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "其他几步",
@@ -57,7 +71,7 @@ const T = {
     pick: "选一天",
     lang: "English", code: "GitHub 上的代码与模型权重", load: "镜中还有雾，请稍等。",
     broken: "这一天没有载入成功。换一天，或者刷新页面。",
-    news: "当时的新闻", noNews: "那一周没有与此直接相关的新闻。", rules: "怎样算「会」", source: "查看原题",
+    news: "当时的新闻", searching: "正在搜", kept: "留下", nothing: "没有查到用得上的。下面按这类事通常的情况推。", noNews: "那一周没有与此直接相关的新闻。", rules: "怎样算「会」", source: "查看原题",
     guess: "你觉得呢？", yes: "会", no: "不会", back: "换一天",
     next: d => `到 ${d}，会发生什么？`, self: "听天由命", likely: p => `可能性 ${p}`,
     seen: "你走到了一种可能的明天", rise: "看看其他的路", was: p => `原来 ${p}`,
@@ -269,7 +283,7 @@ const walked = () => { let list = day.trees[change]; return path.map(i => { cons
 function show(name, ...kids) {
   table?.end(); table = null;
   const fresh = view !== name || name === "omen";
-  view = name; $("stage").dataset.view = name; $("stage").dataset.side = ["door", "ask", "omen", "bend", "plan", "build", "chain"].includes(name) ? "left" : "foot";
+  view = name; $("stage").dataset.view = name; $("stage").dataset.side = ["door", "ask", "omen", "bend", "plan", "build", "alone", "chain"].includes(name) ? "left" : "foot";
   $("words").replaceChildren(...kids.filter(Boolean)); $("stage").dataset.part = ""; if (fresh) $("words").scrollTop = 0;
   $("chances").replaceChildren();
   state(); keeper?.glow(name === "omen" ? 1 : 0); tell();
@@ -295,7 +309,7 @@ function door() {
   const tabs = groups.map(([name], i) => { const b = button("tab", () => { topic = i; door(); $("words").querySelectorAll(".tab")[i].focus({ preventScroll: true }); }, name); b.setAttribute("aria-pressed", i === topic); return b; });
   const last = topic === groups.length - 2, signs = questions.length && !groups[topic][1];
   if (signs) { show("door", title("h1", t().omen), el("p", "note", t().signLead), el("div", "tabs", ...tabs), rites(r => { chosen = r; topic = 0; door(); focus(); })); $("stage").dataset.part = "choose"; return; }
-  show("door", title("h1", t().lead), el("p", "note", last && questions.length ? t().testNote : t().leadNote), chosen ? el("p", "points", t().chosen(say(chosen.name)), " ", button("plain", () => { chosen = null; door(); focus(); }, t().unchoose)) : null, questions.length ? el("div", "tabs", ...tabs) : null, questions.length ? el("div", "days", ...groups[topic][1].map(row)) : null, live && questions.length ? mine() : null);
+  show("door", title("h1", t().lead), el("p", "note", last && questions.length ? t().testNote : t().leadNote), chosen ? el("p", "points", t().chosen(say(chosen.name)), " ", button("plain", () => { chosen = null; door(); focus(); }, t().unchoose)) : null, questions.length ? el("div", "tabs", ...tabs) : null, questions.length ? el("div", "days", ...groups[topic][1].map(row)) : null, questions.length ? mine() : null);
 }
 const personalAt = i => !!questions[i].ask;
 const soon = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -304,11 +318,44 @@ function mine() {  // the visitor's own matter and its day
   Object.assign(date, { type: "date", min: soon(7), max: soon(365), value: soon(45), required: true }); date.setAttribute("aria-label", t().mineDay);
   const form = el("form", "write", box, date, Object.assign(el("button", "go", t().mineGo), { type: "submit" }));
   form.noValidate = true;
-  form.onsubmit = e => { e.preventDefault(); if (!box.value.trim()) return box.focus(); if (!date.value || date.value < soon(7) || date.value > soon(365)) { said.textContent = t().minePast; return date.focus(); } build(box.value.trim(), date.value); };
+  form.onsubmit = e => { e.preventDefault(); if (!box.value.trim()) return box.focus(); if (!date.value || date.value < soon(7) || date.value > soon(365)) { said.textContent = t().minePast; return date.focus(); } (live ? build : alone)(box.value.trim(), date.value); };
   return el("div", "mine", el("p", "ask", t().mine), form, said);
+}
+// Without a model nothing is worked out. The visitor still leaves with the weak link, a plan for it and the days to look again.
+const HEAVY = /自杀|自殺|自残|轻生|輕生|不想活|想死|suicid|kill myself|self.?harm|end my life/i;
+const BARRED = /癌|肿瘤|腫瘤|手术|手術|病情|治好|确诊|確診|怀孕|懷孕|死亡|去世|寿命|壽命|官司|诉讼|訴訟|判刑|坐牢|股票|股市|炒股|基金(?:涨|跌|收益)|比特币|比特幣|加密|期货|期貨|彩票|赌|賭|cancer|tumou?r|surgery|illness|disease|diagnos|pregnan|\bdie\b|death|lawsuit|court case|prison|\b(?:stocks|shares|stock (?:market|price))\b|\b(?:buy|sell) (?:\w+ )?stock\b|bitcoin|crypto|lottery|gambl|\bbet\b/i;
+const KINDS = [  // what a matter is about, and the prepared plans of that kind
+  [/婚|求婚|生日宴|wedding|marri|party/i, ["wedding"]], [/展会|参展|參展|样品|樣品|trade fair|sample/i, ["samples", "export"]],
+  [/(开|開).{0,6}(张|張|业|業|店)|(店|铺|鋪|馆|館|咖啡|奶茶|花店|工作室).{0,12}(开|開|签|簽|装|裝)|shop|caf[eé]|store|studio/i, ["cafe", "restaurant"]], [/菜单|菜單|餐厅|餐廳|饭店|飯店|外卖|外賣|restaurant|menu/i, ["restaurant", "cafe"]],
+  [/库存|庫存|清仓|清倉|服装|服裝|卖完|賣完|stock|clothes/i, ["retail", "launch"]], [/回家|车票|車票|抢票|搶票|春运|春運|年夜|train ticket|home for/i, ["home"]], [/旅行|旅游|旅遊|出国|出國|签证|簽證|机票|機票|樱花|櫻花|travel|trip|visa|flight|holiday/i, ["japan", "home"]],
+  [/论文|論文|毕业|畢業|答辩|答辯|投稿|thesis|paper|dissertation|graduat/i, ["thesis", "research"]], [/考试|考試|考研|考公|考证|考證|高考|雅思|托福|驾照|駕照|比赛|比賽|竞赛|競賽|exam|test|competition|contest/i, ["exam"]], [/基金|课题|課題|申请|申請|经费|經費|grant|funding|application/i, ["research"]],
+  [/新品|上架|发布|發布|众筹|眾籌|launch|release|crowdfund/i, ["launch", "software"]], [/上线|上線|软件|軟件|小程序|网站|網站|app\b|software|website/i, ["software", "game"]], [/游戏|遊戲|\bgame/i, ["game"]],
+  [/演出|音乐会|音樂會|演唱|票房|话剧|話劇|concert|show|gig/i, ["concert"]], [/视频|視頻|直播|粉丝|粉絲|赞助|贊助|video|sponsor|channel/i, ["video"]], [/尾款|欠款|欠薪|回款|到账|到賬|invoice|owe|get paid|pay me/i, ["design", "logistics"]], [/工资|工資|薪|payroll|wages|salary/i, ["logistics"]],
+  [/装修|裝修|暖气|暖氣|新房|搬家|renovat|kitchen|moving/i, ["renovation", "agent"]], [/租|押金|房东|房東|rent|deposit|landlord|lease/i, ["agent"]], [/工地|施工|地基|交房|浇|澆|construction|foundation|building/i, ["building"]], [/光伏|太阳能|太陽能|安装|安裝|solar|install/i, ["energy", "renovation"]],
+  [/工厂|工廠|产线|產線|验收|驗收|投产|投產|factory|production/i, ["factory"]], [/报关|報關|清关|清關|船期|集装箱|集裝箱|物流|发货|發貨|快递|快遞|container|customs|ship|deliver/i, ["export", "logistics"]],
+  [/种|種|果园|果園|收成|farm|harvest|crop/i, ["farm"]], [/养鱼|養魚|鱼塘|魚塘|养殖|養殖|fish/i, ["fishery"]], [/民宿|酒店|客房|guesthouse|hotel|airbnb/i, ["hotel"]], [/带团|帶團|跟团|跟團|tour/i, ["tour"]], [/招聘|招人|招到|找工作|面试|面試|入职|入職|hir|recruit|job/i, ["hiring"]],
+  [/义卖|義賣|募捐|慈善|charity|fund.?rais/i, ["charity"]], [/志愿|志願|跑步|马拉松|馬拉松|volunteer|marathon|race/i, ["sport"]], [/展览|展覽|画展|畫展|开幕|開幕|exhibition|museum/i, ["museum"]], [/研学|研學|春游|春遊|报名|報名|班级|班級|enrol|sign up|pupil|class/i, ["teacher", "tour"]],
+];
+const near = text => [...new Set(KINDS.filter(([cue]) => cue.test(text)).flatMap(x => x[1]))].map(id => plans[id]).filter(i => i !== undefined).slice(0, 2);
+function alone(text, closes) {
+  const a = t().alone, back = button("plain", () => { topic = 0; door(); const f = $("words").querySelector(".mine"); f.querySelector(".own").value = text; f.querySelector(".until").value = closes; f.querySelector(".own").focus(); }, a.again);
+  chosen = null; ++turn; stopLive(); scrollTo(0, 0);
+  if (HEAVY.test(text) || BARRED.test(text)) { show("alone", title("h1", text), el("p", "event", HEAVY.test(text) ? a.care : a.no), el("div", "pair", button("plain", home, t().other))); return focus(); }
+  const days = Math.round((Date.parse(closes) - Date.parse(soon(0))) / 864e5), dates = [soon(Math.round(days / 3)), soon(Math.round(days * 2 / 3)), closes], like = near(text);
+  const field = (name, hint) => { const box = el("textarea", "own"); box.rows = 2; box.maxLength = 200; box.placeholder = hint; const l = el("label", "", el("b", "", name), box); return [l, box]; };
+  const [weak, w] = field(a.weak, a.weakHint), [sign, s] = field(a.when, a.whenHint), [then, d] = field(a.then, a.thenHint);
+  const plan = () => [[a.weak, w], [a.when, s], [a.then, d]].filter(x => x[1].value.trim()).map(x => `${x[0]} ${x[1].value.trim()}`).join("\n");
+  show("alone", el("p", "date", `${when(closes, true)}${lang === "zh" ? "，" : ", "}${t().left(days)}`), title("h1", text), el("p", "note", a.note), el("div", "sheet",
+    el("section", "weak", weak, sign, then),
+    el("section", "act", el("h2", "", a.near), el("p", "note", like.length ? a.nearNote : a.none), el("div", "days", ...like.map(i => button("day", () => choose(i), el("time", "", t().by(when(questions[i].closes))), el("span", "", say(DAYS[i].ask)))))),
+    el("section", "look", el("h2", "", a.look), el("ul", "", ...[a.first, a.second, a.last].map((x, i) => el("li", "", el("time", "", when(dates[i])), el("p", "", x)))), button("plain", () => save(`mine-${closes}`, [a.first, a.second, a.last].map((x, i) => [dates[i], text, `${x}\n${plan()}`])), a.save))),
+    el("div", "pair", back, button("plain", home, t().other)));
+  focus();
 }
 async function build(text, closes) {  // the model builds the visitor's own world while they wait
   stopLive(); const mineTurn = ++turn, ctl = stream = new AbortController(), draw = (n, ...more) => show("build", title("h1", text), el("ol", "steps", ...t().building.map((x, i) => el("li", i < n ? "done" : i === n ? "now" : "", x))), el("p", "note", t().buildNote), ...more);
+  const asked = []; let looked = null;
+  const sources = () => looked ? looked.length ? [el("p", "ask", t().kept), el("ul", "news", ...looked.map(x => el("li", "", say(x.text), " ", link([x.title, x.url]))))] : [el("p", "note", t().nothing)] : [];
   own = null; chosen = null; draw(0);
   const back = why => { if (mineTurn !== turn) return; topic = 0; door(); const f = $("words").querySelector(".mine"); if (f) { f.querySelector(".own").value = text; f.querySelector(".until").value = closes; f.lastChild.textContent = why || t().mineFail; } };
   try {
@@ -317,8 +364,10 @@ async function build(text, closes) {  // the model builds the visitor's own worl
     for await (const part of lines(answer)) {
       if (mineTurn !== turn) return;
       if (part.verdict && part.verdict !== "ok") return back(say(part.why));
-      if (part.plan) { own = part.plan; draw(1); }
-      if (part.step) draw(part.step);
+      if (part.plan) own = part.plan;
+      if (part.asked) { asked.push(...part.asked); draw(0, el("p", "ask", t().searching), el("ul", "news", ...asked.map(x => el("li", "", el("b", "", say(x.factor)), " ", x.query)))); }
+      if (part.looked) { looked = part.looked.facts; draw(1, ...sources()); }
+      if (part.step) draw(part.step + 1, ...sources());
       if (part.world) {
         const i = own.n = questions.findIndex(q => q.mine) >= 0 ? questions.findIndex(q => q.mine) : questions.length;
         questions[i] = { ...own, mine: true }; DAYS[i] = own; stored[i] = Promise.resolve(part.world); return choose(i);
@@ -399,7 +448,8 @@ function chain() {
   if (!trail) { trail = []; for (let list = tree; list; list = list[trail.at(-1)].next) trail.push(likeliest(list)); }
   const c = zh ? {
     h: `「${pct(now)}」是怎么来的`, lead: a ? `${personal() ? "假设你做了这一步" : "假设只变了这一样"}：${say(a.label)}。` : "先什么都不改。", back: "回去",
-    kind: { fact: "事实", past: "统计", model: "模型推演", sum: "计算", check: "核对" },
+    kind: { fact: "事实", looked: "查证", past: "统计", model: "模型推演", sum: "计算", check: "核对" },
+    looked: "模型自己去查了什么", lookedNote: (e, d) => `先由模型列出这件事靠什么成，再用 ${e} 逐项去搜，只看 ${when(d)} 之前的网页。留下的每一条都核对过：原句和数字确实在那一页上。编号和下面推演里的依据对得上。`, none3: "没有查到用得上的", threw: n => `另有 ${n} 条对不上原文，已经丢掉`, basis: "依据",
     facts: "现在是什么情况", told: "你写下的情况", past: "同类的事，过去成了多少",
     none: "没有找到可靠的同类统计，所以这一环是空的。下面的数只来自模型的推演，请更保守地看。",
     pub: `训练用的 ${PAST.n} 道公开预测题里，最后答案为「是」的占 ${pct(PAST.rate)}。先从这个数出发，再看这件事有什么不同。`, pubClass: "已有结果的公开预测题",
@@ -412,7 +462,8 @@ function chain() {
     side: "平行参照", sideNote: "不进计算。问不问兆，推演里的数都一样。", point: "它指向", best: "推演里最有用的一步，动的是", same: "两边指到了同一样东西。六样里碰巧也会有一样，这不能当证据。", differ: "两边指的不是同一样。以推演为准，兆只提醒你多看一眼。", noBest: "推演里没有哪一步明显有用。", empty: "你还没有问过兆。", ask: "问一个兆",
   } : {
     h: `Where the ${pct(now)} comes from`, lead: a ? `${personal() ? "If you take this step" : "Suppose only this changes"}: ${say(a.label)}.` : "With nothing changed yet.", back: "Back",
-    kind: { fact: "Fact", past: "Statistics", model: "Model", sum: "Arithmetic", check: "Check" },
+    kind: { fact: "Fact", looked: "Looked up", past: "Statistics", model: "Model", sum: "Arithmetic", check: "Check" },
+    looked: "What the model looked up", lookedNote: (e, d) => `The model first named what this hangs on, then searched ${e} for each part, using only pages from before ${when(d)}. For every fact kept, its words and numbers were checked to be on that page. The numbers match the grounds given in the steps below.`, none3: "nothing usable found", threw: n => `${n} more did not match the page and were thrown out`, basis: "Grounds",
     facts: "How things stand", told: "What you wrote", past: "How often things like this worked out",
     none: "We found no reliable figures for similar cases, so this link is empty. The numbers below come from the model alone. Trust them less.",
     pub: `Of ${PAST.n.toLocaleString("en")} public forecasting questions used in training, ${pct(PAST.rate)} ended in yes. Start from there, then ask what is different this time.`, pubClass: "Settled public questions",
@@ -427,7 +478,7 @@ function chain() {
   const head = (kind, text) => el("h2", "", el("small", kind, c.kind[kind]), text), cite = (text, ...papers) => el("p", "note cite", text, ...papers.flatMap((k, i) => [i ? (zh ? "、" : ", ") : null, link(PAPERS[k])]));
   const step = (kind, text, ...kids) => el("li", kind, head(kind, text), ...kids), bar = (name, p) => { const i = el("i"); i.style.width = pct(p); return el("div", "two", el("span", "", name), el("div", "", i), el("b", "", pct(p))); };
   // 1 facts, 2 the past
-  const news = q.news || [], r = personal() ? rates?.[q.id] : { rate: PAST.rate, class: c.pubClass, fact: c.pub }, base = r && (r.rate !== null || say(r.fact)) ? r : null;
+  const news = q.news || [], looked = day.looked, known = [...news, ...(looked ? looked.facts : [])], r = personal() ? rates?.[q.id] : { rate: PAST.rate, class: c.pubClass, fact: c.pub }, base = r && (r.rate !== null || say(r.fact)) ? r : null;
   const past = !base ? [el("p", "event", personal() && !rates && !q.mine ? "…" : c.none)] : [
     base.rate !== null ? el("p", "rate", el("b", "", pct(base.rate)), " ", say(base.class)) : null, el("p", "event", say(base.fact)), base.differs ? el("p", "note", say(base.differs)) : null,
     base.url ? el("p", "note cite", link([base.source, base.url])) : null, base.rate !== null ? el("p", "event", c.gap(Math.round(before * 100), Math.round(base.rate * 100))) : null];
@@ -437,7 +488,7 @@ function chain() {
     const w = list[k], here = list, was = plain;
     legs.push(el("div", "leg", el("time", "", when(day.days[level + 1])), how && how.reach !== "none" ? el("p", `ripple ${how.reach}`, el("b", "", t().reach[how.reach]), " ", say(how.link)) : null,
       el("div", "picks", ...here.map((x, i) => { const b = button("if", () => { trail = [...trail.slice(0, level), i]; for (let l = here[i].next; l; l = l[trail.at(-1)].next) trail.push(likeliest(l)); chain(); $("words").querySelectorAll(".picks")[level].children[i].focus({ preventScroll: true }); }, say(x.label), el("b", "", pct(x.p)), change && pct(x.p) !== pct(was[i].p) ? el("s", "", c.was(pct(was[i].p))) : null); b.setAttribute("aria-pressed", i === k); return b; })),
-      el("p", "event", el("em", "", c.because), " ", say(w.because)), el("p", "note", say(w.event))));
+      el("p", "event", el("em", "", c.because), " ", say(w.because)), el("p", "note", say(w.event)), looked && w.news.some(n => known[n - 1]) ? el("p", "note cite", c.basis, " ", ...w.news.filter(n => known[n - 1]).flatMap(n => [`[${n}] `, known[n - 1].url ? link([known[n - 1].title || new URL(known[n - 1].url).hostname, known[n - 1].url]) : say(known[n - 1].text).slice(0, 40), " "])) : null));
     p *= w.p; ps.push(pct(w.p)); how = w.effect; plain = plain[k].next; list = w.next;
   });
   let last = tree, leaf; trail.forEach(k => { leaf = last[k]; last = leaf.next; });
@@ -450,6 +501,10 @@ function chain() {
     : [el("p", "", c.empty), q.mine ? null : button("plain", () => { change = 0; foresee(); focus(); }, c.ask)]).filter(Boolean));
   show("chain", title("h1", c.h), el("p", "event", c.lead), el("div", "proof2", el("ol", "links",
     step("fact", q.mine ? c.told : c.facts, el("ul", "facts", ...day.state.map(s => el("li", "", el("b", "", say(s.name)), " ", say(s.now)))), ...news.slice(0, 3).map(n => el("p", "note cite", `${when(n.date)}${zh ? "，" : ", "}${say(n.text).slice(0, 160)} `, n.url ? link([new URL(n.url).hostname.replace(/^www\./, ""), n.url]) : null))),
+    looked ? step("looked", c.looked, el("p", "note", c.lookedNote(looked.engine, looked.before)), el("ul", "facts", ...looked.asked.map((x, i) => {
+      const got = looked.facts.map((f, k) => [f, news.length + k + 1]).filter(([f]) => f.factor === i);
+      return el("li", "", el("b", "", say(x.factor)), " ", el("span", "note", `「${x.query}」`), ...(got.length ? got.map(([f, n]) => el("p", "", `[${n}] ${say(f.text)} `, link([f.title, f.url]))) : [el("p", "note", c.none3)]), x.dropped ? el("p", "note", c.threw(x.dropped)) : null);
+    }))) : null,
     step("past", c.past, ...past.filter(Boolean), cite(c.why, "outside")),
     step("model", c.roll, el("p", "note", c.pick), ...legs),
     step("sum", c.calc, el("p", "event", c.one(ps.join(" × "), p < .005 ? "<1%" : pct(p), ending(leaf.yes))), el("p", "event", c.all(roads, ending(true), pct(now)))),
@@ -458,12 +513,16 @@ function chain() {
     el("div", "pair", button("go", () => { const to = back; back = null; path = []; if (to === plan && change) picked = change; to(); focus(); $("words").scrollTop = 0; }, c.back)));
   $("words").scrollTop = mine ? top : 0;
 }
-function calendar() {  // a file that any calendar can open
-  const q = questions[at], esc = x => x.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n"), bare = d => d.replaceAll("-", ""), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
-  const event = (d, name, text) => ["BEGIN:VEVENT", `UID:${bare(d)}-${q.id}@tomorrow-mirror`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${bare(d)}`, `SUMMARY:${esc(name)}`, `DESCRIPTION:${esc(text)}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(name)}`, "TRIGGER:PT9H", "END:VALARM", "END:VEVENT"];
-  const all = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tomorrow Mirror//EN", ...day.watch.flatMap((x, i) => event(day.days[i + 1], say(q.ask), `${t().still} ${say(x.sign)}\n${t().not} ${say(x.otherwise)}`)), ...event(q.closes, say(q.ask), say(q.text)), "END:VCALENDAR"];
+function calendar() {
+  const q = questions[at];
+  save(q.id, [...day.watch.map((x, i) => [day.days[i + 1], say(q.ask), `${t().still} ${say(x.sign)}\n${t().not} ${say(x.otherwise)}`]), [q.closes, say(q.ask), say(q.text)]]);
+}
+function save(id, list) {  // [date, name, text]: a file that any calendar can open
+  const esc = x => x.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n"), bare = d => d.replaceAll("-", ""), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+  const event = ([d, name, text]) => ["BEGIN:VEVENT", `UID:${bare(d)}-${id}@tomorrow-mirror`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${bare(d)}`, `SUMMARY:${esc(name)}`, `DESCRIPTION:${esc(text)}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(name)}`, "TRIGGER:PT9H", "END:VALARM", "END:VEVENT"];
+  const all = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tomorrow Mirror//EN", ...list.flatMap(event), "END:VCALENDAR"];
   const fold = l => (l.match(/[^]{1,24}/gu) || [""]).join("\r\n ");  // no line over 75 bytes
-  const a = Object.assign(el("a"), { href: URL.createObjectURL(new Blob([all.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar" })), download: `${q.id}.ics` });
+  const a = Object.assign(el("a"), { href: URL.createObjectURL(new Blob([all.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar" })), download: `${id}.ics` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 const onward = () => (personal() ? plan() : bend());

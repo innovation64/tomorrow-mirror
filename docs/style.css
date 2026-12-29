@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .links { list-style: none; margin: 0; padding: 0 0 0 .5rem; } .links > li { position: relative; padding: 0 0 2rem 1.8rem; border-left: 2px solid var(--cold); } .links > li:last-child { border-color: transparent; padding-bottom: 0; }
 .links > li::before { content: ""; position: absolute; left: -.5rem; top: .45rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--cold); }
 .links h2, .beside h2 { font-size: 1.35rem; margin: 0 0 .5rem; } .links h2 small { margin-right: .7rem; padding: .1rem .5rem; border-radius: .3rem; background: #8fb8ff2e; color: var(--pale); font-size: .95rem; font-weight: 400; }
-.links h2 .model { background: #f2a53a33; } .links .event { font-size: 1.12rem; margin: .2rem 0; } .links .note { margin: .2rem 0; } .links em { font-style: normal; color: var(--lamp); } .links a { color: var(--cold); overflow-wrap: anywhere; }
+.links h2 .looked { background: #f2a53a33; } .links h2 .model { background: #f2a53a33; } .links .event { font-size: 1.12rem; margin: .2rem 0; } .links .note { margin: .2rem 0; } .links em { font-style: normal; color: var(--lamp); } .links a { color: var(--cold); overflow-wrap: anywhere; }
 .facts { margin: 0 0 .5rem; padding: 0; list-style: none; } .facts li { margin: .25rem 0; line-height: 1.45; } .facts b { color: var(--pale); }
 .rate { margin: 0; font-size: 1.12rem; } .rate b { margin-right: .4rem; font: 700 2.4rem var(--book); }
 .leg + .leg { margin-top: 1.3rem; } .leg time { color: var(--lamp); font: 700 1.15rem var(--book); } .picks { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0; } .picks s { margin-left: .5rem; opacity: .75; font-size: .9em; text-decoration: none; white-space: nowrap; }
@@ -64,6 +64,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .beside { padding-left: 1.4rem; border-left: 1px dashed #ffffff4d; color: var(--pale); } .beside p { margin: .5rem 0; line-height: 1.5; } .beside .sign { font: 700 1.5rem var(--book); }
 .sheet { display: grid; grid-template-columns: 1fr 1.35fr; grid-template-areas: "weak act" "look act"; grid-template-rows: auto 1fr; gap: 1.6rem 2.6rem; margin: .8rem 0; width: 100%; }
 .weak { grid-area: weak; } .act { grid-area: act; } .look { grid-area: look; }
+.sheet label { display: block; } .sheet label + label { margin-top: .9rem; } .sheet label b { display: block; font-size: 1.15rem; margin-bottom: .3rem; } .sheet textarea { width: 100%; resize: vertical; font: inherit; }
 .sheet h2 { font-size: 1.35rem; margin-bottom: .5rem; } .sheet .event { font-size: 1.15rem; margin-bottom: .3rem; }
 .steps6 { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: .2rem 0 .8rem; }
 .letter { margin-top: .9rem; padding: .9rem 1.1rem 1rem; background: var(--glass); color: var(--ink); border-radius: .2rem .9rem .9rem .9rem; text-shadow: none; }

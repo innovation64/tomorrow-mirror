@@ -3,7 +3,7 @@
 if (new URLSearchParams(location.search).has("team")) (() => {
   const zh = (a, b) => (lang === "zh" ? a : b), KEY = "mirror-notes";
   const screens = {
-    door: ["首页", "Front page"], ask: ["问", "Question"], plan: ["照", "Plan"], chain: ["依据", "Evidence"], omen: ["兆", "Sign"], walk: ["走", "Walking"], bend: ["改", "Your own change"],
+    door: ["首页", "Front page"], alone: ["自己的事", "Own matter"], ask: ["问", "Question"], plan: ["照", "Plan"], chain: ["依据", "Evidence"], omen: ["兆", "Sign"], walk: ["走", "Walking"], bend: ["改", "Your own change"],
     fork: ["岔口", "Fork"], end: ["结局", "Ending"], above: ["全部的路", "All roads"], real: ["真实结果", "What happened"],
   };
   const kinds = [["没看懂", "Unclear"], ["不好看", "Looks wrong"], ["用不上", "Not useful"], ["会想用", "I'd use this"], ["愿意付钱", "I'd pay for this"], ["别的", "Other"]];
