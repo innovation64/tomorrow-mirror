@@ -9,7 +9,7 @@ const T = {
     weak: "Where it is likely to go wrong", weakAt: (d, p) => `Around ${d}, ${p} likely`, weakDrop: (a, b) => `If it does, your chance falls from ${a} to ${b}.`,
     best: "What helps most today", bestNone: "No single step moves this much. The first one still costs least to try.", cost: "It costs you", ready: "Ready to send", copy: "Copy the message", copied: "Copied", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "Other steps",
     look: "When to look again", still: "On course if:", not: "If not:", other: "Something else", cal: "Put these days in my calendar", watchSoon: "Coming later: on these days the mirror asks you how it is going, and works the rest out again.",
-    walkStep: "Take this step and walk in", signFor: "Ask for a sign", toPlan: "Back to my plan", signed: (n, x) => `Your sign, ${n}, points at “${x}”.`, untested: "These chances are the mirror's own working. For personal matters nobody has checked them yet, so use them to compare steps, not as a promise.", whatNow: "What if I",
+    walkStep: "Take this step and walk in", signFor: "Ask for a sign", signTab: "Ask for a sign first", signLead: "Moon blocks, tarot, palm lines, the spirit pen: twenty-seven ways. Choose one, then choose what to ask about. A sign shows you where to look and changes no chance.", chosen: x => `You chose ${x}. Now choose what to ask about.`, unchoose: "Never mind", after: x => `Next comes ${x}.`, toPlan: "Back to my plan", signed: (n, x) => `Your sign, ${n}, points at “${x}”.`, untested: "These chances are the mirror's own working. For personal matters nobody has checked them yet, so use them to compare steps, not as a promise.", whatNow: "What if I",
     pick: "Choose a day",
     lang: "中文", code: "Code and model weights on GitHub", load: "The mirror is still misty. One moment.",
     broken: "This day could not be loaded. Choose another one, or reload the page.",
@@ -53,7 +53,7 @@ const T = {
     weak: "最容易出岔子的地方", weakAt: (d, p) => `${d}前后，可能性 ${p}`, weakDrop: (a, b) => `真这样的话，把握会从 ${a} 掉到 ${b}。`,
     best: "今天做什么最管用", bestNone: "没有哪一步能明显改变结果，先做最省事的就好。", cost: "要花", ready: "现在就能发出去的话", copy: "复制这段话", copied: "已复制", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "其他几步",
     look: "哪天该回头看一眼", still: "看到这个就放心：", not: "没有的话：", other: "换一件事", cal: "把这几天放进我的日历", watchSoon: "以后会有：到了这几天，镜子主动来问你进展，再把后面的路重新推一遍。",
-    walkStep: "带上这一步，走进去看看", signFor: "问一个兆", toPlan: "回到我的安排", signed: (n, x) => `你的兆「${n}」，指向「${x}」。`, untested: "这些可能性是镜子自己推演的，个人的事还没有人核对过。拿来比较哪一步更值得做就好，别当成保证。", whatNow: "如果我现在",
+    walkStep: "带上这一步，走进去看看", signFor: "问一个兆", signTab: "先问一个兆", signLead: "掷筊、塔罗、手相、笔仙，一共二十七种。先挑一种，再选要问的事。兆只告诉你该看哪里，不改变任何可能性。", chosen: x => `你挑了「${x}」。现在选一件要问的事。`, unchoose: "不问了", after: x => `选好以后，就做「${x}」。`, toPlan: "回到我的安排", signed: (n, x) => `你的兆「${n}」，指向「${x}」。`, untested: "这些可能性是镜子自己推演的，个人的事还没有人核对过。拿来比较哪一步更值得做就好，别当成保证。", whatNow: "如果我现在",
     pick: "选一天",
     lang: "English", code: "GitHub 上的代码与模型权重", load: "镜中还有雾，请稍等。",
     broken: "这一天没有载入成功。换一天，或者刷新页面。",
@@ -150,7 +150,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
 let lang = new URLSearchParams(location.search).get("lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
 let questions = [], results = null, world = null;
-let view = "door", at = 5, own = null, picked = 0, plans = {}, topic = 0, day = null, change = 0, path = [], guess = null, turn = 0, omen = null, table = null, riteLine = "", live = false, symbols = null, rite0 = null;
+let view = "door", at = 5, own = null, picked = 0, plans = {}, topic = 0, day = null, change = 0, path = [], guess = null, turn = 0, omen = null, table = null, riteLine = "", live = false, symbols = null, rite0 = null, chosen = null;
 const judged = new Map();  // question number: was the visitor right
 const t = () => T[lang], say = o => (o && typeof o === "object" ? o[lang] || o.en : o || "");
 const when = (d, long) => { const [y, m, n] = d.split("-").map(Number); return long ? t().date(y, m, n) : t().short(m, n); };
@@ -289,10 +289,12 @@ function state() {  // the three things that describe the world, at this point o
 function door() {
   const row = i => button("day", () => choose(i), el("time", "", personalAt(i) ? t().by(when(questions[i].closes)) : when(questions[i].asked)), el("span", "", say(DAYS[i].ask)));
   const groups = [...LIFE.map(([name, ids]) => [say(name), ids.map(k => plans[k]).filter(i => i !== undefined)]), [t().test, TOPICS.flatMap(x => x[1]).filter((x, i, a) => a.indexOf(x) === i)]].filter(g => g[1].length);
+  if (questions.length) groups.push([t().signTab, null]);
   topic = Math.min(topic, groups.length - 1);
   const tabs = groups.map(([name], i) => { const b = button("tab", () => { topic = i; door(); $("words").querySelectorAll(".tab")[i].focus({ preventScroll: true }); }, name); b.setAttribute("aria-pressed", i === topic); return b; });
-  const last = topic === groups.length - 1;
-  show("door", title("h1", t().lead), el("p", "note", last && questions.length ? t().testNote : t().leadNote), questions.length ? el("div", "tabs", ...tabs) : null, questions.length ? el("div", "days", ...groups[topic][1].map(row)) : null, live && questions.length ? mine() : null);
+  const last = topic === groups.length - 2, signs = questions.length && !groups[topic][1];
+  if (signs) { show("door", title("h1", t().omen), el("p", "note", t().signLead), el("div", "tabs", ...tabs), rites(r => { chosen = r; topic = 0; door(); focus(); })); $("stage").dataset.part = "choose"; return; }
+  show("door", title("h1", t().lead), el("p", "note", last && questions.length ? t().testNote : t().leadNote), chosen ? el("p", "points", t().chosen(say(chosen.name)), " ", button("plain", () => { chosen = null; door(); focus(); }, t().unchoose)) : null, questions.length ? el("div", "tabs", ...tabs) : null, questions.length ? el("div", "days", ...groups[topic][1].map(row)) : null, live && questions.length ? mine() : null);
 }
 const personalAt = i => !!questions[i].ask;
 const soon = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -306,7 +308,7 @@ function mine() {  // the visitor's own matter and its day
 }
 async function build(text, closes) {  // the model builds the visitor's own world while they wait
   stopLive(); const mineTurn = ++turn, ctl = stream = new AbortController(), draw = (n, ...more) => show("build", title("h1", text), el("ol", "steps", ...t().building.map((x, i) => el("li", i < n ? "done" : i === n ? "now" : "", x))), el("p", "note", t().buildNote), ...more);
-  own = null; draw(0);
+  own = null; chosen = null; draw(0);
   const back = why => { if (mineTurn !== turn) return; topic = 0; door(); const f = $("words").querySelector(".mine"); if (f) { f.querySelector(".own").value = text; f.querySelector(".until").value = closes; f.lastChild.textContent = why || t().mineFail; } };
   try {
     const answer = await fetch("live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: text, closes }), signal: ctl.signal });
@@ -340,7 +342,7 @@ function ask() {
   if (personal()) {
     const days = Math.round((Date.parse(q.closes) - Date.parse(soon(0))) / 864e5);
     show("ask", el("p", "date", `${when(q.closes, true)}${days > 0 ? (lang === "zh" ? "，" : ", ") + t().left(days) : ""}`), title("h1", say(DAYS[at].ask)), el("p", "case", say(q.background)), el("p", "ask", t().gut),
-      el("div", "pair", ...[false, true].map(y => button(`big ${y ? "yes" : "no"}`, () => enter(y), ending(y)))), el("details", "", el("summary", "", t().rules), el("p", "", say(q.text))), button("plain", home, t().other));
+      el("div", "pair", ...[false, true].map(y => button(`big ${y ? "yes" : "no"}`, () => enter(y), ending(y)))), chosen ? el("p", "points", t().after(say(chosen.name))) : button("plain", () => ready(foresee), t().signTab), el("details", "", el("summary", "", t().rules), el("p", "", say(q.text))), button("plain", home, t().other));
     return focus();
   }
   show("ask", el("p", "date", when(q.asked, true)), title("h1", say(DAYS[at].ask)),
@@ -351,7 +353,7 @@ function ask() {
     button("plain", home, t().back));
   focus();
 }
-async function enter(y) { guess = y; await ready(personal() ? plan : foresee); }
+async function enter(y) { guess = y; const rite = chosen; chosen = null; await ready(rite ? () => { fetchOmens().catch(() => {}); perform(rite); } : personal() ? plan : foresee); }
 async function ready(then) {  // go on as soon as the day is here
   const mine = turn;
   if (!day) { show("load", el("p", "event", t().load)); try { await fetchDay(at); } catch { return ask(); } if (mine !== turn) return; await wait(50); }
@@ -372,12 +374,12 @@ function plan() {
   const step = x => { const b = button("if", () => { picked = x.i; plan(); $("words").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); }, say(x.a.label), el("b", x.by > 0 ? "up" : x.by < 0 ? "down" : "", t().gain(x.by))); b.setAttribute("aria-pressed", x === now); return b; };
   const dates = (day.watch || []).map((x, i) => el("li", "", el("time", "", when(day.days[i + 1])), el("p", "", el("b", "", t().still), " ", say(x.sign)), el("p", "", el("b", "", t().not), " ", say(x.otherwise))));
   show("plan", title("h1", t().asIs(pct(p), ending(true))), el("p", "note", guess === null ? "" : guess ? t().gutYes : t().gutNo),
+    omen ? el("p", "points", t().signed(say(omen.name), say(day.things[omen.thing].name))) : q.mine ? null : button("plain", foresee, t().signFor),
     el("div", "sheet",
       el("section", "weak", el("h2", "", t().weak), el("p", "event", say(w.w.event)), el("p", "note", `${t().weakAt(when(day.days[w.level + 1]), pct(w.p))}${lang === "zh" ? "。" : ". "}${t().weakDrop(pct(w.before), pct(w.after))}`)),
       el("section", "act", el("h2", "", t().best), list[0].by < 2 ? el("p", "note", t().bestNone) : null, el("div", "steps6", ...list.map(step)), el("p", "event", say(a.text)), el("p", "note", `${t().cost}${lang === "zh" ? "：" : ": "}${say(a.cost)}`), a.send ? el("div", "letter", el("small", "", t().ready), message, send) : null),
       dates.length ? el("section", "look", el("h2", "", t().look), el("ul", "", ...dates), button("plain", calendar, t().cal), el("p", "note", t().watchSoon)) : null),
-    omen ? el("p", "points", t().signed(say(omen.name), say(day.things[omen.thing].name))) : null,
-    el("div", "pair", button("go", () => { change = now.i; world?.tree(day.trees[change]); walkIn(); }, t().walkStep), button("plain", () => openChain(plan, now.i), lang === "zh" ? "这个数是怎么来的" : "Where this number comes from"), q.mine || omen ? null : button("plain", foresee, t().signFor), button("plain", home, t().other)), el("p", "note", t().untested));
+    el("div", "pair", button("go", () => { change = now.i; world?.tree(day.trees[change]); walkIn(); }, t().walkStep), button("plain", () => openChain(plan, now.i), lang === "zh" ? "这个数是怎么来的" : "Where this number comes from"), button("plain", home, t().other)), el("p", "note", t().untested));
   focus();
 }
 // ---- 证: every number on one page, from the facts to the check. What a sign said stands beside it and never enters it.
@@ -474,11 +476,11 @@ const linesOf = id => { for (const low in KING) { const i = KING[low].indexOf(+i
 const figure = lines => el("div", "hexagram", ...lines.map(l => el("i", l ? "whole" : "split")).reverse());
 const any = list => list[Math.floor(Math.random() * list.length)];
 
+const rites = then => el("div", "signs", ...Rites.groups.map((name, i) => el("div", "tradition", el("h2", "", say(name)), ...Rites.list.filter(r => r.group === i).map(r => button("sign", () => then(r), el("strong", "", say(r.name)), el("small", "", say(r.act)))))));
 function foresee() {
   if (omen) return told();
   riteLine = ""; fetchOmens().catch(() => {});
-  const group = (name, i) => el("div", "tradition", el("h2", "", say(name)), ...Rites.list.filter(r => r.group === i).map(r => button("sign", () => perform(r), el("strong", "", say(r.name)), el("small", "", say(r.act)))));
-  show("omen", title("h1", t().omen), el("p", "note", t().omenNote), el("div", "signs", ...Rites.groups.map(group)),
+  show("omen", title("h1", t().omen), el("p", "note", t().omenNote), rites(perform),
     el("div", "pair", button("plain", () => perform(any(Rites.list)), t().ways), button("plain", onward, t().noSign)));
   $("stage").dataset.part = "choose"; focus();
 }
@@ -643,7 +645,7 @@ function settled(had = hadChange) {
     el("div", "pair", button("go", home, t().another), button("plain", () => $("proof").scrollIntoView({ behavior: still ? "auto" : "smooth" }), t().proof)));
 }
 function home() {
-  turn++; stopLive(); path = []; change = 0; omen = null; road = null; day = null; door(); world?.door(still ? 0 : 1.6); focus();
+  turn++; stopLive(); path = []; change = 0; omen = null; chosen = null; road = null; day = null; door(); world?.door(still ? 0 : 1.6); focus();
   backdrop();
 }
 const backdrop = () => fetchDay(TOPICS[0][1][0]).then(d => { if (view === "door") world?.tree(d.trees[0], true); }).catch(() => {});
