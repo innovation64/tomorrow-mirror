@@ -220,3 +220,21 @@ footer { background: var(--night); color: #dfe7f4; margin-top: 2.5rem; padding: 
   .track { grid-column: 1 / 3; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* feedback from people trying the demo, only with ?team in the address */
+.team-tab { position: fixed; z-index: 6; right: 0; top: 38%; writing-mode: vertical-rl; padding: 1rem .55rem; background: #fff; color: var(--night); font-weight: 700; border-radius: .7rem 0 0 .7rem; box-shadow: 0 0 0 1px #14254d33; }
+.team-tab:hover { background: var(--lamp); }
+.team-tab[aria-expanded=true] { visibility: hidden; }
+.team { position: fixed; z-index: 7; right: 1rem; top: 5rem; width: min(22rem, 100vw - 2rem); max-height: calc(100svh - 6rem); overflow: auto; padding: 1.1rem 1.2rem; display: grid; gap: .7rem; background: #fff; color: var(--ink); border-radius: 1rem; box-shadow: 0 .6rem 2.4rem #08143066; font-size: 1rem; }
+.team[hidden] { display: none; }
+.team-where { color: var(--quiet); font-size: .92rem; line-height: 1.35; }
+.team-kinds { display: flex; flex-wrap: wrap; gap: .4rem; }
+.team-kinds button { padding: .25rem .75rem; border-radius: 2rem; background: var(--glass); }
+.team-kinds [aria-pressed=true] { background: var(--ink); color: #fff; }
+.team textarea { width: 100%; font: inherit; color: inherit; padding: .6rem .7rem; border: 1px solid var(--quiet); border-radius: .5rem; resize: vertical; }
+.team .go { justify-self: start; font-size: 1rem; padding: .45rem 1.3rem; }
+.team-list { margin: 0; padding-left: 1.3rem; display: grid; gap: .3rem; }
+.team-drop, .team-close { text-decoration: underline; text-underline-offset: .2em; color: var(--quiet); }
+.team-copy { padding: .5rem 1rem; text-align: center; font-weight: 700; border-radius: 2rem; background: var(--ink); color: #fff; }
+.team-close { justify-self: start; }
+@media (max-width: 40rem) { .team { top: auto; bottom: .7rem; right: .7rem; width: calc(100vw - 1.4rem); max-height: 62svh; } }
