@@ -20,20 +20,20 @@ const T = {
     drawer: "这个世界现在的样子", drawerNote: "这些数由模型保存着，你每做一件事，它就据此推出下一个状态。", last: "刚才这一步", acted: "你做的", because: "所以", now: "现在的量", target: "目标", people: "人", trust: "信任", wants: "想要", cond: "条件", unknown: "还没揭晓的事", chance: (c, d) => `模型估 ${c}%，约${d}见分晓`, came: "发生了", not: "没发生", facts: "查到的资料", mean: "同一时间，别处", ways: "走过的路", stands: "这里立着的东西", going: "还在路上", wayTo: "走到这里", youAre: "它眼里的你",
     saved: "存在这台设备上的世界", none: "还没有。说出一件事，世界会自动存下来。", id: "镜号", idWhy: "想换一台设备接着走，就开一个镜号。不用手机号、邮箱和密码。世界会先在你的浏览器里加密再上传，我们只存一团打不开的数据。180 天不用会自动删掉。", make: "开一个镜号", enter: "用镜号登录", code: "MJ-XXXX-XXXX-XXXX", yours: "你的镜号", idKeep: "请抄下来。丢了没人能找回，包括我们。", out: "在这台设备上退出", forget: "删除云端存档", bad: "没有找到这个镜号的存档，请检查有没有抄错。", synced: "已同步", gone: "云端存档已删除", del: "删除", open: "接着走", fresh: "说一件新的事", copy: "复制", copied: "复制好了", noCrypto: "这个浏览器不支持加密，开不了镜号。", big: "存档太大，只同步了最近的几个世界。",
     outfits: "给镜中人换一身", auto2: "跟着场景自动换", wears: { robe: "星袍", winter: "冬衣", work: "工装", feast: "节庆", night: "夜里" }, riteNote: "兆不改变这个世界里的概率。但你看见了它，就会注意到不一样的东西，做法可能因此分岔。", rites: "换一种", count: "起卦", write: "写下一句话", few: "再多写几个字", takeIt: "带着它走下去", very: "很像", bit: "有点像", drew: n => `我求到的是「${n}」`,
-    close: "关上", refuse: "这面镜子不照这件事。", date: d => `${d.getMonth() + 1}月${d.getDate()}日`, week: d => "周" + "日一二三四五六"[d.getDay()], met: n => `${n} 项已成`, talk: "说话", hear: "在听……", when: d => `${d.getMonth() + 1}月${d.getDate()}日存` },
+    close: "关上", refuse: "这面镜子不照这件事。", date: d => `${d.getMonth() + 1}月${d.getDate()}日`, week: d => "周" + "日一二三四五六"[d.getDay()], met: n => `${n} 项已成`, mic: { off: "语音", on: "在听", hear: "听到了", think: "在认", deaf: "只出声" }, micNote: "直接说话就行，她说到一半也能打断。声音送到我们的服务器认成字，不留底。", noMic: "没有拿到麦克风，她会说话，你打字。", deafNow: "刚才没听清，再说一遍。", when: d => `${d.getMonth() + 1}月${d.getDate()}日存` },
   en: { name: "Tomorrow Mirror", world: "World", mine: "My mirror", other: "中文", head: "Only get to do it once? Walk through it here first.",
     why: "Say what is coming up. The model builds that world on the spot. You walk in, find where it sticks, try another way, and come back with one step for today.",
     hint: "For example: I want my noodle shop open by March 1", start: "Walk in", send: "Do it", egs: [["Open a small shop", "I want to open a small noodle shop by March 1 with 11,000 dollars"], ["Get through an interview", "In three weeks I have a product manager interview; I used to work in customer support"], ["Move to a new city", "Within two months I want to move to Berlin and find a job and a flat"]],
     act: "Do something", truth: "This really happened", god: "Rewrite the world", hints: { act: "What do you do?", truth: "What really happened? The world will be corrected", god: "Say it and it is so here: “let it snow for three days”" },
     past: "Look back", auto: "Let time run", autoOn: "Time is running, stop it", look: "Look ahead", omen: "Draw a sign", wear: "Outfit", classic: "68 public dates and research results", privacy: "What you write goes to our model to build this world. The server keeps nothing; worlds stay in your browser unless you make a mirror number.",
     you: "You", keeper: "The keeper", building: "The mirror is making this world…", asking: q => `Looking up: ${q}`, found: n => `Found ${n} usable source${n > 1 ? "s" : ""}`,
-    left: n => n > 0 ? `${n} days left` : "Today is the day", day: "Day", made: { make: x => `“${x}” appears`, alter: x => `“${x}” changes`, remove: x => `“${x}” is gone` }, comes: x => `${x} enters the story`, days: n => `${n} days pass`,
+    left: n => n > 0 ? `${n} day${n > 1 ? "s" : ""} left` : "Today is the day", day: "Day", made: { make: x => `“${x}” appears`, alter: x => `“${x}” changes`, remove: x => `“${x}” is gone` }, comes: x => `${x} enters the story`, days: n => n === 1 ? "1 day passes" : `${n} days pass`,
     of: (a, b) => `${a} of ${b} roads work out`, looking: "Walking 32 roads ahead…", ahead: "What may follow", note: "The model walked each way 8 times and counted. This is not a real probability and has not been tested against real outcomes.", hinge: (w, a, b) => `The biggest fork is “${w}”: ${Math.round(a * 100)}% work out if it happens, ${Math.round(b * 100)}% if not.`, same: "Going on as now",
     fail: "No answer from the other side. The world is as it was; try again.", again: "Try again", crowd: "Many people are at the mirror. Try again in a minute.", yes: "It worked out", no: "It did not work out", back: "Go back and try another way", on: "Live on from here", today: "The step for today", todayWhy: "On this road, it was the first thing that moved the matter.", pickNode: "Choose a dot above to go back to that day.",
     drawer: "This world right now", drawerNote: "The model keeps these numbers. Each act is applied to them to work out the next state.", last: "The latest step", acted: "You did", because: "So", now: "Quantities", target: "target", people: "People", trust: "trust", wants: "wants", cond: "Conditions", unknown: "Not known yet", chance: (c, d) => `model says ${c}%, known around ${d}`, came: "happened", not: "did not happen", facts: "Facts looked up", mean: "Meanwhile, elsewhere", ways: "Roads you have walked", stands: "What stands here", going: "still under way", wayTo: "got to", youAre: "How it sees you",
     saved: "Worlds on this device", none: "None yet. Say what is coming up and your world saves itself.", id: "Mirror number", idWhy: "To go on from another device, make a mirror number. No phone, e-mail or password. Worlds are encrypted in your browser before upload; we only hold data we cannot open. Unused for 180 days, it is deleted.", make: "Make a mirror number", enter: "Sign in with a number", code: "MJ-XXXX-XXXX-XXXX", yours: "Your mirror number", idKeep: "Write it down. Nobody can recover it, including us.", out: "Sign out on this device", forget: "Delete the online copy", bad: "Nothing is stored under this number. Check it for typing mistakes.", synced: "Synced", gone: "The online copy is deleted", del: "Delete", open: "Go on", fresh: "Say something new", copy: "Copy", copied: "Copied", noCrypto: "This browser cannot encrypt, so no mirror number here.", big: "Too large: only the latest worlds were synced.",
     outfits: "Dress the keeper", auto2: "Follow the scene", wears: { robe: "Star robe", winter: "Winter", work: "Workday", feast: "Festive", night: "Night" }, riteNote: "A sign does not change the odds in this world. But having seen it, you notice other things, and what you do may branch from there.", rites: "Another one", count: "Cast it", write: "Write one sentence", few: "A few more words", takeIt: "Go on with it", very: "very true", bit: "somewhat true", drew: n => `I drew “${n}”`,
-    close: "Close", refuse: "This mirror does not show that.", date: d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), week: d => d.toLocaleDateString("en-GB", { weekday: "short" }), met: n => `${n} done`, talk: "Speak", hear: "Listening…", when: d => `saved ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` } };
+    close: "Close", refuse: "This mirror does not show that.", date: d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), week: d => d.toLocaleDateString("en-GB", { weekday: "short" }), met: n => `${n} done`, mic: { off: "Voice", on: "Listening", hear: "Go on", think: "One moment", deaf: "Sound only" }, micNote: "Just talk. You can cut in while she speaks. Your voice goes to our server to become text and is not kept.", noMic: "No microphone. She will speak and you can type.", deafNow: "That did not come through. Please say it again.", when: d => `saved ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` } };
 const t = () => T[lang], say = x => (typeof x === "string" ? x : x?.[lang] ?? "");
 
 // ---- the stage: a scene one walks through, and the keeper of the mirror
@@ -84,22 +84,25 @@ function store() { if (!G) return; const mine = { ...G, when: Date.now(), nodes:
 const queue = []; let typing = null, shown = null, onEmpty = null, timer = 0; const past = [];
 const cast = name => S().cast.find(c => c.name === name);
 const speaking = who => who === "keeper" ? t().keeper : who === "you" ? t().you : who === "narrator" ? "" : who;
-function talk(who, text, face, extra) { if (text) queue.push({ who, text, face, ...extra }); if (!shown) next(); }
+function talk(who, text, face, extra) { if (text) queue.push({ who, text, face, ...extra }), sounds(); if (!shown) next(); }
+// her voice is made two lines ahead, no more: the visitor may cut in
+const sounds = q => { if (voice?.on) for (const x of [q || shown, ...queue.slice(0, 2)]) if (x && x.who !== "you") x.sound ??= voice.fetch(x.text); };
 function next() {
   clearTimeout(timer); while (auto && queue.length > 3 && !queue[0].run) past.push(queue.shift()); const q = queue.shift(); shown = q || null; $("more").hidden = true;
   if (!q) { $("panel").classList.toggle("busy", busy); $("more").hidden = !busy; if (!busy && onEmpty) { const f = onEmpty; onEmpty = null; f(); } return; }
+  voice?.stop(); sounds(q); const heard = q.sound && voice.on ? voice.play(q.sound, () => shown === q) : null;
   q.run?.(); past.push(q); $("who").textContent = speaking(q.who); $("who").className = q.who === "you" ? "you" : ""; $("text").className = q.who === "narrator" ? "told" : "";
   const person = G?.nodes.length && cast(q.who); $("keeper")?.classList.toggle("back", !!G && q.who !== "keeper"); space?.speak(person && person.sprite !== "none" ? q.who : null, q.face);
-  keeper?.talk(q.who === "keeper" ? () => typing ? .35 + .3 * Math.sin(performance.now() / 70) + .2 * Math.sin(performance.now() / 31) : 0 : null);
+  keeper?.talk(q.who === "keeper" ? () => voice?.level() ?? (typing ? .35 + .3 * Math.sin(performance.now() / 70) + .2 * Math.sin(performance.now() / 31) : 0) : null);
   const chars = [...q.text], per = still ? 0 : lang === "zh" ? 34 : 17; let i = 0; const began = performance.now(); clearInterval(typing);
-  const end = () => { clearInterval(typing); typing = null; $("text").textContent = q.text; $("more").hidden = false; if (auto || q.quick) timer = setTimeout(next, 500 + chars.length * (lang === "zh" ? 45 : 20)); if (!queue.length && !busy) { if (onEmpty) next(); } };
+  const end = () => { clearInterval(typing); typing = null; $("text").textContent = q.text; $("more").hidden = false; const wait = 500 + chars.length * (lang === "zh" ? 45 : 20); if (heard) heard.then(ok => { if (shown === q && voice.on) timer = setTimeout(next, ok ? 220 : wait); }); else if (auto || q.quick || voice?.on) timer = setTimeout(next, wait); if (!queue.length && !busy && !(auto && heard && voice.on)) { if (onEmpty) next(); } };
   $("text").textContent = ""; if (!per) return end();
   typing = setInterval(() => { i = Math.floor((performance.now() - began) / per); if (i >= chars.length) return end(); $("text").textContent = chars.slice(0, i).join(""); }, 30); q.end = end;
 }
 function tap() { if (typing) return shown.end(); if (shown) next(); }
 $("box").onclick = tap; $("space")?.addEventListener("click", () => { if (G && !space?.moved?.()) tap(); });
 document.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !/INPUT|BUTTON|A|SUMMARY/.test(e.target.tagName) && !$("sheet").open && G) { e.preventDefault(); tap(); } });
-function hush() { queue.length = 0; clearInterval(typing); typing = null; clearTimeout(timer); shown = null; onEmpty = null; }
+function hush() { voice?.drop(); queue.length = 0; clearInterval(typing); typing = null; clearTimeout(timer); shown = null; onEmpty = null; }
 function toast(text, cls = "") { const li = el("li", cls, text); $("hand").append(li); while ($("hand").children.length > 4) $("hand").firstChild.remove(); setTimeout(() => li.remove(), still ? 6000 : 5400); }
 
 // ---- first screen
@@ -150,10 +153,10 @@ async function step(act, how, first) { if (busy || !G) return; act = act.trim();
   board(n); for (const c of end.comes || []) toast(t().comes(c)); if (s.goal && end.days) toast(t().days(end.days));
   talk("narrator", end.scene.event); if (end.scene.meanwhile?.length) talk("narrator", `${t().mean}：${end.scene.meanwhile.map(m => `${m.who}${lang === "zh" ? "，" : ": "}${m.did}`).join(lang === "zh" ? "；" : "; ")}`.replace("：", lang === "zh" ? "：" : ": "));
   for (const u of end.settled || []) talk("narrator", `${u.what}${lang === "zh" ? "：" : ": "}${u.came ? t().came : t().not}`, null, { run: () => toast(u.what, u.came ? "made" : "gone") });
-  lock(false); onEmpty = () => { if (G !== mine) return; choices(); if (first) lookAhead(true); if (auto && !S().over) timer = setTimeout(() => auto && !busy && step("", "act"), 1600); }; if (!shown) next();
+  lock(false); onEmpty = () => { if (G !== mine) return; choices(); if (first) lookAhead(true); if (auto && !S().over) timer = setTimeout(() => auto && !busy && step("", "act"), 1600); }; if (waiting) skim(); if (!shown) next();
 }
 const hush0 = first => { if (!first) { hush(); } };
-function choices() { const s = S(), n = node(); if (s.over) return ending();
+function choices() { const s = S(), n = node(), now = waiting; waiting = null; if (now) return obey(now); if (s.over) return ending();
   $("offer").replaceChildren(...(n.scene?.choices || []).map((c, i) => { const b = button("pick", () => step(c, "act"), el("span", "", c)); b.dataset.i = i; return b; })); badges(); $("keeper")?.classList.remove("back"); space?.speak(null); }
 
 // ---- what stands where: timeline, goal, conditions
@@ -211,7 +214,7 @@ function outfits() { const pick = w => { chosen = w; keep("mirror-wear", w); w ?
 const KING = { 111: [1, 34, 5, 26, 11, 9, 14, 43], 100: [25, 51, 3, 27, 24, 42, 21, 17], "010": [6, 40, 29, 4, 7, 59, 64, 47], "001": [33, 62, 39, 52, 15, 53, 56, 31], "000": [12, 16, 8, 23, 2, 20, 35, 45], "011": [44, 32, 48, 18, 46, 57, 50, 28], 101: [13, 55, 63, 22, 36, 37, 30, 49], 110: [10, 54, 60, 41, 19, 61, 38, 58] };
 const hexagram = l => `h${String(KING[l.slice(0, 3).join("")][["111", "100", "010", "001", "000", "011", "101", "110"].indexOf(l.slice(3).join(""))]).padStart(2, "0")}`;
 let riting = null, symbols = null, script = null;
-const loadRites = () => script ||= new Promise((ok, no) => { const s = el("script"); s.src = "rites.js?v=1304"; s.onload = ok; s.onerror = () => { script = null; no(); }; document.head.append(s); });
+const loadRites = () => script ||= new Promise((ok, no) => { const s = el("script"); s.src = "rites.js?v=1305"; s.onload = ok; s.onerror = () => { script = null; no(); }; document.head.append(s); });
 async function omens() { if (busy) return; await loadRites(); sheet(t().omen, el("p", "note", t().riteNote), ...Rites.groups.flatMap((g, i) => [el("h3", "", say(g)), el("div", "rites", ...Rites.list.filter(r => r.group === i).map(r => button("", () => rite(r), say(r.name), el("small", "", say(r.act)))))])); }
 async function rite(r) { const me = riting = {}, line = el("p", "", say(r.how)), hint = x => { line.textContent = say(x); }, stage = el("div"), picks = el("div", "picks"), foot = el("p", "note", say(r.old)); line.setAttribute("aria-live", "polite");
   sheet(say(r.name), line, stage, picks, foot, button("plain", omens, t().rites)); let got;
@@ -238,7 +241,29 @@ function mine(note) { store(); const code = keep("mirror-code"), box = el("input
     el("h3", "", code ? t().yours : t().id), ...(code ? [el("p", "code", code), el("p", "note", t().idKeep), el("div", "row", button("plain", () => navigator.clipboard?.writeText(code).then(() => { told.textContent = t().copied; }), t().copy), button("plain", () => { keep("mirror-code", null); clearTimeout(syncing); mine(); }, t().out), button("plain", run(async () => { clearTimeout(syncing); const { id } = await keys(code); await call({ do: "forget", id }, () => {}, new AbortController()); keep("mirror-code", null); mine(t().gone); }), t().forget))]
       : [el("p", "note", t().idWhy), el("div", "row", button("go", run(async () => { const c = tidy([...crypto.getRandomValues(new Uint8Array(12))].map(x => ABC[x % 32]).join("")), cut = await push(c); keep("mirror-code", c); mine(cut ? t().big : t().synced); }), t().make)), login]), told, el("p", "note", t().privacy)); }
 
+// ---- by voice: say it instead of typing it, at any moment
+let waiting = null;
+function skim() { voice.drop(); for (const q of queue) { q.run?.(); past.push(q); } queue.length = 0; if (typing) shown.end(); else if (shown) next(); }
+function obey(text) {
+  const s = S(), picks = node().scene?.choices || [], bare = text.replace(/[\s，。！？、,.!?]/g, ""), is = x => x.test(bare);
+  const n = /^(?:我?(?:就)?选)?第?([一二三123])(?:个|条|项)?(?:吧)?$/.exec(bare)?.[1] || /^(?:the|take|ichoose|i'?lltake)*(first|second|third|one|two|three)(?:one)?$/i.exec(bare)?.[1]?.toLowerCase();
+  const i = n ? [/[一1]|first|one/, /[二2]|second|two/, /[三3]|third|three/].findIndex(x => x.test(n)) : -1;
+  if (is(/^(停|停下|停一下|等等|等一下|stop|wait)$/i)) { auto = false; return tools(), choices(); }
+  if (is(/^(回到?上一步|退回去|回去|goback)$/i)) return node().parent == null ? choices() : visit(node().parent);
+  if (s.over) return is(/接着|继续|goon|continue/i) ? onward() : ending();
+  if (i >= 0 && picks[i]) return step(picks[i], "act");
+  if (is(/^(往?后面会?怎么?样|以后会?怎么?样|照一照后面|往后看看?|照一照|lookahead|whathappensnext)$/i)) { choices(); return lookAhead(); }
+  step(text.slice(0, 300), mode);
+}
+function heard(text) {
+  if (text === null) return toast(t().deafNow); if (!text) return; $("sheet").open && $("sheet").close();
+  if (!G) return begin(text); toast(lang === "zh" ? `“${text}”` : `“${text}”`); if (busy || !G.nodes.length) { waiting = text; return; }
+  skim(); obey(text);
+}
+const micWord = m => { $("mic").dataset.state = m; $("mic").textContent = t().mic[m]; $("mic").setAttribute("aria-pressed", m !== "off"); if (m === "deaf") toast(t().noMic); };
+$("mic").onclick = () => { if (voice.on) return voice.close(); voice.open({ heard, state: micWord, lang: () => lang, cut: () => { if (!busy && G?.nodes.length) skim(); } }); toast(t().micNote); };
+const askVoice = () => voice?.ready().then(ok => { $("mic").hidden = !ok; if (!voice.on) micWord("off"); }); askVoice();
 $("act").onsubmit = e => { e.preventDefault(); const v = $("say").value.trim(); if (!v || busy) return; if (!G) return begin(v); const m = mode; $("say").value = ""; step(v, m); };
 $("home").onclick = () => home(); $("world").onclick = world; $("mine").onclick = () => mine();
-$("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; keep("mirror-lang", lang); if (!G) return home(); words(); board(); tools(); };
+$("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; keep("mirror-lang", lang); micWord($("mic").dataset.state || "off"); if (!G) return home(); words(); board(); tools(); };
 home();
