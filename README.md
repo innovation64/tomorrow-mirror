@@ -20,19 +20,22 @@ Dataset: <a href="https://huggingface.co/datasets/innovation64/Tomorrow-Mirror">
 
 <p align="center"><img src="docs/images/hero.jpg" alt="Four people in a library at dusk look into a tall gold mirror that shows branching paths" width="100%"></p>
 
-<p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/"><img src="docs/images/demo.gif" alt="The web demo: put a shop opening into the mirror, see where it could go wrong and which step helps most, then walk one of its roads to the end" width="100%"></a></p>
+<p align="center"><a href="https://innovation64.github.io/tomorrow-mirror/"><img src="docs/images/demo.gif" alt="The web demo: say what you are about to do, walk into the world the model builds, look ahead and rewrite it" width="100%"></a></p>
 
 ## Walk it before you live it
 
-You have something with a date on it: a shop to open, a thesis to hand in, a trip with your parents. Put it in the mirror and you get
+You have something with a date on it that you can only do once: a shop to open, an interview, a move. Say it in one sentence. The model builds that world on the spot, with its places, people and things, and you walk in.
 
-- **where it is most likely to go wrong,** and around which day;
-- **the one small step that helps most today,** out of six, with a message ready to send;
-- **the days to look again,** what you should see by then, and a calendar file that reminds you.
+- **Do something, in your own words.** The world answers, days pass, people react, money runs down. Other people carry on with their own business while you do.
+- **Look ahead.** The model walks each choice eight times to the end and counts how often it works out.
+- **Go back and choose differently.** Every moment is kept. Branch from any of them and compare.
+- **Rewrite the world.** Say "a glowing tree grows at the door" and it stands there from then on.
+- **Tell it what really happened,** and it goes on from there.
+- **Leave with one step to take today.**
 
-Then walk in. The time up to your date is played in three stretches, and at each one the world can go three ways. Change one small thing and follow it from fork to fork: it may grow, or be swallowed on the way. Every number opens into [the reasons behind it](#where-a-number-comes-from).
+Your worlds are saved in your browser. A mirror number, with no phone or email, carries them to another device; they are encrypted before they leave yours.
 
-The demo has 32 plans to try, from weddings and cafés to farms, factories and exams, and 33 real days from last autumn whose endings are known, so you can test the mirror itself.
+The counts come from the model's own walks. They are not real-world odds, and for personal matters they have not been tested against real outcomes. The live world runs on one server and may be offline at times. The [earlier demo](https://innovation64.github.io/tomorrow-mirror/classic.html), with public days whose outcomes are known, works without it.
 
 ## Why check it
 

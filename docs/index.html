@@ -1,61 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tomorrow Mirror 明日镜</title>
-<meta name="description" content="Something coming up? Live it once before it happens. See where it is likely to go wrong and which small step today helps most.">
-<meta property="og:image" content="https://innovation64.github.io/tomorrow-mirror/images/hero.jpg">
+<script>if (/[?&]team\b/.test(location.search)) location.replace("classic.html" + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>明日镜 Tomorrow Mirror</title>
+<meta name="description" content="说出一件你即将面对的事，模型当场造出那个世界，你走进去试一遍。">
+<meta property="og:title" content="明日镜 Tomorrow Mirror">
+<meta property="og:description" content="有些事只能做一次。先在镜子里走一遍。">
+<meta property="og:image" content="https://mirror.davenger.top/images/hero.jpg">
 <meta name="theme-color" content="#0b1a3a">
-<link rel="icon" type="image/svg+xml" href="images/icon.svg">
-<link rel="stylesheet" href="style.css?v=1246">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="play.css?v=1304">
 </head>
-<body>
-<main>
-  <section class="stage" id="stage" data-view="door" data-side="left">
-    <canvas id="world" aria-hidden="true"></canvas>
-    <div class="shade"></div>
-    <div class="chances" id="chances" aria-hidden="true"></div>
-    <header>
-      <button type="button" id="home"><img src="images/logo-white.svg" alt=""><span>Tomorrow Mirror <span lang="zh">明日镜</span></span></button>
-      <button type="button" id="back" hidden></button>
-      <button type="button" id="lang"></button>
-    </header>
-    <dl id="state"></dl>
-    <canvas id="keeper" aria-hidden="true"></canvas>
-    <div class="talk"><p id="heard" role="status"></p><button type="button" id="voice" hidden></button><button type="button" id="mic" hidden></button></div>
-    <div class="words" id="words" aria-live="polite"></div>
-  </section>
-
-  <section class="results" id="proof">
-    <h2 data-t="resultsTitle"></h2>
-    <p data-t="proofLine"></p>
-    <details>
-      <summary data-t="detail"></summary>
-      <p id="results-note"></p>
-      <div id="results"></div>
-      <p data-t="how3"></p>
-    </details>
-  </section>
-
-  <section class="how">
-    <h2 data-t="howTitle"></h2>
-    <p data-t="how0"></p>
-    <details>
-      <summary data-t="detail"></summary>
-      <p data-t="how1"></p>
-      <p data-t="how2"></p>
-      <p data-t="how4"></p>
-    </details>
-    <p><a href="https://github.com/innovation64/tomorrow-mirror" data-t="code"></a></p>
-  </section>
+<body data-view="start">
+<canvas id="space" aria-hidden="true"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<canvas id="keeper" aria-hidden="true"></canvas>
+<header>
+  <button id="home"><img src="images/logo-white.svg" alt="" width="26" height="26"><b></b></button>
+  <div id="line" hidden></div>
+  <nav><button id="world" hidden></button><button id="mine"></button><button id="lang"></button></nav>
+</header>
+<section id="goal" hidden aria-live="polite"></section>
+<ul id="hand" aria-live="polite"></ul>
+<section id="ahead" hidden></section>
+<main id="panel">
+  <div id="offer"></div>
+  <div id="box" tabindex="0"><strong id="who"></strong><p id="text"></p><i id="more" hidden></i></div>
+  <form id="act"><div id="how" role="radiogroup"></div><input id="say" maxlength="300" autocomplete="off" enterkeyhint="send"><button type="button" id="mic" hidden></button><button id="send"></button></form>
+  <div id="tools"></div>
 </main>
-<footer data-t="foot"></footer>
-
-<script src="world.js?v=1246"></script>
-<script src="keeper.js?v=1246"></script>
-<script src="rites.js?v=1246"></script>
-<script src="app.js?v=1246"></script>
-<script src="team.js?v=1246"></script>
+<dialog id="sheet"></dialog>
+<script src="keeper.js?v=1304"></script>
+<script src="space.js?v=1304"></script>
+<script src="play.js?v=1304"></script>
 </body>
 </html>

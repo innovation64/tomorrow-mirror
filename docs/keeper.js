@@ -71,5 +71,5 @@ function Keeper(canvas, still) {
     const r = canvas.getBoundingClientRect(); glance = time + 4;
     want.look = [Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (innerWidth * .4))), Math.max(-1, Math.min(1, (e.clientY - r.top - r.height * .28) / (innerHeight * .5)))];
   }, { passive: true });
-  return { talk(loudness) { talking = still ? null : loudness; }, glow(v) { want.glow = v; } };
+  return { wear: src => picture(src, 0), talk(loudness) { talking = still ? null : loudness; }, glow(v) { want.glow = v; } };
 }
