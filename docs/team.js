@@ -25,7 +25,7 @@ if (new URLSearchParams(location.search).has("team")) (() => {
     tab.textContent = zh("提意见", "Give feedback") + (notes.length ? ` ${notes.length}` : "");
     if (box.hidden) return;
     if (!started) {
-      box.replaceChildren(el("p", "", zh("挑一件你自己也会遇到的事，一直走到结局。路上哪里不对，就点右边的「提意见」记一条。走完把意见复制到群里。", "Pick something you might face yourself and walk it to the end. Wherever something is off, press “Give feedback” on the right. When you finish, copy your notes into the group chat.")),
+      box.replaceChildren(el("p", "", zh("挑一件你自己也会遇到的事，一直走到结局。路上哪里不对，就点「提意见」记一条。走完把意见复制到群里。", "Pick something you might face yourself and walk it to the end. Wherever something is off, press “Give feedback”. When you finish, copy your notes into the group chat.")),
         button("go", () => { started = true; show(false); }, zh("开始", "Start")));
       return;
     }

@@ -268,8 +268,9 @@ const walked = () => { let list = day.trees[change]; return path.map(i => { cons
 
 function show(name, ...kids) {
   table?.end(); table = null;
+  const fresh = view !== name || name === "omen";
   view = name; $("stage").dataset.view = name; $("stage").dataset.side = ["door", "ask", "omen", "bend", "plan", "build", "chain"].includes(name) ? "left" : "foot";
-  $("words").replaceChildren(...kids.filter(Boolean)); $("stage").dataset.part = "";
+  $("words").replaceChildren(...kids.filter(Boolean)); $("stage").dataset.part = ""; if (fresh) $("words").scrollTop = 0;
   $("chances").replaceChildren();
   state(); keeper?.glow(name === "omen" ? 1 : 0); tell();
 }
@@ -683,3 +684,12 @@ Promise.all(["data/questions.json", "data/results.json", "data/plans.json"].map(
   const asked = Number(new URLSearchParams(location.search).get("q"));
   if (asked >= 1 && asked <= questions.length) choose(asked - 1); else backdrop();
 }).catch(() => { $("words").replaceChildren(el("p", "event", "The questions could not be loaded. Reload the page, or run python3 -m http.server inside docs/ if you opened the file directly.")); });
+
+// Held upright, the keeper stands above the words: she takes the room they leave, and steps out when there is too little.
+function room() {
+  const words = $("words"), first = words.firstElementChild; if (!first) return;
+  const top = $("keeper").offsetTop, left = first.getBoundingClientRect().top + words.scrollTop - $("stage").getBoundingClientRect().top - top + 24;
+  $("stage").style.setProperty("--room", `${Math.max(0, left)}px`); $("stage").classList.toggle("crowded", left < 150);
+}
+new MutationObserver(room).observe($("words"), { childList: true, subtree: true });
+new ResizeObserver(room).observe($("words")); $("words").addEventListener("toggle", room, true); document.fonts?.ready.then(room);

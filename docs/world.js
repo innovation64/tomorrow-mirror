@@ -273,12 +273,13 @@ function World(canvas, still) {
     if (!still) { slow = slow * .95 + gap * .05; if (slow > .03 && scale > .5) { scale *= .8; slow = .016; fit(); } wake(); }
     else if (roads.some(r => Math.abs(r.lit - r.want) > .01)) wake();
   }
+  let stood = null;  // how to take up the present place again
   let requested = false, onframe = null, through = false;  // through: the visitor is inside the mirror
   const wake = () => { if (!requested) { requested = true; requestAnimationFrame(paint); } };
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(1.75, devicePixelRatio || 1) * scale, was = tall;
-    size = [w, h]; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); tall = w < h * .85;
-    if (tree && was !== tall) api.tree(tree);
+    size = [w, h]; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); tall = w < h * .85 || w <= 544;
+    if (was !== tall) { if (tree) api.tree(tree); if (stood) stood(); }  // turned on its side: lay the world out again and stand in the same place
     wake();
   }
   const api = {
@@ -291,19 +292,21 @@ function World(canvas, still) {
       wake();
     },
     door(seconds) {  // in front of the mirror
-      through = false; now.grow = 1e3; light(() => 1); to("dawn", 0, seconds); to("sun", [0, .05, 1], seconds);
+      stood = () => api.door(.6); through = false; now.grow = 1e3; light(() => 1); to("dawn", 0, seconds); to("sun", [0, .05, 1], seconds);
       to("shift", tall ? [0, .34] : [.44, .02], seconds);
       return camera(tall ? [0, 4.2, -46] : [-1.5, 3.6, -39], [0, 6.1, -14], seconds);
     },
     async enter() {
-      to("shift", [0, tall ? .36 : .22], 3.6);
-      const [p, a] = atFork(0, 0); await camera([0, 5.4, -15], [0, 4, 30], 2.4); through = true; await camera(p, a, 1.9);
+      const turn = seconds => to("shift", [0, tall ? .36 : .22], seconds); turn(3.6); stood = () => turn(.6);
+      await camera([0, 5.4, -15], [0, 4, 30], 2.4); through = true; stood = () => { turn(.6); camera(...atFork(0, 0), .6); };
+      await camera(...atFork(0, 0), 1.9);
     },
     pick(level, i) { light((r, n) => { let a = n - [0, 3, 12][r.level]; if (r.level < level) return r.want; for (let k = r.level; k > level; k--) a = Math.floor(a / 3); return a === i ? 1.15 : .16; }); wake(); },
     hover(level, first, i) { roads.forEach((r, n) => { const a = n - [0, 3, 12][level]; if (r.level === level && a >= first && a < first + 3) r.want = i === null ? 1 : a - first === i ? 1.7 : .5; }); wake(); },
     walk(level, i) {  // along road i of this period, to the next fork or to the light at its end
       const r = roads[[0, 3, 12][level] + i], p0 = now.pos, a0 = now.aim, end = level === 2;
-      const [p1, a1] = end ? [[r.to.e[2] - 1.5, 3, r.to.e[3] - (tall ? 24 : 19)], [r.to.e[2], 7, r.to.e[3]]] : atFork(r.to.e[2], level + 1);
+      const goal = () => end ? [[r.to.e[2] - 1.5, 3, r.to.e[3] - (tall ? 24 : 19)], [r.to.e[2], 7, r.to.e[3]]] : atFork(r.to.e[2], level + 1), [p1, a1] = goal();
+      stood = () => { to("shift", [0, tall ? .36 : .22], .6); camera(...goal(), .6); };
       return move("camera", 3.4, t => {
         const u = ease(t), s = Math.sin(Math.PI * u), [x, z] = along(r, u), low = [x, 2.6, z - 7], ahead = [...along(r, Math.min(1, u + .3))];
         now.pos = mix(mix(p0, p1, u), [low[0], low[1], mix(p0, p1, u)[2]], s * .75);
@@ -311,12 +314,12 @@ function World(canvas, still) {
       });
     },
     rise(path) {  // the whole world from above, the walked road brightest
-      through = true; light((r, n) => path.includes(n) ? 1.8 : .75); to("dawn", 0, 2); to("shift", [0, tall ? .38 : .2], 2.8);
+      stood = () => api.rise(path); through = true; light((r, n) => path.includes(n) ? 1.8 : .75); to("dawn", 0, 2); to("shift", [0, tall ? .38 : .2], 2.8);
       return camera(tall ? [0, 118, -72] : [0, 66, -58], [0, 0, tall ? 88 : 84], 3.2);
     },
     grow() { now.grow = -14; return to("grow", 150, 2.6).then(() => { now.grow = 1e3; }); },
     async dawn(yes) {  // turn to the day it was settled
-      through = true; const ends = roads.filter(r => r.leaf && (r.yes === 1) === yes), sum = ends.reduce((s, r) => s + r.to.p, 0) || 1;
+      stood = () => api.dawn(yes); through = true; const ends = roads.filter(r => r.leaf && (r.yes === 1) === yes), sum = ends.reduce((s, r) => s + r.to.p, 0) || 1;
       const x = ends.reduce((s, r) => s + r.to.p * r.to.e[2], 0) / sum;
       light(r => { const share = yes ? r.yes : 1 - r.yes; return r.leaf ? (share ? 1.35 : .04) : .08 + 1.1 * share; });
       to("shift", [0, tall ? .1 : -.02], 3); to("sun", [x / 170, .075, 1], 1.2); to("dawn", 1, 4);
