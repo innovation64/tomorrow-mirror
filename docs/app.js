@@ -294,7 +294,7 @@ $("mic").onclick = listen;
 
 const stored = {};
 // A day's worlds are a file of their own. The ways of every fork already run from No on the left to Yes on the right.
-const fetchDay = i => stored[i] ||= fetch(`data/worlds/${i}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete stored[i]; throw e; });
+const fetchDay = i => stored[i] ||= fetch(`data/worlds/${i}.json?v=1246`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete stored[i]; throw e; });
 
 const ways = () => path.reduce((list, i) => list[i].next, day.trees[change]);
 const walked = () => { let list = day.trees[change]; return path.map(i => { const w = list[i]; list = w.next; return w; }); };
