@@ -1,4 +1,14 @@
 "use strict";
+// Earthquakes cannot be forecast; typhoons are counted for the same season in past years. Counts only, each with its source.
+const QUAKES = 150, TYPHOONS = [.3, .3, .3, .6, 1, 1.7, 3.7, 5.7, 5, 3.4, 2.2, 1];  // M6+ a year worldwide (USGS 2000-2021); formed a month in the western North Pacific (JMA 1991-2020)
+const hazardEn = { title: { quake: "Nobody can forecast an earthquake", storm: "Typhoons: count past years, then follow the official forecast" },
+  quake: (n, k) => `The world has about ${QUAKES} earthquakes of magnitude 6 or more a year, so about ${k} in the ${n} days until then. Which place and which day cannot be known, so the mirror gives no chance.`,
+  storm: (n, k) => `In past years about ${k} typhoons formed in the western North Pacific in these ${n} days of the year. Few of them reach any one city, so this is not the chance for yours.`,
+  first: "Official warnings come first.", affected: "I mean something of mine it could affect. Look ahead", links: { quake: [["USGS: can you predict earthquakes?", "https://www.usgs.gov/faqs/can-you-predict-earthquakes"], ["USGS: counts by year", "https://www.usgs.gov/programs/earthquake-hazards/lists-maps-and-statistics"]], storm: [["Official typhoon track, China", "http://typhoon.nmc.cn/"], ["Hong Kong Observatory", "https://www.hko.gov.hk/en/informtc/tcMain.htm"], ["Japan Meteorological Agency: monthly averages", "https://www.data.jma.go.jp/typhoon/statistics/average/average.html"]] } };
+const hazardZh = { title: { quake: "地震没有人能提前预报", storm: "台风：先数往年，再看官方预报" },
+  quake: (n, k) => `全世界每年约有 ${QUAKES} 次 6 级以上地震，照这个频率，从今天到那天的 ${n} 天里大约有 ${k} 次。落在哪里、哪一天，科学上没法预先知道，所以镜子不给可能性。`,
+  storm: (n, k) => `往年同样这 ${n} 天里，西北太平洋平均生成约 ${k} 个台风。到得了某一座城市的只是少数，所以这不是你那里的可能性。`,
+  first: "有官方预警时，以预警为准。", affected: "我问的是会受影响的事，继续照", links: { quake: [["美国地质调查局：地震能预报吗", hazardEn.links.quake[0][1]], ["美国地质调查局：每年次数", hazardEn.links.quake[1][1]]], storm: [["中央气象台台风网", hazardEn.links.storm[0][1]], ["香港天文台", "https://www.hko.gov.hk/tc/informtc/tcMain.htm"], ["日本气象厅：每月平均", hazardEn.links.storm[2][1]]] } };
 const T = {
   en: {
     lead: "What have you got coming up?", leadNote: "Put it in the mirror and live it once before it happens. See where it is likely to go wrong, and which small step today helps most.",
@@ -10,16 +20,16 @@ const T = {
       look: "Look again on these days", first: "Has the weak link held? If not, start the other way now.", second: "Last day on which a change still helps. Keep going, or give something up?", last: "The day itself. Write down how it went.", save: "Save the days to my calendar", again: "Change what I wrote",
       no: "The mirror does not answer matters of life and death, illness, lawsuits or investments. Please ask someone who is trained for it.", care: "This sounds heavy. Please talk to someone now: a person you trust, or the emergency or crisis line where you live. The mirror is not the right place for this.",
     },
-    mine: "Something else? Say it in a sentence", mineHint: "e.g. I open my flower shop, the sign is not up yet", mineDay: "The day it has to be done", mineGo: "Look ahead", minePast: "Choose a day from next week on.", mineFail: "The mirror could not build this one. Try again.",
-    building: ["Looking up what it hangs on", "Laying out where things stand today", "Looking for the steps you can take", "Trying each step on every road"], buildSent: "What you write goes to our model, and search words made from it to a search engine. It stays in memory for half an hour at most and is never saved. Leave out names, addresses and numbers.", buildNote: "This takes two to three minutes.",
-    unpick: "Taking the sign apart", unpickOwn: "And behind your own matter, more likely: ", unpickNote: "A guess at why the rite can seem right. Neither it nor the sign changes a chance.", helps: "in your favour", hurts: "against you",
+    mine: "Say it in one sentence, with the day it has to be done", mineHint: "e.g. Next Saturday I have a market stall. Can I sell 60 boxes of cookies?", mineDay: "The day it has to be done", mineGo: "Look ahead", minePast: "Choose a day at least three days from now, and within a year.", mineWhen: "By which day will it be settled? Choose it here.", counted: d => `Counted to ${d}. If that is wrong, change the date.`, keptOwn: "Matters you have looked at", keptNote: "Kept in this browser only.", keptDrop: "Clear them", mineFail: "The mirror could not build this one. Try again.",
+    building: ["Looking up what it hangs on", "Laying out where things stand today", "Looking for the steps you can take", "Trying each step on every road"], buildSent: "What you write goes to our model, and search words made from it to a search engine. Our server forgets it within half an hour; the result is kept only in this browser. Leave out names, addresses and phone numbers.", buildNote: "This takes two to three minutes.",
+    unpick: "Taking the sign apart", unpickOwn: "And behind your own matter, more likely: ", unpickNote: "A guess at why the rite can seem right.", helps: "in your favour", hurts: "against you",
     why: { wait: "Looking for what may lie behind it", waitNote: "About ten seconds.", seem: x => `What everybody says: ${x.replace(/\.$/, "")}. What it may really be:`, guess: "This is a guess, not a fact. To check it: ", unsure: "Can't say", skip: "Skip the questions and look ahead", back: "One back", of: (i, n) => `${i} of ${n}`,
       counted: "Counted in, from what you said", none: "You did not say", chain2: "What may lie behind it", chain2Note: "The model's own guesses at causes that are easy to miss. Your answers went into every road below; the guesses themselves are not evidence.", you: "You said: ", gone: "That took too long and the mirror let go of it. Look ahead once more." },
     gut: "Gut feeling: will it work out?", asIs: (p, y) => `As things stand: ${p} for “${y}”`, gutYes: "You felt it would work out.", gutNo: "You felt it would not.",
     weak: "Where it is likely to go wrong", weakAt: (d, p) => `Around ${d}, ${p} likely`, weakDrop: (a, b) => `If it does, your chance falls from ${a} to ${b}.`,
     best: "What helps most today", bestNone: "No single step moves this much. The first one still costs least to try.", cost: "It costs you", ready: "Ready to send", copy: "Copy the message", copied: "Copied", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "Other steps",
     look: "When to look again", still: "On course if:", not: "If not:", other: "Something else", cal: "Put these days in my calendar", watchSoon: "Coming later: on these days the mirror asks you how it is going, and works the rest out again.",
-    walkStep: "Take this step and walk in", signFor: "Ask for a sign", signTab: "Ask for a sign first", signLead: "Moon blocks, tarot, palm lines, the spirit pen: twenty-seven ways. Choose one, then choose what to ask about. A sign shows you where to look and changes no chance.", chosen: x => `You chose ${x}. Now choose what to ask about.`, unchoose: "Never mind", after: x => `Next comes ${x}.`, toPlan: "Back to my plan", signed: (n, x) => `Your sign, ${n}, points at “${x}”.`, untested: "These chances are the mirror's own working. For personal matters nobody has checked them yet, so use them to compare steps, not as a promise.", whatNow: "What if I",
+    walkStep: "Take this step and walk in", signFor: "Ask for a sign", signTab: "Ask for a sign first", signLead: "Moon blocks, tarot, palm lines, the spirit pen: twenty-seven ways. Choose one, then choose what to ask about. A sign points at one thing. If you then act on it, the road branches.", chosen: x => `You chose ${x}. Now choose what to ask about.`, unchoose: "Never mind", after: x => `Next comes ${x}.`, toPlan: "Back to my plan", signed: (n, x) => `Your sign, ${n}, points at “${x}”.`, untested: "These chances are the mirror's own working. For personal matters nobody has checked them yet, so use them to compare steps, not as a promise.", whatNow: "What if I",
     pick: "Choose a day",
     lang: "中文", code: "Code and model weights on GitHub", load: "The mirror is still misty. One moment.",
     broken: "This day could not be loaded. Choose another one, or reload the page.",
@@ -29,27 +39,28 @@ const T = {
     seen: "You arrive at one possible tomorrow", rise: "See the other roads", was: p => `was ${p}`,
     all: (p, y) => `${p} of the light ends at “${y}”`, allNote: "The wider a road, the likelier the mirror thinks it is. Gold leads to Yes, blue to No.",
     what: "What if, back then", asWas: "Nothing changed", moved: (a, b) => a === b ? `Still ${b}. This change is absorbed on the way.` : `It was ${a}. With this change it is ${b}.`,
-    omen: "Ask for a sign before you go in?", very: "Very much this side", bit: "Somewhat this side", omenNote: "Twenty-seven ways, from tortoise shells to personality tests. Pick one and do it with your own hand. A sign won't tell you what will happen. It shows you where to look.",
+    omen: "Ask for a sign before you go in?", very: "Very much this side", bit: "Somewhat this side", omenNote: "Twenty-seven ways, from tortoise shells to personality tests. Pick one and do it with your own hand. The sign points at one thing. If you act on it, the road branches.",
     ways: "Or let the mirror choose", rites: "Try another rite", write: "What is on your mind? One sentence.", count: "Count the words", few: "Write a little more, at least two words.", from: x => `Source: ${x}`,
-    noSign: "Go in without a sign", drawn: "You drew", points: x => `It points at: ${x}`, sources: "The reading is written by a model and changes no chance.",
+    noSign: "Go in without a sign", drawn: "You drew", points: x => `It points at: ${x}`, branch: "What this sign can change", sees: (x, y) => `It points at “${x}”. Having seen it, you may do one thing more: ${y}.`, unseen: "If you leave it", seen2: "If you act on it", branchNote: "An assumption of the model, not a fortune. The act changes the road, not the sign. A rite that points elsewhere opens another branch.", takeIt: "Act on it and walk on", leaveIt: "Only look, change nothing",
     bend: "Move one small thing?", bendNote: "Each of these could easily have gone the other way that day. Move one and follow the ripple.", bendHere: "Move one small thing here", sign: n => `Your sign, ${n}`,
     keep: "Change nothing and go in", go: "Go on as it is", own: "Or write your own", ownHint: "e.g. A storm closes the airport for two days", send: "Drop it in", weigh: "The mirror is weighing it.",
     ownOff: "On your own machine with a model running, you can write any small event here.", ownFail: "The mirror lost track of your change. Write it again, or carry on without it.", grow: "The ripple is still spreading.",
     reach: { none: "It does not get this far", faint: "A faint ripple gets here", clear: "The ripple gets here", strong: "It hits hard here" },
     turn: (d, a, b) => `Your road was decided most around ${d}: the chance of Yes went from ${a} to ${b}.`, back2: (n, x, a, b) => `Your sign was ${n}. It pointed at “${x}”. Moving that one thing takes the chance of Yes from ${a} to ${b}.`,
-    voice: "Hear her", mic: "Talk to her", deaf: "The microphone could not be used. You can click instead.", micNote: "Your browser turns speech into text and may send the recording to its maker.", heard: x => `Heard “${x}”. Say one of the choices on the screen.`,
+    voice: "Hear her", mic: "Speak to choose", micType: "Speak to type", back1: "Back", walkedOn: "The way you came. Choose a step to go back to it.", straight2: "Walk the mirror's roads from that day", withStep: (x, p, q) => `With this step: ${p} → ${q}`, pressStep: "Choose a step to see at once what it does.", decide: "I have a decision to make", decideNote: "Your own matter and its day: where it may go wrong, which step to take first, and dates for your calendar.", play: "Just try it", playNote: "Guess an event that is already settled, or draw a sign. A few clicks to a result.", others2: "Or look at someone else's",
+    proofLine: "On public events that are already settled, its chances do not yet beat saying fifty-fifty every time. So look at the link it points to, not only at the number.", detail: "Details", hazard: hazardEn, deaf: "The microphone could not be used. You can click instead.", micNote: "Your browser turns speech into text and may send the recording to its maker.", heard: x => `Heard “${x}”. Say one of the choices on the screen.`,
     again: "Walk again", into: "Walk into this world", reveal: "What really happened?",
     real: d => `The real world, ${d}`, right: "You called it.", wrong: "You expected the other one.",
     you: "You", mirror: "The roads in the mirror", model: "Our trained model", market: "Prediction market", said: p => `${p} Yes`,
     only: "Only the ending can be checked. How the world got there on each road is imagined.",
     changed: "This is about the world as it was, without your change.", tally: (a, b) => `${a} right out of ${b} so far.`,
     another: "Choose another day", proof: "How accurate is it?", echo: "An old story with the same shape", echoNote: "The story is here for its shape. It does not change any chance.",
-    resultsTitle: "How accurate is it?", howTitle: "How it works",
+    resultsTitle: "It does not beat a coin yet", howTitle: "How it works",
     how0: "A world model takes the world as it is and one action, and works out the world that follows, step after step. Here the world is a real day: its news, and three things that describe the situation. The action is the one thing you change. The model gives the ways things could go next and how likely each is, and carries on from there. The ending is then checked against what really happened.",
     how1: "Every day is replayed as it was. The news comes from the version of Wikipedia's current events pages that existed that day, so nothing written later can slip in.",
     how2: "The world in the mirror is played by Qwen4-35B-A3B. It names three things that describe the situation and six that can be moved. For each of three periods it gives three ways things could go, with a cause and a chance for each, seeing only what has already happened on that road: 27 roads. Each small change is then followed through the same roads, fork by fork. It can act only through something it has already altered, so it may grow, or be swallowed on the way. The model is never shown the result.",
-    how4: "The twenty-seven rites and tests are here for the way people have always looked at what is coming. Each follows its old sources, and says so where it does not. They point at a part of the world. They never change a chance, and they are not fortune-telling about you.",
-    how3: "“Our trained model” is an earlier one: a 27-billion-parameter language model tuned on thousands of events that had already been settled. It gives one chance per question, and the results above are its results. A Qwen4 version is in training. Neither model sees the market price, which is here for comparison.",
+    how4: "The twenty-seven rites and tests are here for the way people have always looked at what is coming. Each follows its old sources, and says so where it does not. They point at one part of the world. If you act on what you saw, the model follows that branch; that is an assumption, not fortune-telling.",
+    how3: "“Our trained model” is an earlier one: a 27-billion-parameter language model tuned on thousands of events that had already been settled. It gives one chance per question, and the results above are its results. The walks you see here are rolled out by Qwen4 as released, not by that model. Neither model sees the market price, which is here for comparison.",
     foot: "Questions and answers from ForecastBench, news from Wikipedia, both under CC BY-SA 4.0. The roads and the retold stories are written by a model and can be wrong. Nothing here is advice.",
     date: (y, m, d) => `${d} ${["January","February","March","April","May","June","July","August","September","October","November","December"][m - 1]} ${y}`,
     short: (m, d) => `${d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]}`,
@@ -64,16 +75,16 @@ const T = {
       look: "这几天回来看一眼", first: "最容易卡住的那一样，稳住了吗？没有，就现在换办法。", second: "再往后，改什么都难来得及。照原样走，还是舍掉一样？", last: "到日子了。记下结果如何。", save: "把这几天存进日历", again: "改一改我写的",
       no: "生死、疾病、官司和投资的事，镜子不回答。请去问懂行的人。", care: "这听起来很沉重。请现在就找人说说：你信得过的人，或者当地的急救、心理援助热线。这面镜子帮不上这件事。",
     },
-    mine: "不在上面？用一句话说说你的事", mineHint: "例如：我的花店要开张，招牌还没装好", mineDay: "哪天之前要办成", mineGo: "照一照", minePast: "请选一周以后的日子。", mineFail: "镜子没能照出这件事，请再试一次。",
-    building: ["正在查这件事靠什么成", "正在摆出现在的情形", "正在找你能做的几步", "正在把每一步放到每条路上试"], buildSent: "你写的话会交给我们的模型，由它写成的检索词会发给搜索引擎；最多在内存里留半小时，不保存。请不要写姓名、地址和号码。", buildNote: "大约要两三分钟。",
-    unpick: "拆签：它为什么会显得准", unpickOwn: "放到你这件事上，更可能的原因是：", unpickNote: "这是对仪式为什么显得准的推测。它和签都不改动任何可能性。", helps: "有利", hurts: "不利",
+    mine: "用一句话说说你的事，带上日子", mineHint: "例如：下周六摆摊，60 盒饼干能卖完吗", mineDay: "哪天之前要办成", mineGo: "照一照", minePast: "请选三天以后、一年以内的日子。", mineWhen: "哪天见分晓？在这里选一下。", counted: d => `按 ${d} 算，不对就改日期。`, keptOwn: "你照过的事", keptNote: "只存在你这个浏览器里。", keptDrop: "清掉", mineFail: "镜子没能照出这件事，请再试一次。",
+    building: ["正在查这件事靠什么成", "正在摆出现在的情形", "正在找你能做的几步", "正在把每一步放到每条路上试"], buildSent: "你写的话会交给我们的模型，由它写成的检索词会发给搜索引擎；服务器最多记半小时，结果只存在你自己的浏览器里。请不要写姓名、地址和电话号码。", buildNote: "大约要两三分钟。",
+    unpick: "拆签：它为什么会显得准", unpickOwn: "放到你这件事上，更可能的原因是：", unpickNote: "这是对仪式为什么显得准的推测。", helps: "有利", hurts: "不利",
     why: { wait: "正在找这件事背后的原因", waitNote: "大约十秒。", seem: x => `大家都会说：${x.replace(/。$/, "")}。其实可能是：`, guess: "这是推测，不是事实。想核对：", unsure: "说不准", skip: "不答了，直接往后推", back: "回上一条", of: (i, n) => `第 ${i} 条，共 ${n} 条`,
       counted: "你说的这些，已经算进去了", none: "你没有说", chain2: "背后可能的原因", chain2Note: "这几条是模型推测的、容易被忽略的原因。你的回答进了下面每一条路；推测本身不算证据。", you: "你说：", gone: "放得太久，镜子已经忘了这件事。请再照一次。" },
     gut: "凭感觉，这事能成吗？", asIs: (p, y) => `照现在这样走，「${y}」的可能性是 ${p}`, gutYes: "你凭感觉觉得能成。", gutNo: "你凭感觉觉得悬。",
     weak: "最容易出岔子的地方", weakAt: (d, p) => `${d}前后，可能性 ${p}`, weakDrop: (a, b) => `真这样的话，把握会从 ${a} 掉到 ${b}。`,
     best: "今天做什么最管用", bestNone: "没有哪一步能明显改变结果，先做最省事的就好。", cost: "要花", ready: "现在就能发出去的话", copy: "复制这段话", copied: "已复制", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "其他几步",
     look: "哪天该回头看一眼", still: "看到这个就放心：", not: "没有的话：", other: "换一件事", cal: "把这几天放进我的日历", watchSoon: "以后会有：到了这几天，镜子主动来问你进展，再把后面的路重新推一遍。",
-    walkStep: "带上这一步，走进去看看", signFor: "问一个兆", signTab: "先问一个兆", signLead: "掷筊、塔罗、手相、笔仙，一共二十七种。先挑一种，再选要问的事。兆只告诉你该看哪里，不改变任何可能性。", chosen: x => `你挑了「${x}」。现在选一件要问的事。`, unchoose: "不问了", after: x => `选好以后，就做「${x}」。`, toPlan: "回到我的安排", signed: (n, x) => `你的兆「${n}」，指向「${x}」。`, untested: "这些可能性是镜子自己推演的，个人的事还没有人核对过。拿来比较哪一步更值得做就好，别当成保证。", whatNow: "如果我现在",
+    walkStep: "带上这一步，走进去看看", signFor: "问一个兆", signTab: "先问一个兆", signLead: "掷筊、塔罗、手相、笔仙，一共二十七种。先挑一种，再选要问的事。兆会指向一件事，你去动它，路就分出去了。", chosen: x => `你挑了「${x}」。现在选一件要问的事。`, unchoose: "不问了", after: x => `选好以后，就做「${x}」。`, toPlan: "回到我的安排", signed: (n, x) => `你的兆「${n}」，指向「${x}」。`, untested: "这些可能性是镜子自己推演的，个人的事还没有人核对过。拿来比较哪一步更值得做就好，别当成保证。", whatNow: "如果我现在",
     pick: "选一天",
     lang: "English", code: "GitHub 上的代码与模型权重", load: "镜中还有雾，请稍等。",
     broken: "这一天没有载入成功。换一天，或者刷新页面。",
@@ -83,27 +94,28 @@ const T = {
     seen: "你走到了一种可能的明天", rise: "看看其他的路", was: p => `原来 ${p}`,
     all: (p, y) => `${p} 的光，落在「${y}」`, allNote: "路越宽，镜子认为越可能。金色通向「会」，蓝色通向「不会」。",
     what: "如果当时", asWas: "什么都没改", moved: (a, b) => a === b ? `还是 ${b}。这个改动在半路就被吸收了。` : `原来 ${a}，改了以后 ${b}。`,
-    omen: "入镜之前，要问一个兆吗？", very: "很靠这边", bit: "有点靠这边", omenNote: "二十七种，从龟甲到人格测验。挑一种，亲手做一遍。兆不会告诉你结果，它告诉你该看哪里。",
+    omen: "入镜之前，要问一个兆吗？", very: "很靠这边", bit: "有点靠这边", omenNote: "二十七种，从龟甲到人格测验。挑一种，亲手做一遍。兆会指向一件事。你看见了，去动它，路就分出去了。",
     ways: "让镜子替我挑一种", rites: "换一种仪式", write: "心里是什么事？写成一句话。", count: "数一数", few: "再多写一点，至少两个字。", from: x => `出处：${x}`,
-    noSign: "不问，直接进去", drawn: "你得到的是", points: x => `它指向：${x}`, sources: "解读由模型写成，不改变任何可能性。",
+    noSign: "不问，直接进去", drawn: "你得到的是", points: x => `它指向：${x}`, branch: "这支兆会改变什么", sees: (x, y) => `它指向「${x}」。你看见了，就可能多做一件事：${y}。`, unseen: "看过就算", seen2: "去动它", branchNote: "这是模型的假设，不是算命：改变路的是你多做的那件事，不是签。换一种仪式，指到别处，分出的又是另一条路。", takeIt: "去动它，往前走", leaveIt: "只看，不动",
     bend: "要动一件小事吗？", bendNote: "这些事那天本来都可能是另一个样子。动其中一件，跟着涟漪走。", bendHere: "在这里动一件小事", sign: n => `你的兆：${n}`,
     keep: "什么都不改，直接进去", go: "照原样走下去", own: "或者自己写一件", ownHint: "例如：一场暴雨让机场停摆两天", send: "投进镜中", weigh: "镜子在掂量这件事。",
     ownOff: "在自己的电脑上接一个模型运行，这里就能写下任何一件小事。", ownFail: "镜子跟丢了你写的这件事。可以重写一次，或者就这样走下去。", grow: "涟漪还在扩散。",
     reach: { none: "涟漪没有传到这里", faint: "隐约传到了这里", clear: "涟漪传到了这里", strong: "在这里掀起了浪" },
     turn: (d, a, b) => `你这条路，在 ${d} 前后走定了大半：「会」的可能性从 ${a} 变成 ${b}。`, back2: (n, x, a, b) => `你的兆是「${n}」，它指向「${x}」。动了这一件，「会」的可能性从 ${a} 到 ${b}。`,
-    voice: "听她说", mic: "对她说", deaf: "麦克风用不了，直接点选也行。", micNote: "语音由你的浏览器转成文字，录音可能会传给浏览器厂商。", heard: x => `听到「${x}」。请说出屏幕上的一个选项。`,
+    voice: "听她说", mic: "说话来选", micType: "说话来填", back1: "返回", walkedOn: "你走过的路，点一步就回到那里。", straight2: "回到那天，走一遍镜子推的路", withStep: (x, p, q) => `带上这一步：${p} → ${q}`, pressStep: "点一步，马上看到它把可能性推到多少。", decide: "我要做决定", decideNote: "说一件自己的事和日子：哪里会出岔子，先做哪一步，哪天再看一眼。", play: "测着玩", playNote: "猜一件已有结果的事，或者抽一支兆，点几下就有结果。", others2: "或者先看看别人的事",
+    proofLine: "拿已经有结果的公共事件考它，它的把握还没有赢过每次都说「一半一半」。所以先看它指出的那一环，别只看那个数。", detail: "详细", hazard: hazardZh, deaf: "麦克风用不了，直接点选也行。", micNote: "语音由你的浏览器转成文字，录音可能会传给浏览器厂商。", heard: x => `听到「${x}」。请说出屏幕上的一个选项。`,
     again: "再走一次", into: "走进这个世界", reveal: "后来真的发生了什么？",
     real: d => `真实世界，${d}`, right: "你猜对了。", wrong: "你猜的是另一边。",
     you: "你", mirror: "镜中的路", model: "我们训练的模型", market: "预测市场", said: p => `${p} 会`,
     only: "能核对的只有结局。每条路上的经过都是想象出来的。",
     changed: "这里说的是没有改动过的世界。", tally: (a, b) => `到现在，${b} 天里你猜对了 ${a} 天。`,
     another: "再选一天", proof: "它到底准不准？", echo: "一个走势相似的老故事", echoNote: "故事只用来对照走势，不改变任何可能性。",
-    resultsTitle: "它到底准不准", howTitle: "它是怎么做的",
+    resultsTitle: "目前还没赢过抛硬币", howTitle: "它是怎么做的",
     how0: "世界模型是这样一种模型：给它现在的世界和一个动作，它推演出接下来的世界，再一步步推下去。这里的世界是真实的一天：当天的新闻，加上描述局势的三件事。动作就是你改动的那件事。模型给出接下来的几种走法和各自的可能性，再接着往下走，最后拿结局去和真实结果核对。",
     how1: "每一天都按当时的样子重放。新闻取自维基百科「新闻动态」页面在当天的历史版本，之后写进去的内容不会混进来。",
     how2: "镜中的世界由 Qwen4-35B-A3B 推演。它先列出描述局势的三件事和六件可以动的东西，再分三段往前走：每一段给出三种走法，各有原因和可能性，而且只看得到这条路上已经发生的事，一共 27 条路。每个小改动再沿着同样的路一个岔口一个岔口地追下去，它只能通过已经改变了的东西起作用，所以可能越传越大，也可能半路被吸收。推演时没有给它看结果。",
-    how4: "二十七种仪式和测验放在这里，因为人类一直用它们打量将要发生的事。每一种都照老规矩的做法来，和原来不一样的地方会写明。它们只指向世界的某一处，不改变任何可能性，也不为你个人算命。",
-    how3: "「我们训练的模型」是较早的一个：270 亿参数的语言模型，用数千件已揭晓的事件训练过，每道题给出一个概率，上面的成绩是它的。Qwen4 版本正在训练。两个模型都没有看过市场价格，市场只用来对照。",
+    how4: "二十七种仪式和测验放在这里，因为人类一直用它们打量将要发生的事。每一种都照老规矩的做法来，和原来不一样的地方会写明。它们指向世界的某一处；你看见了去动它，模型就沿着那条分支推下去。这是假设，不是替你算命。",
+    how3: "「我们训练的模型」是较早的一个：270 亿参数的语言模型，用数千件已揭晓的事件训练过，每道题给出一个概率，上面的成绩是它的。这里看到的推演，用的是没有训练过的 Qwen4，不是它。两个模型都没有看过市场价格，市场只用来对照。",
     foot: "题目与答案来自 ForecastBench，新闻来自维基百科，均为 CC BY-SA 4.0。镜中的路和故事转述由模型写成，部分中文为机器翻译，可能有错。本页内容不构成任何建议。",
     date: (y, m, d) => `${y} 年 ${m} 月 ${d} 日`, short: (m, d) => `${m} 月 ${d} 日`,
   },
@@ -170,7 +182,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
 let lang = new URLSearchParams(location.search).get("lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
 let questions = [], results = null, world = null;
-let cause = null, redraw = () => {}, view = "door", at = 5, own = null, picked = 0, plans = {}, topic = 0, day = null, change = 0, path = [], guess = null, turn = 0, omen = null, table = null, riteLine = "", live = false, symbols = null, rite0 = null, chosen = null;
+let mode = null, draft = null, past = [], rating = null, cause = null, redraw = () => {}, view = "door", at = 5, own = null, picked = 0, plans = {}, topic = 0, day = null, change = 0, path = [], guess = null, turn = 0, omen = null, table = null, riteLine = "", live = false, symbols = null, rite0 = null, chosen = null;
 const judged = new Map();  // question number: was the visitor right
 const t = () => T[lang], say = o => (o && typeof o === "object" ? o[lang] || o.en : o || "");
 const when = (d, long) => { const [y, m, n] = d.split("-").map(Number); return long ? t().date(y, m, n) : t().short(m, n); };
@@ -246,7 +258,7 @@ function tell(again) {
   })();
 }
 function match(text) {  // the choice on the screen that was meant, if any
-  const has = q => [...$("words").querySelectorAll(q)], low = text.toLowerCase().replace(/[。，,.!！?？\s]+/g, " ").trim(), choices = has(".way, .thing, .sign, .day, .if");
+  const has = q => [...$("words").querySelectorAll(q)], low = text.toLowerCase().replace(/[。，,.!！?？\s]+/g, " ").trim(), choices = has(".way, .thing, .sign, .gate, .day, .if");
   if (view === "ask") { if (/不|^no\b|won't|not/.test(low)) return has(".big.no")[0]; if (/会|能|^yes|will/.test(low)) return has(".big.yes")[0]; }
   const n = low.match(/^(?:第|选|我选|the |number |option )*([一二三四五六1-6]|first|second|third|fourth|fifth|sixth|one|two|three)(?: ?[条个张件路]| one| road)?$/);
   if (n) { const i = ["一1firstone", "二2secondtwo", "三3thirdthree", "四4fourth", "五5fifth", "六6sixth"].findIndex(x => x.includes(n[1])); if (choices[i]) return choices[i]; }
@@ -265,7 +277,7 @@ function listen() {
     if (hit) { $("heard").textContent = text; return hit.click(); }
     if (live && view === "fork" && !change && /^(如果|假如|要是|if|what if)/i.test(text)) bend();
     const own = $("words").querySelector(".own");
-    if (own) { own.value = text; $("heard").textContent = ""; return own.form.requestSubmit(); }
+    if (own) { own.value = text; $("heard").textContent = ""; own.dispatchEvent(new Event("input")); return own.focus(); }
     $("heard").textContent = t().heard(text);
   };
   ear.onerror = e => { $("heard").textContent = e.error === "no-speech" || e.error === "aborted" ? "" : t().deaf; };
@@ -293,7 +305,36 @@ function show(name, ...kids) {
   view = name; $("stage").dataset.view = name; $("stage").dataset.side = ["door", "ask", "omen", "bend", "plan", "why", "build", "alone", "chain"].includes(name) ? "left" : "foot";
   $("words").replaceChildren(...kids.filter(Boolean)); $("stage").dataset.part = ""; if (fresh) $("words").scrollTop = 0;
   $("chances").replaceChildren();
-  state(); keeper?.glow(name === "omen" ? 1 : 0); tell();
+  state(); keeper?.glow(name === "omen" ? 1 : 0); tell(); remember(name); page.names();
+}
+// The way back: one button in one place, and every screen that can be stood on is remembered as it was.
+const STAY = ["door", "ask", "plan", "omen", "chain", "bend", "fork", "end", "above", "real"];
+function remember(name) {
+  if (STAY.includes(name)) {
+    const key = name === "door" ? `door ${mode || ""}` : [name, at, ["bend", "fork", "end"].includes(name) ? path.join("") : "", name === "omen" ? (rating ? "rite" : omen ? "told" : "") : ""].join(" ");
+    if (past.at(-1)?.key.endsWith(" rite") && !key.endsWith(" rite")) past.pop();
+    const n = past.findIndex(x => x.key === key); if (n >= 0) past.length = n;
+    past.push({ key, view: name, mode, topic, at, day, change, path: [...path], omen, picked, guess });
+  }
+  $("back").hidden = name === "door" && !mode;
+}
+function goBack() {
+  const now = past.at(-1); if (now?.view === view) past.pop();
+  const s = past.at(-1); if (!s) return home();
+  turn++; hush(); rating = null; if (s.change !== 7 || s.day !== day) stopLive();
+  ({ mode, topic, at, day, change, omen, picked, guess } = s); path = [...s.path];
+  if (s.view === "door") { day = null; door(); world?.door(still ? 0 : 1.2); if (!mode) backdrop(); return focus(); }
+  if (s.view === "ask") return choose(at);
+  world?.tree(day.trees[change]);
+  if (["fork", "end"].includes(s.view) || s.view === "bend" && path.length) world?.stand(path.length, path.reduce((b, i) => (b + i) * 3, 0) / 3);
+  else if (s.view === "above") world?.rise(path.length === 3 ? world.leafRoad(...path) : []);
+  else if (s.view !== "real") world?.door(still ? 0 : 1);
+  ({ plan, omen: omen ? told : foresee, chain, bend, fork, end, above, real: settled })[s.view](); focus();
+}
+function footsteps() {  // the steps walked so far
+  if (!path.length) return null;
+  const list = el("ol", "walked", ...walked().map((w, k) => el("li", "", button("plain", () => { turn++; path = path.slice(0, k); world?.stand(k, path.reduce((b, i) => (b + i) * 3, 0) / 3); fork(); }, el("time", "", when(day.days[k + 1])), " ", say(w.label)))));
+  list.setAttribute("aria-label", t().walkedOn); list.title = t().walkedOn; return list;
 }
 // What the change did at the fork the visitor stands at, and the same fork in the unchanged world.
 const effect = () => (path.length ? walked().at(-1).effect : day.effects[change]);
@@ -309,18 +350,45 @@ function state() {  // the three things that describe the world, at this point o
 }
 
 function door() {
+  if (!questions.length) return show("door", title("h1", t().lead), el("p", "note", t().leadNote));
+  const gate = (name, head, note) => button("gate", () => { mode = name; topic = 0; door(); focus(); }, el("strong", "", head), el("span", "", note));
   const row = i => button("day", () => choose(i), el("time", "", personalAt(i) ? t().by(when(questions[i].closes)) : when(questions[i].asked)), el("span", "", say(DAYS[i].ask)));
-  const groups = [...LIFE.map(([name, ids]) => [say(name), ids.map(k => plans[k]).filter(i => i !== undefined)]), [t().test, TOPICS.flatMap(x => x[1]).filter((x, i, a) => a.indexOf(x) === i)]].filter(g => g[1].length);
-  if (questions.length) groups.push([t().signTab, null]);
+  const kept = questions.map((q, i) => q.mine ? i : -1).filter(i => i >= 0).reverse();
+  if (!mode) return show("door", title("h1", t().lead), el("div", "gates", gate("decide", t().decide, t().decideNote), gate("play", t().play, t().playNote)),
+    kept.length ? el("section", "kept", el("h2", "", t().keptOwn), ...kept.map(row), el("p", "note", t().keptNote, " ", button("plain", () => { questions = questions.filter(q => !q.mine); try { localStorage.removeItem(KEEP); } catch {} door(); focus(); }, t().keptDrop))) : null);
+  const groups = mode === "decide" ? LIFE.map(([name, ids]) => [say(name), ids.map(k => plans[k]).filter(i => i !== undefined)]).filter(g => g[1].length) : [[t().test, TOPICS.flatMap(x => x[1]).filter((x, i, a) => a.indexOf(x) === i)], [t().signTab, null]];
   topic = Math.min(topic, groups.length - 1);
-  const tabs = groups.map(([name], i) => { const b = button("tab", () => { topic = i; door(); $("words").querySelectorAll(".tab")[i].focus({ preventScroll: true }); }, name); b.setAttribute("aria-pressed", i === topic); return b; });
-  const last = topic === groups.length - 2, signs = questions.length && !groups[topic][1];
-  if (signs) { show("door", title("h1", t().omen), el("p", "note", t().signLead), el("div", "tabs", ...tabs), rites(r => { chosen = r; topic = 0; door(); focus(); })); $("stage").dataset.part = "choose"; return; }
-  show("door", title("h1", t().lead), el("p", "note", last && questions.length ? t().testNote : t().leadNote), chosen ? el("p", "points", t().chosen(say(chosen.name)), " ", button("plain", () => { chosen = null; door(); focus(); }, t().unchoose)) : null, questions.length ? el("div", "tabs", ...tabs) : null, questions.length ? el("div", "days", ...groups[topic][1].map(row)) : null, questions.length ? mine() : null);
+  const tabs = el("div", "tabs", ...groups.map(([name], i) => { const b = button("tab", () => { topic = i; door(); $("words").querySelectorAll(".tab")[i].focus({ preventScroll: true }); }, name); b.setAttribute("aria-pressed", i === topic); return b; }));
+  if (!groups[topic][1]) { show("door", title("h1", t().omen), el("p", "note", t().signLead), tabs, rites(r => { chosen = r; mode = "decide"; topic = 0; door(); focus(); })); $("stage").dataset.part = "choose"; return; }
+  const days = el("div", "days", ...groups[topic][1].map(row));
+  if (mode === "play") return show("door", title("h1", t().test), el("p", "note", t().testNote), tabs, days);
+  show("door", title("h1", t().lead), chosen ? el("p", "points", t().chosen(say(chosen.name)), " ", button("plain", () => { chosen = null; door(); focus(); }, t().unchoose)) : null, mine(), el("p", "ask", t().others2), tabs, days);
 }
+// The visitor's own matters stay in their own browser, the newest five.
+const KEEP = "mirror-mine";
+const keep = async () => { try { const list = questions.map((q, i) => [q, i]).filter(x => x[0].mine).slice(-5); if (!list.length) return localStorage.removeItem(KEEP); localStorage.setItem(KEEP, JSON.stringify(await Promise.all(list.map(async ([q, i]) => ({ q, world: await stored[i] }))))); } catch (e) { console.warn(e); } };
+const recall = () => { try { for (const { q, world } of JSON.parse(localStorage.getItem(KEEP)) || []) if (q?.ask && world?.trees) { const i = questions.push(q) - 1; DAYS[i] = q; stored[i] = Promise.resolve(world); } } catch (e) { console.warn(e); } };
 const personalAt = i => !!questions[i].ask;
 const soon = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-function dayIn(text) {  // the day named in a sentence, if it lies within the range of the date box
+const plus = n => soon(n), FEASTS = [["元旦|new year's day", "2027-01-01"], ["除夕|年三十", "2027-02-05"], ["春节|春節|大年初一", "2027-02-06"], ["元宵", "2027-02-20"], ["清明", "2027-04-05"], ["五一|劳动节|勞動節", "2027-05-01"], ["端午", "2027-06-09"], ["中秋", "2027-09-15"], ["国庆|國慶", "2027-10-01"]];
+const digit = x => +x || { 一: 1, 两: 2, 兩: 2, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10, 半: 0, a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }[x.toLowerCase()];
+function relative(text) {  // "下周六", "three weeks from now": counted from today, weeks begin on Monday
+  const today = (new Date().getDay() + 6) % 7, N = "(\\d{1,3}|[一两兩二三四五六七八九十])", E = "(\\d{1,3}|an?|one|two|three|four|five|six|seven|eight|nine|ten)", has = p => text.match(new RegExp(p, "i"));
+  const month = n => { const d = new Date(), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(new Date().setHours(0, 0, 0, 0))) / 864e5); };
+  let m;
+  if (m = has("(?<![每上])(下*)(?:个|個)?(?:这|這|本)?(?:周|週|星期|礼拜|禮拜)([一二三四五六日天末])(?!年)")) { const w = m[2] === "末" ? 5 : m[2] === "天" ? 6 : "一二三四五六日".indexOf(m[2]), n = m[1].length; return plus(n ? 7 * n + w - today : (w - today + 7) % 7); }
+  if (m = has("\\b(next |this |on |by |coming )?(mon|tues|wednes|thurs|fri|satur|sun)day\\b(?!s)")) { const w = ["mon", "tues", "wednes", "thurs", "fri", "satur", "sun"].indexOf(m[2].toLowerCase()); return plus(/next/i.test(m[1] || "") ? 7 + w - today : (w - today + 7) % 7); }
+  if (m = has("大后天|大後天")) return plus(3); if (m = has("后天|後天|day after tomorrow")) return plus(2); if (m = has("明天|明晚|tomorrow")) return plus(1);
+  if (m = has(N + "\\s*天(?:之|以)?(?:后|後|内|內)") || has("(?:in|within) " + E + " days?") || has(E + " days from")) return plus(digit(m[1]));
+  if (m = has(N + "\\s*(?:个|個)?(?:周|週|星期|礼拜|禮拜)(?:之|以)?(?:后|後|内|內)") || has("(?:in|within) " + E + " weeks?") || has(E + " weeks? from")) return plus(7 * digit(m[1]));
+  if (m = has(N + "\\s*(?:个|個)月(?:之|以)?(?:后|後|内|內)") || has("(?:in|within) " + E + " months?") || has(E + " months? from")) return plus(month(digit(m[1])));
+  if (m = has("下(?:个|個)?月\\s*(\\d{1,2}|底|初|中)?")) { const d = new Date(), y = d.getFullYear(), k = d.getMonth() + 1, last = new Date(y, k + 1, 0).getDate(), n = Math.min(last, { 初: 5, 中: 15 }[m[1]] || +m[1] || last); return plus(Math.round((new Date(y, k, n) - new Date(y, d.getMonth(), d.getDate())) / 864e5)); }
+  if (m = has("next month")) return plus(month(1));
+  if (m = has("月底|end of the month")) { const d = new Date(); return plus(new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate()); }
+  const feast = FEASTS.find(([k, d]) => d > soon(0) && has(k)); return feast ? feast[1] : null;
+}
+const dayIn = text => named(text) || relative(text);
+function named(text) {  // a month named in a sentence, if it lies within the range of the date box
   const n = { 十二: 12, 十一: 11, 十: 10, 九: 9, 八: 8, 七: 7, 六: 6, 五: 5, 四: 4, 三: 3, 两: 2, 二: 2, 一: 1 };
   const zh = text.match(/(\d{1,2}|十[一二]?|[一二三四五六七八九])\s*月(?!租|薪)(?:份)?\s*(\d{1,2}(?=\s*[日号號])|[一二三四五六七八九十]{1,3}(?=\s*[日号號])|初|上旬|中|底|末|下旬)?/), months = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
   const name = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?\\b", en = text.match(new RegExp(`(?:(\\d{1,2})(?:st|nd|rd|th)?(?: of)? |\\b(?:in|by|on|early|mid|late|end of|before|until|this|next)[ -])${name}(?: (\\d{1,2})\\b)?`, "i"));
@@ -329,18 +397,29 @@ function dayIn(text) {  // the day named in a sentence, if it lies within the ra
   if (zh) { m = +zh[1] || n[zh[1]]; d = { 初: 5, 上旬: 10, 中: 15, 底: 28, 末: 28, 下旬: 28 }[zh[2]] || +zh[2] || num(zh[2]) || 28; }
   else if (en) { m = months.indexOf(en[2].toLowerCase()) + 1; d = +en[1] || +en[3] || (/early/i.test(en[0]) ? 5 : /mid/i.test(en[0]) ? 15 : 28); }
   if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
-  for (const y of m === new Date().getMonth() + 1 ? [0] : [0, 1]) { const s = `${new Date().getFullYear() + y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; if (s >= soon(7) && s <= soon(365) && new Date(s).getUTCDate() === d) return s; }
+  for (const y of m === new Date().getMonth() + 1 ? [0] : [0, 1]) { const s = `${new Date().getFullYear() + y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; if (s >= soon(1) && s <= soon(365) && new Date(s).getUTCDate() === d) return s; }
   return null;
 }
 function mine() {  // the visitor's own matter and its day
   const box = el("input", "own"), date = el("input", "own until"), said = el("p", "note"); box.maxLength = 200; box.placeholder = t().mineHint; box.setAttribute("aria-label", t().mine);
-  Object.assign(date, { type: "date", min: soon(7), max: soon(365), value: soon(45), required: true }); date.setAttribute("aria-label", t().mineDay);
-  date.onchange = () => { date.chosen = true; };
-  box.oninput = () => { const d = dayIn(box.value); if (d && !date.chosen) date.value = d; };  // the day they wrote, unless they set one
+  Object.assign(date, { type: "date", min: soon(3), max: soon(365), required: true }); date.setAttribute("aria-label", t().mineDay);
+  const spell = d => `${when(d, true)}${lang === "zh" ? "（" : " ("}${new Date(`${d}T12:00`).toLocaleDateString(tongue(), { weekday: "long" })}${lang === "zh" ? "）" : ")"}`;
+  date.onchange = () => { date.chosen = !!date.value; said.textContent = ""; };
+  box.oninput = () => { if (date.chosen) return; const d = dayIn(box.value); date.value = d || ""; said.textContent = d ? t().counted(spell(d)) : ""; };  // the day they wrote, unless they set one
+  if (draft) { box.value = draft.text; date.value = draft.closes; date.chosen = true; said.textContent = draft.why || ""; }
   const form = el("form", "write", box, date, Object.assign(el("button", "go", t().mineGo), { type: "submit" }));
   form.noValidate = true;
-  form.onsubmit = e => { e.preventDefault(); if (!box.value.trim()) return box.focus(); if (!date.value || date.value < soon(7) || date.value > soon(365)) { said.textContent = t().minePast; return date.focus(); } (live ? build : alone)(box.value.trim(), date.value); };
-  return el("div", "mine", el("p", "ask", t().mine), form, live ? el("p", "note", t().buildSent) : null, said);
+  form.onsubmit = e => { e.preventDefault(); if (!box.value.trim()) return box.focus(); if (!date.value || date.value < soon(3) || date.value > soon(365)) { said.textContent = date.value ? t().minePast : t().mineWhen; return date.focus(); }
+    const text = box.value.trim(), closes = date.value, go = () => (live ? build : alone)(text, closes), danger = asksHazard(text); draft = { text, closes }; danger ? hazard(danger, text, closes, go) : go(); };
+  said.setAttribute("role", "status"); return el("div", "mine", el("p", "ask", t().mine), form, said, live ? el("p", "note", t().buildSent) : null);
+}
+const asksHazard = text => { const m = text.match(/地震|台风|颱風|earthquake|typhoon|hurricane/i); return m && /概率|機率|几率|可能性|会不会|會不會|会有|會有|有没有|有沒有|会来|會來|会发生|發生|登陆|登陸|chance|likely|probab|will there|hit\b|happen/i.test(text) ? (/震|quake/i.test(m[0]) ? "quake" : "storm") : null; };
+function hazard(kind, text, closes, go) {
+  const h = t().hazard, n = Math.round((Date.parse(closes) - Date.parse(soon(0))) / 864e5), round = x => x < 10 ? Math.round(x * 10) / 10 : Math.round(x);
+  let k = QUAKES * n / 365; if (kind === "storm") { k = 0; for (let i = 1; i <= n; i++) { const d = new Date(`${soon(i)}T12:00`); k += TYPHOONS[d.getMonth()] / new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); } }
+  ++turn; stopLive(); scrollTo(0, 0);
+  show("alone", el("p", "date", text), title("h1", h.title[kind]), el("p", "event", h[kind](n, round(k))), el("p", "ask", h.first), el("ul", "news", ...h.links[kind].map(x => el("li", "", link(x)))), el("div", "pair", button("plain", go, h.affected)));
+  focus();
 }
 // Without a model nothing is worked out. The visitor still leaves with the weak link, a plan for it and the days to look again.
 const HEAVY = /自杀|自殺|自残|轻生|輕生|不想活|想死|suicid|kill myself|self.?harm|end my life/i;
@@ -359,7 +438,7 @@ const KINDS = [  // what a matter is about, and the prepared plans of that kind
 ];
 const near = text => [...new Set(KINDS.filter(([cue]) => cue.test(text)).flatMap(x => x[1]))].map(id => plans[id]).filter(i => i !== undefined).slice(0, 2);
 function alone(text, closes) {
-  const a = t().alone, back = button("plain", () => { topic = 0; door(); const f = $("words").querySelector(".mine"); f.querySelector(".own").value = text; f.querySelector(".until").value = closes; f.querySelector(".own").focus(); }, a.again);
+  const a = t().alone, back = button("plain", () => { mode = "decide"; topic = 0; door(); $("words").querySelector(".own").focus(); }, a.again);
   chosen = null; ++turn; stopLive(); scrollTo(0, 0);
   if (HEAVY.test(text) || BARRED.test(text)) { show("alone", title("h1", text), el("p", "event", HEAVY.test(text) ? a.care : a.no), el("div", "pair", button("plain", home, t().other))); return focus(); }
   const days = Math.round((Date.parse(closes) - Date.parse(soon(0))) / 864e5), dates = [soon(Math.round(days / 3)), soon(Math.round(days * 2 / 3)), closes], like = near(text);
@@ -378,7 +457,7 @@ async function build(text, closes) {  // the model builds the visitor's own worl
   const asked = []; let looked = null;
   const sources = () => looked ? looked.length ? [el("p", "ask", t().kept), el("ul", "news", ...looked.map(x => el("li", "", say(x.text), " ", link([x.title, x.url]))))] : [el("p", "note", t().nothing)] : [];
   own = null; chosen = null; show("build", title("h1", text), el("p", "event", t().why.wait), el("p", "note", t().why.waitNote));
-  const back = why => { if (mineTurn !== turn) return; topic = 0; door(); const f = $("words").querySelector(".mine"); if (f) { f.querySelector(".own").value = text; f.querySelector(".until").value = closes; f.lastChild.textContent = why || t().mineFail; } };
+  const back = why => { if (mineTurn !== turn) return; mode = "decide"; topic = 0; draft = { text, closes, why: why || t().mineFail }; door(); };
   const send = async body => { const r = await fetch("live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal }); if (r.status === 410) throw new Error("gone"); if (!r.ok) throw new Error(r.status); return lines(r); };
   try {
     let key = null;
@@ -397,8 +476,8 @@ async function build(text, closes) {  // the model builds the visitor's own worl
       if (part.looked) { looked = part.looked.facts; draw(1, ...sources()); }
       if (part.step) draw(part.step + 1, ...sources());
       if (part.world) {
-        const i = own.n = questions.findIndex(q => q.mine) >= 0 ? questions.findIndex(q => q.mine) : questions.length;
-        questions[i] = { ...own, mine: true }; DAYS[i] = own; stored[i] = Promise.resolve(part.world); return choose(i);
+        const i = questions.length;
+        questions[i] = { ...own, mine: true }; DAYS[i] = own; stored[i] = Promise.resolve(part.world); draft = null; keep(); return choose(i);
       }
     }
     throw new Error("cut short");
@@ -426,6 +505,7 @@ async function* lines(answer) {
   for (;;) { const { value, done } = await reader.read(); if (done) return; const all = (rest + value).split("\n"); rest = all.pop(); for (const l of all) if (l) yield JSON.parse(l); }
 }
 async function choose(i) {
+  if (questions[i].mine) own = questions[i];
   at = i; picked = 0; change = 0; path = []; guess = null; omen = null; day = null; stopLive();
   const mine = ++turn; scrollTo(0, 0); ask();
   world?.door(view === "door" ? 1.2 : 0);
@@ -448,7 +528,7 @@ function ask() {
     button("plain", home, t().back));
   focus();
 }
-async function enter(y) { guess = y; const rite = chosen; chosen = null; await ready(rite ? () => { fetchOmens().catch(() => {}); perform(rite); } : personal() ? plan : foresee); }
+async function enter(y) { guess = y; const rite = chosen; chosen = null; await ready(rite ? () => { fetchOmens().catch(() => {}); perform(rite); } : personal() ? plan : reveal); }
 async function ready(then) {  // go on as soon as the day is here
   const mine = turn;
   if (!day) { show("load", el("p", "event", t().load)); try { await fetchDay(at); } catch { return ask(); } if (mine !== turn) return; await wait(50); }
@@ -464,21 +544,22 @@ function weakest() {  // the turn that costs the plan most, counting how likely 
 const ranked = () => { const before = Math.round(100 * chance(day.trees[0])); return day.actions.slice(0, 6).map((a, i) => ({ a, i: i + 1, by: Math.round(100 * chance(day.trees[i + 1])) - before })).sort((x, y) => y.by - x.by); };
 function plan() {
   const list = ranked(), now = list.find(x => x.i === picked) || list[0], a = now.a, q = questions[at], w = weakest(), p = chance(day.trees[0]);
-  change = 0; path = []; world?.tree(day.trees[0]);
+  const used = picked ? now : null, link1 = used && day.effects[used.i];
+  change = 0; path = []; world?.tree(day.trees[used ? used.i : 0]);
   const send = button("go", async () => { try { await navigator.clipboard.writeText(say(a.send)); send.textContent = t().copied; } catch { getSelection().selectAllChildren(message); } }, t().copy), message = el("p", "message", say(a.send));
   const step = x => { const b = button("if", () => { picked = x.i; plan(); $("words").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); }, say(x.a.label), el("b", x.by > 0 ? "up" : x.by < 0 ? "down" : "", t().gain(x.by))); b.setAttribute("aria-pressed", x === now); return b; };
   const dates = (day.watch || []).map((x, i) => el("li", "", el("time", "", when(day.days[i + 1])), el("p", "", el("b", "", t().still), " ", say(x.sign)), el("p", "", el("b", "", t().not), " ", say(x.otherwise))));
-  show("plan", title("h1", t().asIs(pct(p), ending(true))), el("p", "note", guess === null ? "" : guess ? t().gutYes : t().gutNo),
+  show("plan", title("h1", used ? t().withStep(say(a.label), pct(p), pct(chance(day.trees[used.i]))) : t().asIs(pct(p), ending(true))), el("p", used ? "event" : "note", used ? `${say(a.label)}${lang === "zh" ? "。" : ". "}${link1 ? say(link1.link) : ""}` : guess === null ? "" : guess ? t().gutYes : t().gutNo),
     omen ? el("p", "points", t().signed(say(omen.name), say(day.things[omen.thing].name))) : q.mine ? null : button("plain", foresee, t().signFor),
     el("div", "sheet",
       el("section", "weak", el("h2", "", t().weak), el("p", "event", say(w.w.event)), el("p", "note", `${t().weakAt(when(day.days[w.level + 1]), pct(w.p))}${lang === "zh" ? "。" : ". "}${t().weakDrop(pct(w.before), pct(w.after))}`),
         ...(q.mine && answered(q).length ? [el("p", "ask", t().why.counted), el("ul", "facts", ...answered(q).map(c => el("li", "", say(c.ask), " ", el("b", "", say(c.answers[c.said].label)), t()[c.answers[c.said].pull] ? el("span", c.answers[c.said].pull, t()[c.answers[c.said].pull]) : null)))] : [])),
-      el("section", "act", el("h2", "", t().best), list[0].by < 2 ? el("p", "note", t().bestNone) : null, el("div", "steps6", ...list.map(step)), el("p", "event", say(a.text)), el("p", "note", `${t().cost}${lang === "zh" ? "：" : ": "}${say(a.cost)}`), a.send ? el("div", "letter", el("small", "", t().ready), message, send) : null),
+      el("section", "act", el("h2", "", t().best), el("p", "note", list[0].by < 2 ? t().bestNone : t().pressStep), el("div", "steps6", ...list.map(step)), el("p", "event", say(a.text)), el("p", "note", `${t().cost}${lang === "zh" ? "：" : ": "}${say(a.cost)}`), a.send ? el("div", "letter", el("small", "", t().ready), message, send) : null),
       dates.length ? el("section", "look", el("h2", "", t().look), el("ul", "", ...dates), button("plain", calendar, t().cal), el("p", "note", t().watchSoon)) : null),
     el("div", "pair", button("go", () => { change = now.i; world?.tree(day.trees[change]); walkIn(); }, t().walkStep), button("plain", () => openChain(plan, now.i), lang === "zh" ? "这个数是怎么来的" : "Where this number comes from"), button("plain", home, t().other)), el("p", "note", t().untested));
   focus();
 }
-// ---- 证: every number on one page, from the facts to the check. What a sign said stands beside it and never enters it.
+// ---- 证: every number on one page, from the facts to the check. What a sign said stands beside it; only an act on it moves the number.
 const PAPERS = {
   outside: ["Flyvbjerg 2006", "https://arxiv.org/abs/1302.3642"], cause: ["Pearl 2009", "https://doi.org/10.1214/09-SS057"], brier: ["Brier 1950", "https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2"],
   steps: ["Gollwitzer & Sheeran 2006", "https://doi.org/10.1016/S0065-2601(06)38002-1"], training: ["Mellers et al. 2014", "https://doi.org/10.1177/0956797614524255"],
@@ -504,8 +585,8 @@ function chain() {
     calc: "把路加起来", one: (x, r, y) => `这条路：${x} ＝ ${r}，走到「${y}」。`, all: (n, y, r) => `一共 27 条路，其中 ${n} 条走到「${y}」。把它们的机会加起来，就是 ${r}。`,
     cmp: "只动一样，再算一遍", cmpNote: "事实不变，只换掉一个动作，其余重推。两次的差，就算作这个动作的作用：", still: "不改", did: "改了", none2: "现在看的就是不改的样子。回去选一步，这里会放上两次的对照。", plans: "把打算写成「到了什么时候，就做什么」，比只有目标更容易做到，94 项检验合起来是中到大的作用：",
     chk: "拿真实结果核对", hidden: "这件事已经有结果。先看完，再揭晓。", mineChk: "这件事还没发生，没有人核对过。到了日子回来对一下，才知道这面镜子准不准。",
-    score: `同一套推演放到 ${CHECKED.n} 件已有结果的公共事件上，误差分 ${CHECKED.brier}；每次都说一半一半是 0.250，越低越好。也就是说，它现在还没有赢过抛硬币，猜对方向的有 ${CHECKED.right} 件。所以要看的是它把哪一环摆给你，不是只看这个数。`, by: "打分的办法：", train: "学过看同类、再打分改进的人，预测会更准：",
-    side: "平行参照", sideNote: "不进计算。问不问兆，推演里的数都一样。", point: "它指向", best: "推演里最有用的一步，动的是", same: "两边指到了同一样东西。六样里碰巧也会有一样，这不能当证据。", differ: "两边指的不是同一样。以推演为准，兆只提醒你多看一眼。", noBest: "推演里没有哪一步明显有用。", empty: "你还没有问过兆。", ask: "问一个兆",
+    score: `现在推演用的是还没训练过的 Qwen4。${CHECKED.n} 件已有结果的公共事件里，它猜对方向的有 ${CHECKED.right} 件，误差分 ${CHECKED.brier}，还没有赢过抛硬币（0.250，越低越好）。`, by: "打分的办法：", train: "学过看同类、再打分改进的人，预测会更准：",
+    side: "平行参照", sideNote: "兆本身不进计算。它指到的那件事，你去动了，数才会变。", point: "它指向", best: "推演里最有用的一步，动的是", same: "两边指到了同一样东西。六样里碰巧也会有一样，这不能当证据。", differ: "两边指的不是同一样。以推演为准，兆只提醒你多看一眼。", noBest: "推演里没有哪一步明显有用。", empty: "你还没有问过兆。", ask: "问一个兆",
   } : {
     h: `Where the ${pct(now)} comes from`, lead: a ? `${personal() ? "If you take this step" : "Suppose only this changes"}: ${say(a.label)}.` : "With nothing changed yet.", back: "Back",
     kind: { guess: "Guess", fact: "Fact", looked: "Looked up", past: "Statistics", model: "Model", sum: "Arithmetic", check: "Check" },
@@ -518,8 +599,8 @@ function chain() {
     calc: "Adding up the roads", one: (x, r, y) => `This road: ${x} = ${r}. It ends in “${y}”.`, all: (n, y, r) => `There are 27 roads, and ${n} of them end in “${y}”. Their chances add up to ${r}.`,
     cmp: "Change one thing, run it again", cmpNote: "Same facts, one different action, everything after it worked out again. The difference is counted as what the action does: ", still: "Unchanged", did: "Changed", none2: "This is the unchanged case. Go back and choose a step to see the two side by side.", plans: "Plans written as “when this happens, I do that” are carried out more often than goals alone. Pooled over 94 tests the effect is medium to large: ",
     chk: "Checked against what happened", hidden: "This one is settled. Look around first, then see the outcome.", mineChk: "This has not happened yet, so nobody has checked it. Come back on the day and compare. That is how you learn whether the mirror is any good.",
-    score: `On ${CHECKED.n} public events that are settled, the same method has an error score of ${CHECKED.brier}. Always saying fifty-fifty scores 0.250, and lower is better. So it does not beat a coin yet; it leaned the right way on ${CHECKED.right}. Use it to see which link could break, not for the number alone.`, by: "How the score works: ", train: "People taught to look at similar cases and to keep score forecast better: ",
-    side: "Beside it", sideNote: "Not part of the sum. The numbers in the chain are the same with or without a sign.", point: "It points at", best: "The most useful step in the model moves", same: "Both point at the same thing. With six things that happens by luck too, so it proves nothing.", differ: "They point at different things. Go with the chain. The sign only asks you to look twice.", noBest: "No step helps clearly in the model.", empty: "You have not asked for a sign.", ask: "Ask for a sign",
+    score: `The roads come from Qwen4 before any training of ours. On ${CHECKED.n} settled public events it leaned the right way on ${CHECKED.right}, with an error score of ${CHECKED.brier}: it does not beat a coin yet (0.250, lower is better).`, by: "How the score works: ", train: "People taught to look at similar cases and to keep score forecast better: ",
+    side: "Beside it", sideNote: "Not part of the sum. The sign itself adds no number. The chance moves when you act on what it points at.", point: "It points at", best: "The most useful step in the model moves", same: "Both point at the same thing. With six things that happens by luck too, so it proves nothing.", differ: "They point at different things. Go with the chain. The sign only asks you to look twice.", noBest: "No step helps clearly in the model.", empty: "You have not asked for a sign.", ask: "Ask for a sign",
   };
   const head = (kind, text) => el("h2", "", el("small", kind, c.kind[kind]), text), cite = (text, ...papers) => el("p", "note cite", text, ...papers.flatMap((k, i) => [i ? (zh ? "、" : ", ") : null, link(PAPERS[k])]));
   const step = (kind, text, ...kids) => el("li", kind, head(kind, text), ...kids), bar = (name, p) => { const i = el("i"); i.style.width = pct(p); return el("div", "two", el("span", "", name), el("div", "", i), el("b", "", pct(p))); };
@@ -584,7 +665,7 @@ const figure = lines => el("div", "hexagram", ...lines.map(l => el("i", l ? "who
 const any = list => list[Math.floor(Math.random() * list.length)];
 
 const rites = then => el("div", "signs", ...Rites.groups.map((name, i) => el("div", "tradition", el("h2", "", say(name)), ...Rites.list.filter(r => r.group === i).map(r => button("sign", () => then(r), el("strong", "", say(r.name)), el("small", "", say(r.act)))))));
-function foresee() {
+function foresee() { rating = null; omen = null;
   if (omen) return told();
   riteLine = ""; fetchOmens().catch(() => {});
   show("omen", title("h1", t().omen), el("p", "note", t().omenNote), rites(perform),
@@ -602,7 +683,7 @@ const ownOmens = async () => {  // nobody has read the signs for a matter that i
   }))];
 };
 const fetchOmens = () => questions[at].mine ? ownOmens() : readings[at] ||= Promise.all([symbols ||= fetch("data/symbols.json").then(r => r.json()), fetch(`data/omens/${at}.json`).then(r => r.json())]).catch(e => { delete readings[at]; symbols = null; throw e; });
-async function perform(rite) { rite0 = rite;  // the visitor does it with their own hand, and it ends in a sign
+async function perform(rite) { rite0 = rating = rite; omen = null;  // the visitor does it with their own hand, and it ends in a sign
   const line = el("p", "line", say(rite.how)), hint = x => { line.textContent = say(x); riteLine = say(x); tell(); };
   line.setAttribute("aria-live", "polite"); riteLine = say(rite.how);
   const back = button("plain", foresee, t().rites), old = el("p", "note", say(rite.old));
@@ -640,12 +721,16 @@ async function seal(id, bars) {
 const bare = s => s.trim().replace(/[。.；;]+$/, "");  // so that a mark is never set twice
 function unpicked() {  // the sign first, then the worldly reasons it can seem right, then the causes behind this very matter
   const why = omen.rite && Rites.why[omen.rite.id], c = questions[at].behind?.[0]; if (!why) return [];
-  return [el("section", "unpick", el("h2", "", t().unpick), el("p", "", say(why)), c ? el("p", "", t().unpickOwn, el("b", "", bare(say(c.really))), lang === "zh" ? "。" : ".") : null, el("p", "note", t().unpickNote))];
+  return [el("section", "unpick", el("p", "", say(why)), c ? el("p", "", t().unpickOwn, el("b", "", bare(say(c.really))), lang === "zh" ? "。" : ".") : null, el("p", "note", t().unpickNote))];
 }
 function told() {
+  rating = null; const k = omen.thing + 1, had = chance(day.trees[0]), then = chance(day.trees[k]), fx = day.effects[k], c = x => el("dd", "", pct(x));
   const story = /^[a-z]{2}\d/.test(omen.id);
   show("omen", el("p", "date", t().drawn), el("div", "drawn", /^h\d/.test(omen.id) ? figure(linesOf(omen.id)) : omen.own ? null : Rites.sigil(omen.id, omen.name.zh), title("h1", say(omen.own ? day.things[omen.thing].name : omen.name))), omen.own ? null : el("p", "old", say(omen.text)), omen.bars ? el("div", "bars", ...omen.bars.flatMap(([a, b, v]) => { const dot = el("i"); dot.style.left = `${v * 100}%`; return [el("span", "", a.zh ? say(a) : a), el("b", "", dot), el("span", "", b.zh ? say(b) : b)]; })) : null,
-    el("p", "event", say(omen.reading)), omen.own ? null : el("p", "points", t().points(say(day.things[omen.thing].name))), ...unpicked(), button("go", onward, lang === "zh" ? "带着它往前走" : "Take it with you"), el("p", "note", `${story ? t().from(say(omen.sense)) + gap() : ""}${omen.own ? "" : t().sources}`), el("div", "pair", button("plain", () => openChain(told, 0), lang === "zh" ? "科学依据在哪里" : "Where is the science?"), button("plain", () => { omen = null; foresee(); }, t().rites)));
+    el("p", "event", say(omen.reading)), el("section", "branch", el("h2", "", t().branch), el("p", "", t().sees(say(day.things[omen.thing].name), bare(say(day.actions[omen.thing].label)))),
+      el("dl", "said", el("div", "", el("dt", "", t().unseen), c(had)), el("div", then !== had ? "near" : "", el("dt", "", t().seen2), c(then))), fx ? el("p", "", say(fx.link)) : null, el("p", "note", t().branchNote)),
+    el("div", "pair", button("go", () => { if (personal()) { picked = k; return plan(); } change = k; path = []; world?.tree(day.trees[k]); walkIn(); }, t().takeIt), button("plain", () => { picked = 0; onward(); }, t().leaveIt)),
+    el("details", "", el("summary", "", t().unpick), ...unpicked(), story ? el("p", "note", t().from(say(omen.sense))) : null), el("div", "pair", button("plain", () => openChain(told, 0), lang === "zh" ? "科学依据在哪里" : "Where is the science?"), button("plain", () => { omen = null; foresee(); }, t().rites)));
   focus();
 }
 
@@ -707,7 +792,7 @@ async function fork() {
       b.onpointerenter = b.onfocus = () => world?.hover(level, first, i);
       b.onpointerleave = b.onblur = () => world?.hover(level, first, null);
       return b;
-    })), el("div", "pair", button("plain", luck, t().self), !change && !questions[at].mine && (live && level || !level) ? button("plain", bend, t().bendHere) : null));
+    })), footsteps(), el("div", "pair", button("plain", luck, t().self), !change && !questions[at].mine && (live && level || !level) ? button("plain", bend, t().bendHere) : null));
   $("chances").replaceChildren(...list.map(w => el("b", "", pct(w.p))));
   if (aloud) list.forEach(w => clip(toldOf(w)));  // so that she can go on without a pause
   focus();
@@ -721,8 +806,8 @@ async function step(i) {
 }
 function end() {
   const w = walked().at(-1);
-  show("end", el("p", "date", `${when(day.days[3], true)}`), title("h1", ending(w.yes), w.yes ? "yes" : "no"), el("p", "event", say(w.event)),
-    el("p", "note", t().seen), button("go", rise, t().rise));
+  show("end", el("p", "date", `${when(day.days[3], true)}`), title("h1", say(w.outcome || w.label), w.yes ? "yes" : "no"), el("p", "event", say(w.event)),
+    el("p", "note", `${t().seen}${lang === "zh" ? "：" : ": "}${ending(w.yes)}`), footsteps(), button("go", rise, t().rise));
   focus();
 }
 function rise() { world?.rise(path.length === 3 ? world.leafRoad(...path) : []); above(); focus(); }
@@ -733,7 +818,7 @@ function above() {
     const b = button("if", () => { if (change === i) return; change = i; path = []; world?.tree(tree); world?.rise([]); above(); $("words").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); }, a ? say(a.label) : t().asWas, i ? el("b", by > 0 ? "up" : by < 0 ? "down" : "", by > 0 ? `+${by}` : by < 0 ? `−${-by}` : "0") : null);
     b.setAttribute("aria-pressed", i === change); return b;
   });
-  show("above", title("h2", t().all(pct(p), ending(true))), el("p", "note", change ? t().moved(pct(before), pct(p)) : t().allNote), e ? el("p", `ripple ${e.reach}`, el("b", "", t().reach[e.reach]), " ", say(e.link)) : null,
+  show("above", title("h2", t().all(pct(p), ending(true))), el("p", "note", change ? t().moved(pct(before), pct(p)) : t().allNote), e ? el("p", `ripple ${e.reach}`, el("b", "", t().reach[e.reach]), " ", say(e.link)) : null, footsteps(),
     el("div", "ifs", el("p", "", personal() ? t().whatNow : t().what), ...options),
     el("div", "pair", personal() ? button("go", () => { picked = change <= 6 ? change : 0; plan(); }, t().toPlan) : button("go", reveal, t().reveal), button("plain", again, change ? t().into : t().again), button("plain", () => openChain(above, change), lang === "zh" ? "这个数是怎么来的" : "Where this number comes from")),
     el("details", "echo", el("summary", "", t().echo), el("p", "", el("strong", "", say(s.title)), " ", say(s.facts)), el("p", "", say(day.echo)), el("p", "note", `${say(s.source)} ${t().echoNote}`)));
@@ -763,10 +848,11 @@ function settled(had = hadChange) {
     road && road[1] !== road[2] ? el("p", "note", t().turn(when(road[0]), road[1], road[2])) : null,
     omen ? el("p", "note", t().back2(say(omen.name), say(day.things[omen.thing].name), pct(p), pct(chance(day.trees[omen.thing + 1])))) : null,
     el("p", "note", `${had ? t().changed + (lang === "zh" ? "" : " ") : ""}${t().only}`),
-    el("div", "pair", button("go", home, t().another), button("plain", () => $("proof").scrollIntoView({ behavior: still ? "auto" : "smooth" }), t().proof)));
+    el("div", "pair", button("go", () => { home(); mode = "play"; topic = 0; door(); focus(); }, t().another), button("plain", () => { turn++; change = 0; path = []; omen = null; world?.tree(day.trees[0]); world?.door(still ? 0 : 1); foresee(); }, t().straight2),
+      button("plain", () => { $("proof").querySelector("details").open = true; $("proof").scrollIntoView({ behavior: still ? "auto" : "smooth" }); }, t().proof)));
 }
 function home() {
-  turn++; stopLive(); path = []; change = 0; omen = null; chosen = null; road = null; day = null; door(); world?.door(still ? 0 : 1.6); focus();
+  turn++; stopLive(); mode = null; rating = null; path = []; change = 0; omen = null; chosen = null; road = null; day = null; door(); world?.door(still ? 0 : 1.6); focus();
   backdrop();
 }
 const backdrop = () => fetchDay(TOPICS[0][1][0]).then(d => { if (view === "door") world?.tree(d.trees[0], true); }).catch(() => {});
@@ -777,7 +863,10 @@ if (world) world.onframe = () => {  // keep each chance on its road
   [...marks].forEach((m, i) => { const [x, y] = world.at(level, first + i, .42); m.style.transform = `translate(${x}px, ${y}px) translate(-50%, -130%)`; });
 };
 
-page.names = () => { $("voice").textContent = t().voice; $("voice").setAttribute("aria-pressed", aloud); $("mic").textContent = t().mic; };
+page.names = () => {
+  $("voice").textContent = t().voice; $("voice").setAttribute("aria-pressed", aloud); $("back").textContent = t().back1;
+  $("mic").textContent = $("words").querySelector(".own") ? t().micType : t().mic; $("mic").hidden = !Ear || ["walk", "load", "build"].includes(view);
+};
 function page() {
   page.names();
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -793,12 +882,12 @@ function page() {
   ({ door, why: redraw, ask, omen: foresee, plan, chain, bend, fork, end, above, real: settled }[view] || (() => {}))();
 }
 $("lang").onclick = () => { if (view === "walk") return; hush(); lang = lang === "zh" ? "en" : "zh"; page(); };
-$("home").onclick = home;
+$("home").onclick = home; $("back").onclick = goBack;
 
 world?.door(0);
 page();
 Promise.all(["data/questions.json", "data/results.json", "data/plans.json"].map(u => fetch(u).then(r => r.json()))).then(([q, r, more]) => {
-  questions = [...q, ...more]; results = r; more.forEach((x, i) => { plans[x.id] = q.length + i; DAYS[q.length + i] = x; }); page();
+  questions = [...q, ...more]; results = r; more.forEach((x, i) => { plans[x.id] = q.length + i; DAYS[q.length + i] = x; }); recall(); page();
   fetch("live").then(r => r.ok && r.json()).then(r => { live = !!r?.live; speaks = !!r?.voice; canSpeak(); if (live && view === "door") door(); }).catch(() => {});
   fetch("voice/index.json").then(r => r.ok ? r.json() : []).then(r => { recorded = new Set(r); canSpeak(); }).catch(() => {});
   const asked = Number(new URLSearchParams(location.search).get("q"));

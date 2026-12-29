@@ -4,7 +4,7 @@ if (new URLSearchParams(location.search).has("team")) (() => {
   const zh = (a, b) => (lang === "zh" ? a : b), KEY = "mirror-notes";
   const screens = {
     door: ["首页", "Front page"], alone: ["自己的事", "Own matter"], ask: ["问", "Question"], plan: ["照", "Plan"], chain: ["依据", "Evidence"], omen: ["兆", "Sign"], walk: ["走", "Walking"], bend: ["改", "Your own change"],
-    fork: ["岔口", "Fork"], end: ["结局", "Ending"], above: ["全部的路", "All roads"], real: ["真实结果", "What happened"],
+    fork: ["岔口", "Fork"], end: ["结局", "Ending"], above: ["全部的路", "All roads"], real: ["真实结果", "What happened"], why: ["原因", "Causes"], build: ["正在推演", "Working"], load: ["正在推演", "Working"],
   };
   const kinds = [["没看懂", "Unclear"], ["不好看", "Looks wrong"], ["用不上", "Not useful"], ["会想用", "I'd use this"], ["愿意付钱", "I'd pay for this"], ["别的", "Other"]];
   let notes = [], kind = 0, started = false;
@@ -21,11 +21,12 @@ if (new URLSearchParams(location.search).has("team")) (() => {
   const text = document.createElement("textarea"); text.rows = 3; text.maxLength = 600;
   const all = () => zh("明日镜试用意见", "Notes on Tomorrow Mirror") + "\n" + notes.map((n, i) => `${i + 1}. [${n.kind}] ${n.text}${lang === "zh" ? `（${n.where}）` : ` (${n.where})`}`).join("\n");
   function show(open) { box.hidden = !open; tab.setAttribute("aria-expanded", open); if (open) { draw(); if (matchMedia("(hover: hover)").matches) text.focus({ preventScroll: true }); } }
+  const cross = () => { const b = button("team-x", () => { show(false); tab.focus(); }, "×"); b.setAttribute("aria-label", zh("关掉", "Close")); return b; };
   function draw() {
     tab.textContent = zh("提意见", "Give feedback") + (notes.length ? ` ${notes.length}` : "");
     if (box.hidden) return;
     if (!started) {
-      box.replaceChildren(el("p", "", zh("挑一件你自己也会遇到的事，一直走到结局。路上哪里不对，就点「提意见」记一条。走完把意见复制到群里。", "Pick something you might face yourself and walk it to the end. Wherever something is off, press “Give feedback”. When you finish, copy your notes into the group chat.")),
+      box.replaceChildren(cross(), el("p", "", zh("挑一件你自己也会遇到的事，一直走到结局。路上哪里不对，就点「提意见」记一条。走完把意见复制到群里。", "Pick something you might face yourself and walk it to the end. Wherever something is off, press “Give feedback”. When you finish, copy your notes into the group chat.")),
         button("go", () => { started = true; show(false); }, zh("开始", "Start")));
       return;
     }
@@ -43,7 +44,7 @@ if (new URLSearchParams(location.search).has("team")) (() => {
       catch { const out = el("textarea", ""); out.value = all(); out.rows = 6; copy.replaceWith(out); out.select(); }
     }, zh(`复制全部 ${notes.length} 条，发到群里`, `Copy all ${notes.length} to send`));
     box.replaceChildren(
-      where, row, text, add, ...(notes.length ? [list, copy] : []), button("team-close", () => { show(false); tab.focus(); }, zh("收起", "Close")));
+      cross(), where, row, text, add, ...(notes.length ? [list, copy] : []), button("team-close", () => { show(false); tab.focus(); }, zh("收起", "Close")));
   }
   box.addEventListener("keydown", e => { if (e.key === "Escape") { show(false); tab.focus(); } });
   document.body.append(tab, box); started ? draw() : show(true); text.blur();

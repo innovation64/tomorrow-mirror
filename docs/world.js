@@ -313,6 +313,11 @@ function World(canvas, still) {
         now.aim = mix(mix(a0, a1, u), [ahead[0], .5, Math.max(ahead[1], now.pos[2] + 14)], s * .6);
       });
     },
+    stand(level, i) {  // at a fork that was reached before, or at the end of a road
+      const goal = () => { const r = level && roads[[0, 3, 12][level - 1] + i]; return level === 3 ? [[r.to.e[2] - 1.5, 3, r.to.e[3] - (tall ? 24 : 19)], [r.to.e[2], 7, r.to.e[3]]] : atFork(level ? r.to.e[2] : 0, level); };
+      through = true; stood = () => { to("shift", [0, tall ? .36 : .22], .6); camera(...goal(), .6); }; to("dawn", 0, .8); to("shift", [0, tall ? .36 : .22], 1.2);
+      return camera(...goal(), 1.2);
+    },
     rise(path) {  // the whole world from above, the walked road brightest
       stood = () => api.rise(path); through = true; light((r, n) => path.includes(n) ? 1.8 : .75); to("dawn", 0, 2); to("shift", [0, tall ? .38 : .2], 2.8);
       return camera(tall ? [0, 118, -72] : [0, 66, -58], [0, 0, tall ? 88 : 84], 3.2);

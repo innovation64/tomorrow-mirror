@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://innovation64.github.io/tomorrow-mirror/images/hero.jpg">
 <meta name="theme-color" content="#0b1a3a">
 <link rel="icon" type="image/svg+xml" href="images/icon.svg">
-<link rel="stylesheet" href="style.css?v=1243">
+<link rel="stylesheet" href="style.css?v=1245">
 </head>
 <body>
 <main>
@@ -18,6 +18,7 @@
     <div class="chances" id="chances" aria-hidden="true"></div>
     <header>
       <button type="button" id="home"><img src="images/logo-white.svg" alt=""><span>Tomorrow Mirror <span lang="zh">明日镜</span></span></button>
+      <button type="button" id="back" hidden></button>
       <button type="button" id="lang"></button>
     </header>
     <dl id="state"></dl>
@@ -28,26 +29,33 @@
 
   <section class="results" id="proof">
     <h2 data-t="resultsTitle"></h2>
-    <p id="results-note"></p>
-    <div id="results"></div>
+    <p data-t="proofLine"></p>
+    <details>
+      <summary data-t="detail"></summary>
+      <p id="results-note"></p>
+      <div id="results"></div>
+      <p data-t="how3"></p>
+    </details>
   </section>
 
   <section class="how">
     <h2 data-t="howTitle"></h2>
     <p data-t="how0"></p>
-    <p data-t="how1"></p>
-    <p data-t="how2"></p>
-    <p data-t="how4"></p>
-    <p data-t="how3"></p>
+    <details>
+      <summary data-t="detail"></summary>
+      <p data-t="how1"></p>
+      <p data-t="how2"></p>
+      <p data-t="how4"></p>
+    </details>
     <p><a href="https://github.com/innovation64/tomorrow-mirror" data-t="code"></a></p>
   </section>
 </main>
 <footer data-t="foot"></footer>
 
-<script src="world.js?v=1243"></script>
-<script src="keeper.js?v=1243"></script>
-<script src="rites.js?v=1243"></script>
-<script src="app.js?v=1243"></script>
-<script src="team.js?v=1243"></script>
+<script src="world.js?v=1245"></script>
+<script src="keeper.js?v=1245"></script>
+<script src="rites.js?v=1245"></script>
+<script src="app.js?v=1245"></script>
+<script src="team.js?v=1245"></script>
 </body>
 </html>

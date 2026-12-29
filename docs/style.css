@@ -27,7 +27,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stage header { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem clamp(1.1rem, 4vw, 3.5rem); z-index: 2; }
 #home { display: flex; align-items: center; gap: .6rem; font: 700 1.2rem var(--book); }
 #home img { width: 2.1rem; height: 2.1rem; }
-#lang { padding: .4rem 0; }
+#lang { padding: .4rem 0; margin-left: auto; }
+#back { margin-left: 1.4rem; padding: .3rem 1rem; border: 1px solid #ffffff66; border-radius: 3rem; } #back:hover { border-color: var(--lamp); color: var(--lamp); }
 #lang:hover, .plain:hover { color: var(--lamp); }
 #keeper { position: absolute; right: 1.5vw; bottom: 0; width: min(47svh, 27vw); aspect-ratio: 2/3; opacity: 0; transition: width .9s cubic-bezier(.4, 0, .2, 1), opacity 1s; pointer-events: none; }
 #keeper.here { opacity: 1; }
@@ -43,7 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .words h1 { font-size: clamp(2.1rem, 3.9vw, 3.6rem); }
 .words h2 { font-size: clamp(1.35rem, 2.1vw, 1.9rem); }
 .case { margin-top: 1rem; max-width: 38rem; }
-.mine { width: 100%; } .mine .ask { font-size: 1.2rem; margin: .8rem 0 .5rem; } .until { flex: none; width: 9.4rem; padding-right: .6rem; }
+.mine { width: 100%; } .mine .write { flex-wrap: wrap; } .mine .own { flex: 1 1 100%; } .mine [role=status] { margin-top: .5rem; } .mine .ask { font-size: 1.2rem; margin: .8rem 0 .5rem; } .until { flex: none; width: 9.4rem; padding-right: .6rem; }
 .seem { color: var(--pale); font-size: 1.15rem; margin: .2rem 0 .3rem; } [data-view=why] h1 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); } [data-view=why] .ask { margin-top: 1.2rem; }
 .unpick { margin: 1.2rem 0; padding-left: 1rem; border-left: 2px solid var(--cold); } .unpick h2 { font-size: 1.25rem; margin: 0 0 .3rem; } .unpick p { margin: .3rem 0; }
 .facts .helps, .facts .hurts { margin-left: .5rem; font-size: .95rem; color: var(--lamp); } .facts .hurts { color: var(--cold); }
@@ -222,7 +223,7 @@ footer { background: var(--night); color: #dfe7f4; margin-top: 2.5rem; padding: 
   .stage[data-view=plan] .words { width: auto; padding-right: 0; } [data-view=plan] #keeper { opacity: 0; }
   .stage[data-view=chain] .words { width: auto; padding-right: 0; } .proof2 { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .links > li { padding-left: 1.2rem; }
   .sheet { grid-template-columns: 1fr; grid-template-areas: "weak" "act" "look"; grid-template-rows: none; }
-  .write { flex-wrap: wrap; } .mine .own { flex: 1 1 100%; } .mine .until { flex: 1; width: auto; }
+  .write { flex-wrap: wrap; } .mine .until { flex: 1; width: auto; }
   .crowded #keeper, [data-view=why] #keeper { opacity: 0; }
   .words h1 { font-size: 1.8rem; }
   .days { margin: .4rem 0 0; height: 34svh; }
@@ -273,3 +274,16 @@ footer { background: var(--night); color: #dfe7f4; margin-top: 2.5rem; padding: 
 @media (max-aspect-ratio: 17/20), (max-width: 34rem), (max-height: 31rem) { .team-tab { left: calc(clamp(1.1rem, 4vw, 3.5rem) + 2.7rem); } }
 @media (max-height: 31rem) { .team-tab { top: .65rem; } #home span { display: none; } }
 @media (max-width: 40rem) { .team { top: auto; bottom: .7rem; right: .7rem; width: calc(100vw - 1.4rem); max-height: 62svh; } }
+
+/* the two ways in, the visitor's own matters, the way walked, and what a sign can change */
+.gates { display: grid; gap: .9rem; width: 100%; margin-top: 1.2rem; }
+.gate { display: grid; gap: .3rem; width: 100%; padding: 1.1rem 1.4rem; text-align: left; border: 1px solid #ffffff59; border-radius: .5rem; background: #0b1a3a99; transition: border-color .2s, background .2s; }
+.gate strong { font: 700 1.6rem/1.2 var(--book); } .gate span { color: var(--pale); }
+.gate:first-child { border-color: var(--lamp); } .gate:hover { background: #14306a; border-color: var(--lamp); }
+.kept { width: 100%; margin-top: 1.6rem; } .kept h2 { font-size: 1.2rem; margin: 0; }
+.walked { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; margin: .6rem 0; padding: 0; list-style: none; font-size: 1rem; }
+.walked .plain { text-align: left; } .walked time { color: var(--lamp); }
+.branch { width: 100%; padding: .2rem 0 .2rem 1.1rem; border-left: 3px solid var(--lamp); margin: .8rem 0; } .branch h2 { font-size: 1.3rem; margin: 0 0 .3rem; } .branch p { margin: .3rem 0; } .branch .said { justify-content: flex-start; margin: .5rem 0; }
+main > section:not(.stage) details { color: inherit; } main > section:not(.stage) details p { max-height: none; margin-bottom: 1rem; }
+.team-x { position: absolute; top: .3rem; right: .5rem; width: 2.2rem; height: 2.2rem; font-size: 1.5rem; line-height: 1; }
+@media (max-aspect-ratio: 17/20), (max-width: 34rem) { #back { margin-left: 0; padding: .2rem .8rem; font-size: .95rem; } .gate { padding: .8rem 1rem; } .gate strong { font-size: 1.3rem; } }
