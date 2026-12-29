@@ -11,7 +11,10 @@ const T = {
       no: "The mirror does not answer matters of life and death, illness, lawsuits or investments. Please ask someone who is trained for it.", care: "This sounds heavy. Please talk to someone now: a person you trust, or the emergency or crisis line where you live. The mirror is not the right place for this.",
     },
     mine: "Something else? Say it in a sentence", mineHint: "e.g. I open my flower shop, the sign is not up yet", mineDay: "The day it has to be done", mineGo: "Look ahead", minePast: "Choose a day from next week on.", mineFail: "The mirror could not build this one. Try again.",
-    building: ["Looking up what it hangs on", "Laying out where things stand today", "Looking for the steps you can take", "Trying each step on every road"], buildSent: "What you write goes to our model, and search words made from it to a search engine. We do not store it. Leave out names, addresses and numbers.", buildNote: "This takes two to three minutes.",
+    building: ["Looking up what it hangs on", "Laying out where things stand today", "Looking for the steps you can take", "Trying each step on every road"], buildSent: "What you write goes to our model, and search words made from it to a search engine. It stays in memory for half an hour at most and is never saved. Leave out names, addresses and numbers.", buildNote: "This takes two to three minutes.",
+    unpick: "Taking the sign apart", unpickOwn: "And behind your own matter, more likely: ", unpickNote: "A guess at why the rite can seem right. Neither it nor the sign changes a chance.", helps: "in your favour", hurts: "against you",
+    why: { wait: "Looking for what may lie behind it", waitNote: "About ten seconds.", seem: x => `What everybody says: ${x.replace(/\.$/, "")}. What it may really be:`, guess: "This is a guess, not a fact. To check it: ", unsure: "Can't say", skip: "Skip the questions and look ahead", back: "One back", of: (i, n) => `${i} of ${n}`,
+      counted: "Counted in, from what you said", none: "You did not say", chain2: "What may lie behind it", chain2Note: "The model's own guesses at causes that are easy to miss. Your answers went into every road below; the guesses themselves are not evidence.", you: "You said: ", gone: "That took too long and the mirror let go of it. Look ahead once more." },
     gut: "Gut feeling: will it work out?", asIs: (p, y) => `As things stand: ${p} for “${y}”`, gutYes: "You felt it would work out.", gutNo: "You felt it would not.",
     weak: "Where it is likely to go wrong", weakAt: (d, p) => `Around ${d}, ${p} likely`, weakDrop: (a, b) => `If it does, your chance falls from ${a} to ${b}.`,
     best: "What helps most today", bestNone: "No single step moves this much. The first one still costs least to try.", cost: "It costs you", ready: "Ready to send", copy: "Copy the message", copied: "Copied", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "Other steps",
@@ -62,7 +65,10 @@ const T = {
       no: "生死、疾病、官司和投资的事，镜子不回答。请去问懂行的人。", care: "这听起来很沉重。请现在就找人说说：你信得过的人，或者当地的急救、心理援助热线。这面镜子帮不上这件事。",
     },
     mine: "不在上面？用一句话说说你的事", mineHint: "例如：我的花店要开张，招牌还没装好", mineDay: "哪天之前要办成", mineGo: "照一照", minePast: "请选一周以后的日子。", mineFail: "镜子没能照出这件事，请再试一次。",
-    building: ["正在查这件事靠什么成", "正在摆出现在的情形", "正在找你能做的几步", "正在把每一步放到每条路上试"], buildSent: "你写的话会交给我们的模型，由它写成的检索词会发给搜索引擎；我们不保存。请不要写姓名、地址和号码。", buildNote: "大约要两三分钟。",
+    building: ["正在查这件事靠什么成", "正在摆出现在的情形", "正在找你能做的几步", "正在把每一步放到每条路上试"], buildSent: "你写的话会交给我们的模型，由它写成的检索词会发给搜索引擎；最多在内存里留半小时，不保存。请不要写姓名、地址和号码。", buildNote: "大约要两三分钟。",
+    unpick: "拆签：它为什么会显得准", unpickOwn: "放到你这件事上，更可能的原因是：", unpickNote: "这是对仪式为什么显得准的推测。它和签都不改动任何可能性。", helps: "有利", hurts: "不利",
+    why: { wait: "正在找这件事背后的原因", waitNote: "大约十秒。", seem: x => `大家都会说：${x.replace(/。$/, "")}。其实可能是：`, guess: "这是推测，不是事实。想核对：", unsure: "说不准", skip: "不答了，直接往后推", back: "回上一条", of: (i, n) => `第 ${i} 条，共 ${n} 条`,
+      counted: "你说的这些，已经算进去了", none: "你没有说", chain2: "背后可能的原因", chain2Note: "这几条是模型推测的、容易被忽略的原因。你的回答进了下面每一条路；推测本身不算证据。", you: "你说：", gone: "放得太久，镜子已经忘了这件事。请再照一次。" },
     gut: "凭感觉，这事能成吗？", asIs: (p, y) => `照现在这样走，「${y}」的可能性是 ${p}`, gutYes: "你凭感觉觉得能成。", gutNo: "你凭感觉觉得悬。",
     weak: "最容易出岔子的地方", weakAt: (d, p) => `${d}前后，可能性 ${p}`, weakDrop: (a, b) => `真这样的话，把握会从 ${a} 掉到 ${b}。`,
     best: "今天做什么最管用", bestNone: "没有哪一步能明显改变结果，先做最省事的就好。", cost: "要花", ready: "现在就能发出去的话", copy: "复制这段话", copied: "已复制", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "其他几步",
@@ -164,7 +170,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
 let lang = new URLSearchParams(location.search).get("lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
 let questions = [], results = null, world = null;
-let view = "door", at = 5, own = null, picked = 0, plans = {}, topic = 0, day = null, change = 0, path = [], guess = null, turn = 0, omen = null, table = null, riteLine = "", live = false, symbols = null, rite0 = null, chosen = null;
+let cause = null, redraw = () => {}, view = "door", at = 5, own = null, picked = 0, plans = {}, topic = 0, day = null, change = 0, path = [], guess = null, turn = 0, omen = null, table = null, riteLine = "", live = false, symbols = null, rite0 = null, chosen = null;
 const judged = new Map();  // question number: was the visitor right
 const t = () => T[lang], say = o => (o && typeof o === "object" ? o[lang] || o.en : o || "");
 const when = (d, long) => { const [y, m, n] = d.split("-").map(Number); return long ? t().date(y, m, n) : t().short(m, n); };
@@ -183,6 +189,7 @@ const Ear = window.SpeechRecognition || window.webkitSpeechRecognition, tongue =
 const SPEECH = {
   door: () => tr("你来了。手上有什么快到日子的事？", "There you are. What have you got coming up?", "放进镜子里，我陪你先走一遍。", "Put it in the mirror, and I will walk through it with you first."),
   ask: () => [say(DAYS[at].ask), ...(personal() ? tr("凭感觉，你觉得能成吗？", "Go with your gut. Will it work out?") : tr("你觉得呢？", "What do you think?"))],
+  why: () => cause ? [`${say(cause.really).replace(/[。.]$/, "")}${tr("。", ".")}`, say(cause.ask)] : [],
   build: () => tr("好，给我一两分钟。我把每一步，都放到每条路上试一试。", "Good. Give me a minute or two. I will try each step on every road."),
   plan() {
     const list = ranked(), now = list.find(x => x.i === picked), step = x => tr(`${say(x.a.label)}。`, `${say(x.a.label)}.`, `这样把握有 ${pct(chance(day.trees[x.i]))}。`, `That takes your chance to ${pct(chance(day.trees[x.i]))}.`);
@@ -283,7 +290,7 @@ const walked = () => { let list = day.trees[change]; return path.map(i => { cons
 function show(name, ...kids) {
   table?.end(); table = null;
   const fresh = view !== name || name === "omen";
-  view = name; $("stage").dataset.view = name; $("stage").dataset.side = ["door", "ask", "omen", "bend", "plan", "build", "alone", "chain"].includes(name) ? "left" : "foot";
+  view = name; $("stage").dataset.view = name; $("stage").dataset.side = ["door", "ask", "omen", "bend", "plan", "why", "build", "alone", "chain"].includes(name) ? "left" : "foot";
   $("words").replaceChildren(...kids.filter(Boolean)); $("stage").dataset.part = ""; if (fresh) $("words").scrollTop = 0;
   $("chances").replaceChildren();
   state(); keeper?.glow(name === "omen" ? 1 : 0); tell();
@@ -370,14 +377,21 @@ async function build(text, closes) {  // the model builds the visitor's own worl
   stopLive(); const mineTurn = ++turn, ctl = stream = new AbortController(), draw = (n, ...more) => show("build", title("h1", text), el("ol", "steps", ...t().building.map((x, i) => el("li", i < n ? "done" : i === n ? "now" : "", x))), el("p", "note", t().buildNote), ...more);
   const asked = []; let looked = null;
   const sources = () => looked ? looked.length ? [el("p", "ask", t().kept), el("ul", "news", ...looked.map(x => el("li", "", say(x.text), " ", link([x.title, x.url]))))] : [el("p", "note", t().nothing)] : [];
-  own = null; chosen = null; draw(0);
+  own = null; chosen = null; show("build", title("h1", text), el("p", "event", t().why.wait), el("p", "note", t().why.waitNote));
   const back = why => { if (mineTurn !== turn) return; topic = 0; door(); const f = $("words").querySelector(".mine"); if (f) { f.querySelector(".own").value = text; f.querySelector(".until").value = closes; f.lastChild.textContent = why || t().mineFail; } };
+  const send = async body => { const r = await fetch("live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal }); if (r.status === 410) throw new Error("gone"); if (!r.ok) throw new Error(r.status); return lines(r); };
   try {
-    const answer = await fetch("live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: text, closes }), signal: ctl.signal });
-    if (!answer.ok) throw new Error(answer.status);
-    for await (const part of lines(answer)) {
+    let key = null;
+    for await (const part of await send({ plan: text, closes })) {
       if (mineTurn !== turn) return;
       if (part.verdict && part.verdict !== "ok") return back(say(part.why));
+      if (part.plan) { own = part.plan; key = part.key; }
+    }
+    if (!key) throw new Error("cut short");
+    const said = await behind(text, own.behind); if (mineTurn !== turn) return;
+    draw(0); focus();
+    for await (const part of await send({ key, said })) {
+      if (mineTurn !== turn) return;
       if (part.plan) own = part.plan;
       if (part.asked) { asked.push(...part.asked); draw(0, el("p", "ask", t().searching), el("ul", "news", ...asked.map(x => el("li", "", el("b", "", say(x.factor)), " ", x.query)))); }
       if (part.looked) { looked = part.looked.facts; draw(1, ...sources()); }
@@ -388,8 +402,25 @@ async function build(text, closes) {  // the model builds the visitor's own worl
       }
     }
     throw new Error("cut short");
-  } catch (e) { back(); }
+  } catch (e) { back(e.message === "gone" ? t().why.gone : ""); }
 }
+function behind(text, causes) {  // three causes that are easy to miss, one at a time, each with a question back
+  const said = causes.map(() => null), w = () => t().why;
+  return new Promise(done => {
+    const ask1 = i => {
+      const c = cause = causes[i]; if (!c) { cause = null; return done(said); }
+      const pick = k => { said[i] = k; ask1(i + 1); }, choice = (label, k) => button("if", () => pick(k), label);
+      redraw = () => ask1(i);
+      show("why", el("p", "date", text), el("p", "note", w().of(i + 1, causes.length)), el("p", "seem", w().seem(say(c.seem))), title("h1", say(c.really)),
+        el("ol", "because", ...c.chain.map(x => el("li", "", say(x)))), el("p", "note", w().guess, say(c.check)),
+        el("p", "ask", say(c.ask)), el("div", "steps6", ...c.answers.map((x, k) => choice(say(x.label), k)), choice(w().unsure, null)),
+        el("div", "pair", i ? button("plain", () => ask1(i - 1), w().back) : null, button("plain", () => { cause = null; done(said); }, w().skip)));
+      $("words").scrollTop = 0; tell(); focus();
+    };
+    ask1(0);
+  });
+}
+const answered = q => (q.behind || []).filter(c => Number.isInteger(c.said));
 async function* lines(answer) {
   const reader = answer.body.pipeThrough(new TextDecoderStream()).getReader(); let rest = "";
   for (;;) { const { value, done } = await reader.read(); if (done) return; const all = (rest + value).split("\n"); rest = all.pop(); for (const l of all) if (l) yield JSON.parse(l); }
@@ -440,7 +471,8 @@ function plan() {
   show("plan", title("h1", t().asIs(pct(p), ending(true))), el("p", "note", guess === null ? "" : guess ? t().gutYes : t().gutNo),
     omen ? el("p", "points", t().signed(say(omen.name), say(day.things[omen.thing].name))) : q.mine ? null : button("plain", foresee, t().signFor),
     el("div", "sheet",
-      el("section", "weak", el("h2", "", t().weak), el("p", "event", say(w.w.event)), el("p", "note", `${t().weakAt(when(day.days[w.level + 1]), pct(w.p))}${lang === "zh" ? "。" : ". "}${t().weakDrop(pct(w.before), pct(w.after))}`)),
+      el("section", "weak", el("h2", "", t().weak), el("p", "event", say(w.w.event)), el("p", "note", `${t().weakAt(when(day.days[w.level + 1]), pct(w.p))}${lang === "zh" ? "。" : ". "}${t().weakDrop(pct(w.before), pct(w.after))}`),
+        ...(q.mine && answered(q).length ? [el("p", "ask", t().why.counted), el("ul", "facts", ...answered(q).map(c => el("li", "", say(c.ask), " ", el("b", "", say(c.answers[c.said].label)), t()[c.answers[c.said].pull] ? el("span", c.answers[c.said].pull, t()[c.answers[c.said].pull]) : null)))] : [])),
       el("section", "act", el("h2", "", t().best), list[0].by < 2 ? el("p", "note", t().bestNone) : null, el("div", "steps6", ...list.map(step)), el("p", "event", say(a.text)), el("p", "note", `${t().cost}${lang === "zh" ? "：" : ": "}${say(a.cost)}`), a.send ? el("div", "letter", el("small", "", t().ready), message, send) : null),
       dates.length ? el("section", "look", el("h2", "", t().look), el("ul", "", ...dates), button("plain", calendar, t().cal), el("p", "note", t().watchSoon)) : null),
     el("div", "pair", button("go", () => { change = now.i; world?.tree(day.trees[change]); walkIn(); }, t().walkStep), button("plain", () => openChain(plan, now.i), lang === "zh" ? "这个数是怎么来的" : "Where this number comes from"), button("plain", home, t().other)), el("p", "note", t().untested));
@@ -462,7 +494,7 @@ function chain() {
   if (!trail) { trail = []; for (let list = tree; list; list = list[trail.at(-1)].next) trail.push(likeliest(list)); }
   const c = zh ? {
     h: `「${pct(now)}」是怎么来的`, lead: a ? `${personal() ? "假设你做了这一步" : "假设只变了这一样"}：${say(a.label)}。` : "先什么都不改。", back: "回去",
-    kind: { fact: "事实", looked: "查证", past: "统计", model: "模型推演", sum: "计算", check: "核对" },
+    kind: { guess: "推测", fact: "事实", looked: "查证", past: "统计", model: "模型推演", sum: "计算", check: "核对" },
     looked: "模型自己去查了什么", lookedNote: (e, d) => `先由模型列出这件事靠什么成，再用 ${e} 逐项去搜，只看 ${when(d)} 之前的网页。留下的每一条都核对过：原句和数字确实在那一页上。编号和下面推演里的依据对得上。`, none3: "没有查到用得上的", threw: n => `另有 ${n} 条对不上原文，已经丢掉`, basis: "依据",
     facts: "现在是什么情况", told: "模型对现状的理解（你没写到的，是它的假设）", past: "同类的事，过去成了多少",
     none: "没有找到可靠的同类统计，所以这一环是空的。下面的数只来自模型的推演，请更保守地看。",
@@ -476,7 +508,7 @@ function chain() {
     side: "平行参照", sideNote: "不进计算。问不问兆，推演里的数都一样。", point: "它指向", best: "推演里最有用的一步，动的是", same: "两边指到了同一样东西。六样里碰巧也会有一样，这不能当证据。", differ: "两边指的不是同一样。以推演为准，兆只提醒你多看一眼。", noBest: "推演里没有哪一步明显有用。", empty: "你还没有问过兆。", ask: "问一个兆",
   } : {
     h: `Where the ${pct(now)} comes from`, lead: a ? `${personal() ? "If you take this step" : "Suppose only this changes"}: ${say(a.label)}.` : "With nothing changed yet.", back: "Back",
-    kind: { fact: "Fact", looked: "Looked up", past: "Statistics", model: "Model", sum: "Arithmetic", check: "Check" },
+    kind: { guess: "Guess", fact: "Fact", looked: "Looked up", past: "Statistics", model: "Model", sum: "Arithmetic", check: "Check" },
     looked: "What the model looked up", lookedNote: (e, d) => `The model first named what this hangs on, then searched ${e} for each part, using only pages from before ${when(d)}. For every fact kept, its words and numbers were checked to be on that page. The numbers match the grounds given in the steps below.`, none3: "nothing usable found", threw: n => `${n} more did not match the page and were thrown out`, basis: "Grounds",
     facts: "How things stand", told: "How the model sees it now (what you did not write is its guess)", past: "How often things like this worked out",
     none: "We found no reliable figures for similar cases, so this link is empty. The numbers below come from the model alone. Trust them less.",
@@ -515,6 +547,7 @@ function chain() {
     : [el("p", "", c.empty), q.mine ? null : button("plain", () => { change = 0; foresee(); focus(); }, c.ask)]).filter(Boolean));
   show("chain", title("h1", c.h), el("p", "event", c.lead), el("div", "proof2", el("ol", "links",
     step(q.mine ? "model" : "fact", q.mine ? c.told : c.facts, el("ul", "facts", ...day.state.map(s => el("li", "", el("b", "", say(s.name)), " ", say(s.now)))), ...news.slice(0, 3).map(n => el("p", "note cite", `${when(n.date)}${zh ? "，" : ", "}${say(n.text).slice(0, 160)} `, n.url ? link([new URL(n.url).hostname.replace(/^www\./, ""), n.url]) : null))),
+    q.behind?.length ? step("guess", t().why.chain2, el("p", "note", t().why.chain2Note), el("ul", "facts", ...q.behind.map(x => el("li", "", el("b", "", say(x.really)), el("p", "note", x.chain.map(c => bare(say(c))).join(zh ? "；" : "; ") + (zh ? "。" : ".")), el("p", "note", t().why.you, Number.isInteger(x.said) ? say(x.answers[x.said].label) : t().why.none, zh ? "。" : ". ", t().why.guess, say(x.check)))))) : null,
     looked ? step("looked", c.looked, el("p", "note", c.lookedNote(looked.engine, looked.before)), el("ul", "facts", ...looked.asked.map((x, i) => {
       const got = looked.facts.map((f, k) => [f, news.length + k + 1]).filter(([f]) => f.factor === i);
       return el("li", "", el("b", "", say(x.factor)), " ", el("span", "note", `「${x.query}」`), ...(got.length ? got.map(([f, n]) => el("p", "", `[${n}] ${say(f.text)} `, link([f.title, f.url]))) : [el("p", "note", c.none3)]), x.dropped ? el("p", "note", c.threw(x.dropped)) : null);
@@ -595,10 +628,15 @@ async function seal(id, bars) {
   const mine = turn;
   try { const [all, here] = await fetchOmens(); if (mine !== turn) return; omen = { id, bars, rite: rite0, ...all[id], thing: here[id].thing, reading: here[id] }; told(); } catch { if (mine === turn) onward(); }
 }
+const bare = s => s.trim().replace(/[。.；;]+$/, "");  // so that a mark is never set twice
+function unpicked() {  // the sign first, then the worldly reasons it can seem right, then the causes behind this very matter
+  const why = omen.rite && Rites.why[omen.rite.id], c = questions[at].behind?.[0]; if (!why) return [];
+  return [el("section", "unpick", el("h2", "", t().unpick), el("p", "", say(why)), c ? el("p", "", t().unpickOwn, el("b", "", bare(say(c.really))), lang === "zh" ? "。" : ".") : null, el("p", "note", t().unpickNote))];
+}
 function told() {
   const story = /^[a-z]{2}\d/.test(omen.id);
   show("omen", el("p", "date", t().drawn), el("div", "drawn", /^h\d/.test(omen.id) ? figure(linesOf(omen.id)) : omen.own ? null : Rites.sigil(omen.id, omen.name.zh), title("h1", say(omen.own ? day.things[omen.thing].name : omen.name))), omen.own ? null : el("p", "old", say(omen.text)), omen.bars ? el("div", "bars", ...omen.bars.flatMap(([a, b, v]) => { const dot = el("i"); dot.style.left = `${v * 100}%`; return [el("span", "", a.zh ? say(a) : a), el("b", "", dot), el("span", "", b.zh ? say(b) : b)]; })) : null,
-    el("p", "event", say(omen.reading)), omen.own ? null : el("p", "points", t().points(say(day.things[omen.thing].name))), button("go", onward, lang === "zh" ? "带着它往前走" : "Take it with you"), el("p", "note", `${story ? t().from(say(omen.sense)) + gap() : ""}${omen.own ? "" : t().sources}`), el("div", "pair", button("plain", () => openChain(told, 0), lang === "zh" ? "科学依据在哪里" : "Where is the science?"), button("plain", () => { omen = null; foresee(); }, t().rites)));
+    el("p", "event", say(omen.reading)), omen.own ? null : el("p", "points", t().points(say(day.things[omen.thing].name))), ...unpicked(), button("go", onward, lang === "zh" ? "带着它往前走" : "Take it with you"), el("p", "note", `${story ? t().from(say(omen.sense)) + gap() : ""}${omen.own ? "" : t().sources}`), el("div", "pair", button("plain", () => openChain(told, 0), lang === "zh" ? "科学依据在哪里" : "Where is the science?"), button("plain", () => { omen = null; foresee(); }, t().rites)));
   focus();
 }
 
@@ -743,7 +781,7 @@ function page() {
     const bar = el("div", "bar"); bar.style.width = `${100 * r.brier / top}%`;
     return el("div", `row ${r.kind || ""}`, el("span", "", say(r.name)), el("div", "track", bar), el("b", "", r.brier.toFixed(3)));
   }));
-  ({ door, ask, omen: foresee, plan, chain, bend, fork, end, above, real: settled }[view] || (() => {}))();
+  ({ door, why: redraw, ask, omen: foresee, plan, chain, bend, fork, end, above, real: settled }[view] || (() => {}))();
 }
 $("lang").onclick = () => { if (view === "walk") return; hush(); lang = lang === "zh" ? "en" : "zh"; page(); };
 $("home").onclick = home;

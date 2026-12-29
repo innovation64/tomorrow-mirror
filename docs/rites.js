@@ -511,7 +511,37 @@ const Rites = (() => {
     if (id[0] === "u") { c.fillStyle = PALE; if (id === "u05") { c.strokeStyle = PALE; c.setLineDash([5, 5]); line(c, [[60, 8], [60, 112]]); } else if (id === "u06") for (let i = 0; i < 12; i++) bird(c, 18 + (i % 4) * 28, 26 + Math.floor(i / 4) * 34, 11, 1); else bird(c, 60, 66, id < "u03" ? 50 : 32, 1); }
     return canvas;
   }
+  // 拆签: worldly reasons why each rite can seem to be right. None of them is evidence, and none of them moves a chance.
+  const WHY = {
+    shell: { zh: "龟甲的裂纹要由人来读。读的人往往早就知道王在担心什么，天气、收成、边境的消息也先到他耳朵里。", en: "A crack needs a reader. The readers often knew what the king was worried about, and heard first of weather, harvest and border." },
+    yarrow: { zh: "分四十九根草要很久。人安静坐上一阵，本来就更容易把事情想清楚。", en: "Parting forty-nine stalks takes a long time. Somebody who sits quietly that long tends to see a matter more clearly anyway." },
+    coins: { zh: "卦辞说得宽，几乎每件事都能对上一句。对上的那句，多半是你心里本来就最在意的。", en: "The lines are broad enough to fit almost any matter. The one that seems to fit is usually about what you already cared about most." },
+    words: { zh: "你怎么写这件事，本身就在说话：先写谁，漏了谁，用了什么词。", en: "How you wrote it already says something: whom you put first, whom you left out, which word you chose." },
+    hour: { zh: "人常在事情快到眼前时才去问。问的时辰，记下的是你什么时候开始坐不住。", en: "People tend to ask when a matter comes close. The hour marks when you could no longer sit still." },
+    sticks: { zh: "去求签的人，多半已经拖了一阵。走到庙里、说出口，这件事才算真正开始办。", en: "Those who go for a stick have often put the matter off. Going there and saying it aloud is where it really begins." },
+    blocks: { zh: "筊一落地，你心里先松了还是沉了，那一下比正反面更说明你想要什么。", en: "As the blocks land, you feel relief or a sinking. That moment says more about what you want than the sides do." },
+    lodge: { zh: "看月亮住哪一宿，原本是排农时用的。哪天宜动土、宜出门，背后常是农忙、雨季和路好不好走。", en: "Lodges helped to time the farming year. Behind a good day to build or travel there was often harvest, rain and the state of the roads." },
+    pen: { zh: "笔会动，是因为握笔的手有自己察觉不到的小动作。它写出来的，是握笔的人心里已经有的。", en: "The pen moves because hands make small movements nobody notices. What it writes was already in the mind of those who hold it." },
+    tarot: { zh: "牌面是人人都会遇到的处境：离开、等待、失去、重来。你觉得它说中了，是你把自己的事放了进去。", en: "The cards show what happens to everybody: leaving, waiting, losing, starting again. It strikes home because you put your own story in." },
+    runes: { zh: "三片木头要你自己连成一个故事。你连的方式，露出了你觉得哪件事会牵动哪件事。", en: "Three slips need you to join them into a story. How you join them shows what you think leads to what." },
+    sand: { zh: "随手点的点数不是真随机，人有自己的习惯。真正有用的是后面那一步：逼你按格子把事情一处处看过去。", en: "Dots made by hand are never quite random. The useful part comes after: the houses make you look at the matter one place at a time." },
+    moon: { zh: "月亮圆缺以前就是日历。月圆夜路亮，人出门、赶集、聚会都多，事情自然也多。", en: "The moon was the calendar. Full moons lit the roads, so people travelled, traded and met, and more things happened." },
+    sun: { zh: "生日不会塑造性格，但会定下别的事：入学时你在班里是大的还是小的，你出生那阵家里在忙什么。", en: "A birthday does not shape character, but it settles other things: whether you were among the oldest in class, and what your family was busy with that season." },
+    palm: { zh: "手上留着的是你做过的事：干什么活，哪只手用得多。看手相的人，看的常常是这些。", en: "A hand keeps what you have done with it: the work, the side you use. That is often what a palm reader is really looking at." },
+    board: { zh: "几个人的手放在一起，谁都觉得不是自己在推。滑过去的方向，常是大家心里都有、没人说出口的那个答案。", en: "With several hands on it, each feels that somebody else is pushing. It often slides to the answer all of them had and nobody said." },
+    augury: { zh: "观鸟让大事多等一天。等的这一天里，消息会到，火气会下去，反对的人也有个体面的理由开口。", en: "Watching birds made great matters wait a day. In that day news came, tempers cooled, and those against it had a decent reason to speak." },
+    hens: { zh: "鸡吃不吃，看的是喂没喂饱。谁管着鸡，谁就多少能左右开不开战。", en: "Whether the chickens eat depends on whether they were fed. Whoever kept them had some say in whether there was a battle." },
+    delphi: { zh: "各地的人都到德尔斐来问事，也带来各地的消息。神谕答得好，可能是因为那里的人知道得多。", en: "People came to Delphi from everywhere with questions, and with news. If the answers were good, it may be because so much was known there." },
+    lots: { zh: "拈阄不看谁有势力。大家肯照办，是因为谁都没法说它偏心。", en: "A lot does not care who is powerful. People abide by it because nobody can call it unfair." },
+    seeress: { zh: "全村围坐着听，听完就有了同一个打算。冬天熬得过去，靠的可能正是这个一起。", en: "The whole farm sat and listened, and afterwards had one plan. Getting through the winter may have hung on that." },
+    cup: { zh: "油怎么散，看水温、杯口和手抖不抖。手抖，往往是因为问的事要紧。", en: "How oil spreads depends on the water, the cup and the shake of a hand. A hand often shakes because the matter counts." },
+    mirror: { zh: "暗处盯着镜面看久了，人会看见并不在那里的东西。看见什么，多半和你正惦记的事有关。", en: "Stare into a dark mirror long enough and you see things that are not there. What you see is often close to what is on your mind." },
+    type: { zh: "题是你自己答的，结果自然像你。它把你刚说过的话，换个名字还给你。", en: "You answered the questions, so the result looks like you. It hands back what you just said under another name." },
+    five: { zh: "它量的是你平时怎么做事，不是命。同一个人换个处境，做法也会变。", en: "It measures how you usually act, not your fate. The same person acts differently in another situation." },
+    ink: { zh: "墨迹里什么也没有。你先看见的东西，多半是这几天一直在你眼前的。", en: "There is nothing in the blot. What you see first has often been in front of you these last days." },
+    echo: { zh: "在一个词上卡住，可能是它碰到了心事，也可能只是词生。值得问一句：为什么是它？", en: "Stalling on a word may mean it touches something, or only that the word is rare. Worth asking: why this one?" },
+  };
   const GROUPS = [{ zh: "东方玄学", en: "Chinese arts" }, { zh: "西方神秘术", en: "Western arts" }, { zh: "神话与宗教", en: "Myth and religion" }, { zh: "心理学", en: "Psychology" }];
-  return { list: LIST, groups: GROUPS, sigil, moon, hour, six, figures: FIGURES,
+  return { list: LIST, why: WHY, groups: GROUPS, sigil, moon, hour, six, figures: FIGURES,
     begin(rite, zh, tell, more) { AR.zh = zh; const t = Table(zh ? rite.how.zh : rite.how.en); return { table: t, sign: rite.play(t, tell, { ...more, zh }) }; } };
 })();

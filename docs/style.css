@@ -44,6 +44,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .words h2 { font-size: clamp(1.35rem, 2.1vw, 1.9rem); }
 .case { margin-top: 1rem; max-width: 38rem; }
 .mine { width: 100%; } .mine .ask { font-size: 1.2rem; margin: .8rem 0 .5rem; } .until { flex: none; width: 9.4rem; padding-right: .6rem; }
+.seem { color: var(--pale); font-size: 1.15rem; margin: .2rem 0 .3rem; } [data-view=why] h1 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); } [data-view=why] .ask { margin-top: 1.2rem; }
+.unpick { margin: 1.2rem 0; padding-left: 1rem; border-left: 2px solid var(--cold); } .unpick h2 { font-size: 1.25rem; margin: 0 0 .3rem; } .unpick p { margin: .3rem 0; }
+.facts .helps, .facts .hurts { margin-left: .5rem; font-size: .95rem; color: var(--lamp); } .facts .hurts { color: var(--cold); }
+.because { list-style: none; margin: 1rem 0 .8rem; padding: 0; font-size: 1.1rem; line-height: 1.45; } .because li { position: relative; padding: 0 0 .7rem 1.3rem; border-left: 2px solid var(--cold); } .because li:last-child { padding-bottom: 0; }
+.because li::before { content: ""; position: absolute; left: -.33rem; top: .5rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--cold); }
 .steps { margin: 1.6rem 0 1rem; padding-left: 1.4rem; font-size: 1.2rem; color: #8b9cc4; } .steps li { padding: .25rem 0; }
 .steps .done { color: var(--pale); } .steps .now { color: #ffc56b; font-weight: 700; }
 [data-view=plan] .shade { background: linear-gradient(90deg, #081430f2 60%, #081430a6); }
@@ -56,7 +61,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .links { list-style: none; margin: 0; padding: 0 0 0 .5rem; } .links > li { position: relative; padding: 0 0 2rem 1.8rem; border-left: 2px solid var(--cold); } .links > li:last-child { border-color: transparent; padding-bottom: 0; }
 .links > li::before { content: ""; position: absolute; left: -.5rem; top: .45rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--cold); }
 .links h2, .beside h2 { font-size: 1.35rem; margin: 0 0 .5rem; } .links h2 small { margin-right: .7rem; padding: .1rem .5rem; border-radius: .3rem; background: #8fb8ff2e; color: var(--pale); font-size: .95rem; font-weight: 400; }
-.links h2 .looked { background: #f2a53a33; } .links h2 .model { background: #f2a53a33; } .links .event { font-size: 1.12rem; margin: .2rem 0; } .links .note { margin: .2rem 0; } .links em { font-style: normal; color: var(--lamp); } .links a { color: var(--cold); overflow-wrap: anywhere; }
+.links h2 .looked, .links h2 .guess { background: #f2a53a33; } .links h2 .model { background: #f2a53a33; } .links .event { font-size: 1.12rem; margin: .2rem 0; } .links .note { margin: .2rem 0; } .links em { font-style: normal; color: var(--lamp); } .links a { color: var(--cold); overflow-wrap: anywhere; }
 .facts { margin: 0 0 .5rem; padding: 0; list-style: none; } .facts li { margin: .25rem 0; line-height: 1.45; } .facts b { color: var(--pale); }
 .rate { margin: 0; font-size: 1.12rem; } .rate b { margin-right: .4rem; font: 700 2.4rem var(--book); }
 .leg + .leg { margin-top: 1.3rem; } .leg time { color: var(--lamp); font: 700 1.15rem var(--book); } .picks { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0; } .picks s { margin-left: .5rem; opacity: .75; font-size: .9em; text-decoration: none; white-space: nowrap; }
@@ -218,7 +223,7 @@ footer { background: var(--night); color: #dfe7f4; margin-top: 2.5rem; padding: 
   .stage[data-view=chain] .words { width: auto; padding-right: 0; } .proof2 { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .links > li { padding-left: 1.2rem; }
   .sheet { grid-template-columns: 1fr; grid-template-areas: "weak" "act" "look"; grid-template-rows: none; }
   .write { flex-wrap: wrap; } .mine .own { flex: 1 1 100%; } .mine .until { flex: 1; width: auto; }
-  .crowded #keeper { opacity: 0; }
+  .crowded #keeper, [data-view=why] #keeper { opacity: 0; }
   .words h1 { font-size: 1.8rem; }
   .days { margin: .4rem 0 0; height: 34svh; }
   .tabs { gap: .1rem 1rem; margin-top: .7rem; }
