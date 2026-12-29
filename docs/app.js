@@ -592,7 +592,16 @@ function foresee() {
   $("stage").dataset.part = "choose"; focus();
 }
 const readings = {};
-const fetchOmens = () => readings[at] ||= Promise.all([symbols ||= fetch("data/symbols.json").then(r => r.json()), fetch(`data/omens/${at}.json`).then(r => r.json())]).catch(e => { delete readings[at]; symbols = null; throw e; });
+const signs = () => symbols ||= fetch("data/symbols.json").then(r => r.json()).catch(e => { symbols = null; throw e; });
+const ownOmens = async () => {  // nobody has read the signs for a matter that is minutes old: the sense of the sign is known, and its number picks the thing to look at
+  const all = await signs(), things = day.things;
+  return [all, Object.fromEntries(Object.entries(all).map(([id, x]) => {
+    const thing = [...id].reduce((n, c) => (n * 31 + c.charCodeAt()) % 9973, 7) % things.length, y = things[thing];
+    return [id, { thing, zh: `签的意思是：${bare(x.sense.zh)}。放到你这件事上，就看看「${bare(y.name.zh)}」，推演里它现在是：${bare(y.now.zh)}。这一点，你自己核对过吗？`,
+      en: `The sign means: ${bare(x.sense.en)}. In your matter, look at “${bare(y.name.en)}”. The run takes it to be: ${bare(y.now.en)}. Have you checked that yourself?` }];
+  }))];
+};
+const fetchOmens = () => questions[at].mine ? ownOmens() : readings[at] ||= Promise.all([symbols ||= fetch("data/symbols.json").then(r => r.json()), fetch(`data/omens/${at}.json`).then(r => r.json())]).catch(e => { delete readings[at]; symbols = null; throw e; });
 async function perform(rite) { rite0 = rite;  // the visitor does it with their own hand, and it ends in a sign
   const line = el("p", "line", say(rite.how)), hint = x => { line.textContent = say(x); riteLine = say(x); tell(); };
   line.setAttribute("aria-live", "polite"); riteLine = say(rite.how);
