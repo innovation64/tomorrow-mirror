@@ -11,7 +11,7 @@ const T = {
       no: "The mirror does not answer matters of life and death, illness, lawsuits or investments. Please ask someone who is trained for it.", care: "This sounds heavy. Please talk to someone now: a person you trust, or the emergency or crisis line where you live. The mirror is not the right place for this.",
     },
     mine: "Something else? Say it in a sentence", mineHint: "e.g. I open my flower shop, the sign is not up yet", mineDay: "The day it has to be done", mineGo: "Look ahead", minePast: "Choose a day from next week on.", mineFail: "The mirror could not build this one. Try again.",
-    building: ["Looking up what it hangs on", "Laying out where things stand today", "Looking for the steps you can take", "Trying each step on every road"], buildNote: "This takes about a minute or two.",
+    building: ["Looking up what it hangs on", "Laying out where things stand today", "Looking for the steps you can take", "Trying each step on every road"], buildSent: "What you write goes to our model, and search words made from it to a search engine. We do not store it. Leave out names, addresses and numbers.", buildNote: "This takes two to three minutes.",
     gut: "Gut feeling: will it work out?", asIs: (p, y) => `As things stand: ${p} for “${y}”`, gutYes: "You felt it would work out.", gutNo: "You felt it would not.",
     weak: "Where it is likely to go wrong", weakAt: (d, p) => `Around ${d}, ${p} likely`, weakDrop: (a, b) => `If it does, your chance falls from ${a} to ${b}.`,
     best: "What helps most today", bestNone: "No single step moves this much. The first one still costs least to try.", cost: "It costs you", ready: "Ready to send", copy: "Copy the message", copied: "Copied", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "Other steps",
@@ -62,7 +62,7 @@ const T = {
       no: "生死、疾病、官司和投资的事，镜子不回答。请去问懂行的人。", care: "这听起来很沉重。请现在就找人说说：你信得过的人，或者当地的急救、心理援助热线。这面镜子帮不上这件事。",
     },
     mine: "不在上面？用一句话说说你的事", mineHint: "例如：我的花店要开张，招牌还没装好", mineDay: "哪天之前要办成", mineGo: "照一照", minePast: "请选一周以后的日子。", mineFail: "镜子没能照出这件事，请再试一次。",
-    building: ["正在查这件事靠什么成", "正在摆出现在的情形", "正在找你能做的几步", "正在把每一步放到每条路上试"], buildNote: "大约要一两分钟。",
+    building: ["正在查这件事靠什么成", "正在摆出现在的情形", "正在找你能做的几步", "正在把每一步放到每条路上试"], buildSent: "你写的话会交给我们的模型，由它写成的检索词会发给搜索引擎；我们不保存。请不要写姓名、地址和号码。", buildNote: "大约要两三分钟。",
     gut: "凭感觉，这事能成吗？", asIs: (p, y) => `照现在这样走，「${y}」的可能性是 ${p}`, gutYes: "你凭感觉觉得能成。", gutNo: "你凭感觉觉得悬。",
     weak: "最容易出岔子的地方", weakAt: (d, p) => `${d}前后，可能性 ${p}`, weakDrop: (a, b) => `真这样的话，把握会从 ${a} 掉到 ${b}。`,
     best: "今天做什么最管用", bestNone: "没有哪一步能明显改变结果，先做最省事的就好。", cost: "要花", ready: "现在就能发出去的话", copy: "复制这段话", copied: "已复制", gain: n => (n > 0 ? `+${n}%` : n < 0 ? `−${-n}%` : "0"), others: "其他几步",
@@ -313,13 +313,27 @@ function door() {
 }
 const personalAt = i => !!questions[i].ask;
 const soon = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function dayIn(text) {  // the day named in a sentence, if it lies within the range of the date box
+  const n = { 十二: 12, 十一: 11, 十: 10, 九: 9, 八: 8, 七: 7, 六: 6, 五: 5, 四: 4, 三: 3, 两: 2, 二: 2, 一: 1 };
+  const zh = text.match(/(\d{1,2}|十[一二]?|[一二三四五六七八九])\s*月(?!租|薪)(?:份)?\s*(\d{1,2}(?=\s*[日号號])|[一二三四五六七八九十]{1,3}(?=\s*[日号號])|初|上旬|中|底|末|下旬)?/), months = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+  const name = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?\\b", en = text.match(new RegExp(`(?:(\\d{1,2})(?:st|nd|rd|th)?(?: of)? |\\b(?:in|by|on|early|mid|late|end of|before|until|this|next)[ -])${name}(?: (\\d{1,2})\\b)?`, "i"));
+  const num = x => x && ([...x].includes("十") ? (n[x.split("十")[0]] || 1) * 10 + (n[x.split("十")[1]] || 0) : n[x]);
+  let m, d;
+  if (zh) { m = +zh[1] || n[zh[1]]; d = { 初: 5, 上旬: 10, 中: 15, 底: 28, 末: 28, 下旬: 28 }[zh[2]] || +zh[2] || num(zh[2]) || 28; }
+  else if (en) { m = months.indexOf(en[2].toLowerCase()) + 1; d = +en[1] || +en[3] || (/early/i.test(en[0]) ? 5 : /mid/i.test(en[0]) ? 15 : 28); }
+  if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+  for (const y of m === new Date().getMonth() + 1 ? [0] : [0, 1]) { const s = `${new Date().getFullYear() + y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; if (s >= soon(7) && s <= soon(365) && new Date(s).getUTCDate() === d) return s; }
+  return null;
+}
 function mine() {  // the visitor's own matter and its day
   const box = el("input", "own"), date = el("input", "own until"), said = el("p", "note"); box.maxLength = 200; box.placeholder = t().mineHint; box.setAttribute("aria-label", t().mine);
   Object.assign(date, { type: "date", min: soon(7), max: soon(365), value: soon(45), required: true }); date.setAttribute("aria-label", t().mineDay);
+  date.onchange = () => { date.chosen = true; };
+  box.oninput = () => { const d = dayIn(box.value); if (d && !date.chosen) date.value = d; };  // the day they wrote, unless they set one
   const form = el("form", "write", box, date, Object.assign(el("button", "go", t().mineGo), { type: "submit" }));
   form.noValidate = true;
   form.onsubmit = e => { e.preventDefault(); if (!box.value.trim()) return box.focus(); if (!date.value || date.value < soon(7) || date.value > soon(365)) { said.textContent = t().minePast; return date.focus(); } (live ? build : alone)(box.value.trim(), date.value); };
-  return el("div", "mine", el("p", "ask", t().mine), form, said);
+  return el("div", "mine", el("p", "ask", t().mine), form, live ? el("p", "note", t().buildSent) : null, said);
 }
 // Without a model nothing is worked out. The visitor still leaves with the weak link, a plan for it and the days to look again.
 const HEAVY = /自杀|自殺|自残|轻生|輕生|不想活|想死|suicid|kill myself|self.?harm|end my life/i;
@@ -450,7 +464,7 @@ function chain() {
     h: `「${pct(now)}」是怎么来的`, lead: a ? `${personal() ? "假设你做了这一步" : "假设只变了这一样"}：${say(a.label)}。` : "先什么都不改。", back: "回去",
     kind: { fact: "事实", looked: "查证", past: "统计", model: "模型推演", sum: "计算", check: "核对" },
     looked: "模型自己去查了什么", lookedNote: (e, d) => `先由模型列出这件事靠什么成，再用 ${e} 逐项去搜，只看 ${when(d)} 之前的网页。留下的每一条都核对过：原句和数字确实在那一页上。编号和下面推演里的依据对得上。`, none3: "没有查到用得上的", threw: n => `另有 ${n} 条对不上原文，已经丢掉`, basis: "依据",
-    facts: "现在是什么情况", told: "你写下的情况", past: "同类的事，过去成了多少",
+    facts: "现在是什么情况", told: "模型对现状的理解（你没写到的，是它的假设）", past: "同类的事，过去成了多少",
     none: "没有找到可靠的同类统计，所以这一环是空的。下面的数只来自模型的推演，请更保守地看。",
     pub: `训练用的 ${PAST.n} 道公开预测题里，最后答案为「是」的占 ${pct(PAST.rate)}。先从这个数出发，再看这件事有什么不同。`, pubClass: "已有结果的公开预测题",
     gap: (m, r) => m === r ? `不改任何东西时，模型给 ${m}%，和过去一样。` : `不改任何东西时，模型给 ${m}%，比过去${m > r ? "高" : "低"} ${Math.abs(m - r)} 个点。${Math.abs(m - r) > 25 ? "差得不小，要看这件事是不是真有那么不同。" : ""}`,
@@ -464,7 +478,7 @@ function chain() {
     h: `Where the ${pct(now)} comes from`, lead: a ? `${personal() ? "If you take this step" : "Suppose only this changes"}: ${say(a.label)}.` : "With nothing changed yet.", back: "Back",
     kind: { fact: "Fact", looked: "Looked up", past: "Statistics", model: "Model", sum: "Arithmetic", check: "Check" },
     looked: "What the model looked up", lookedNote: (e, d) => `The model first named what this hangs on, then searched ${e} for each part, using only pages from before ${when(d)}. For every fact kept, its words and numbers were checked to be on that page. The numbers match the grounds given in the steps below.`, none3: "nothing usable found", threw: n => `${n} more did not match the page and were thrown out`, basis: "Grounds",
-    facts: "How things stand", told: "What you wrote", past: "How often things like this worked out",
+    facts: "How things stand", told: "How the model sees it now (what you did not write is its guess)", past: "How often things like this worked out",
     none: "We found no reliable figures for similar cases, so this link is empty. The numbers below come from the model alone. Trust them less.",
     pub: `Of ${PAST.n.toLocaleString("en")} public forecasting questions used in training, ${pct(PAST.rate)} ended in yes. Start from there, then ask what is different this time.`, pubClass: "Settled public questions",
     gap: (m, r) => m === r ? `With nothing changed the model says ${m}%, the same as the past.` : `With nothing changed the model says ${m}%, ${Math.abs(m - r)} points ${m > r ? "above" : "below"} the past.${Math.abs(m - r) > 25 ? " That is a wide gap. Ask whether this case is really so different." : ""}`,
@@ -500,7 +514,7 @@ function chain() {
     el("p", "", `${c.point}${zh ? "：" : ": "}`, el("b", "", where)), el("p", "", best.by < 2 ? c.noBest : `${c.best}${zh ? "：" : ": "}`, best.by < 2 ? null : el("b", "", say(day.things[best.i - 1].name))), best.by < 2 ? null : el("p", "note", best.i - 1 === omen.thing ? c.same : c.differ)]
     : [el("p", "", c.empty), q.mine ? null : button("plain", () => { change = 0; foresee(); focus(); }, c.ask)]).filter(Boolean));
   show("chain", title("h1", c.h), el("p", "event", c.lead), el("div", "proof2", el("ol", "links",
-    step("fact", q.mine ? c.told : c.facts, el("ul", "facts", ...day.state.map(s => el("li", "", el("b", "", say(s.name)), " ", say(s.now)))), ...news.slice(0, 3).map(n => el("p", "note cite", `${when(n.date)}${zh ? "，" : ", "}${say(n.text).slice(0, 160)} `, n.url ? link([new URL(n.url).hostname.replace(/^www\./, ""), n.url]) : null))),
+    step(q.mine ? "model" : "fact", q.mine ? c.told : c.facts, el("ul", "facts", ...day.state.map(s => el("li", "", el("b", "", say(s.name)), " ", say(s.now)))), ...news.slice(0, 3).map(n => el("p", "note cite", `${when(n.date)}${zh ? "，" : ", "}${say(n.text).slice(0, 160)} `, n.url ? link([new URL(n.url).hostname.replace(/^www\./, ""), n.url]) : null))),
     looked ? step("looked", c.looked, el("p", "note", c.lookedNote(looked.engine, looked.before)), el("ul", "facts", ...looked.asked.map((x, i) => {
       const got = looked.facts.map((f, k) => [f, news.length + k + 1]).filter(([f]) => f.factor === i);
       return el("li", "", el("b", "", say(x.factor)), " ", el("span", "note", `「${x.query}」`), ...(got.length ? got.map(([f, n]) => el("p", "", `[${n}] ${say(f.text)} `, link([f.title, f.url]))) : [el("p", "note", c.none3)]), x.dropped ? el("p", "note", c.threw(x.dropped)) : null);
