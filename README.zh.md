@@ -29,6 +29,20 @@
 
 走过的世界存在你的浏览器里。开一个镜号就能换设备接着走，不用手机号和邮箱，内容离开你的设备之前已经加密。
 
+### 这个世界怎么运转
+
+模型负责提出，程序负责裁定。一个世界就是一份状态：几个数量、几个各有所求的人、几件还说不准的事（各有可能性和日子），还有日期。你每做一件事，模型写出接下来会怎样；程序在限度内改数量、抽签决定说不准的事、推进日历、数走了多少遍。
+
+| 设计 | 为什么 |
+|---|---|
+| 一段一段现算 | 你下一步可以做任何事，提前备好的分支装不下。 |
+| 说不准的事先写下来，由程序抽签 | 模型没法悄悄让事情都顺着你。 |
+| 你行动时，别人也在做自己的事 | 世界不会等你，现实也一样。 |
+| 查到的资料，原话和数字都在网页上才算数 | 一条编出来的事实会带偏后面每一步。 |
+| 状态带着签名存在你的浏览器里，不留在服务器 | 可以回到任何一刻，中途也没人能改。 |
+
+代码在 [`scripts/sim.py`](scripts/sim.py)、[`scripts/lookup.py`](scripts/lookup.py) 和 [`scripts/serve_live.py`](scripts/serve_live.py)。
+
 这些次数是模型自己走出来的，不是真实概率；个人的事也还没有用真实结果检验过。实时世界只跑在一台服务器上，有时会不在线。[之前的演示](https://innovation64.github.io/tomorrow-mirror/classic.html?lang=zh)收着结局已知的公共日子，不靠它也能看。
 
 ## 为什么要检验
@@ -99,6 +113,14 @@ python3 -m mirror ask "Will ... happen by 31 March 2027?" --closes 2027-03-31 --
 ```
 
 用云端服务时设置 `MIRROR_API`、`MIRROR_KEY`、`MIRROR_MODEL`；如果对方不支持结构化输出，再加 `MIRROR_PLAIN=1`。
+
+**自己跑实时世界。** 需要一个兼容 OpenAI 接口、能按 JSON 格式输出的模型服务。线上演示用的是 vLLM 上的 Qwen4-35B-A3B。
+
+```bash
+python3 scripts/serve_live.py --url http://127.0.0.1:8000/v1 --model MODEL    # 然后打开 http://127.0.0.1:8378
+```
+
+搜索不用 key，查的是 OpenAlex 和维基百科；设置 `TAVILY_API_KEY` 可以改查整个网页。模型服务要 key 时设置 `MIRROR_KEY`。要语音，就先启动 [`scripts/serve_voice.py`](scripts/serve_voice.py) 和 [`scripts/serve_ear.py`](scripts/serve_ear.py)，再用 `--voice`、`--ear` 传入地址，两个都要显卡。之前那版演示里「自己写一件事」暂时跑不了，因为它用的故事表还没公开。
 
 ## 镜子里的世界
 

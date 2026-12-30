@@ -35,6 +35,20 @@ You have something with a date on it that you can only do once: a shop to open, 
 
 Your worlds are saved in your browser. A mirror number, with no phone or email, carries them to another device; they are encrypted before they leave yours.
 
+### How the world works
+
+The model proposes and the program decides. A world is a state: a few quantities, people who want something, unknown things that each have a chance and a day, and a date. For every act, the model writes what follows from it. The program then applies the changes within limits, draws the unknowns, moves the calendar and counts the walks.
+
+| Design | Why |
+|---|---|
+| The world is computed one stretch at a time | Your next act can be anything, so no tree prepared in advance could hold it. |
+| Unknowns are written down first and drawn by the program | The model cannot quietly let everything go your way. |
+| People act on their own while you do | The world does not wait for you, and neither does the real one. |
+| Looked-up facts count only if their words and numbers are on the page | A made-up fact would steer every later step. |
+| The state travels signed in your browser, not on our server | You can go back to any moment, and nobody can alter a state on the way. |
+
+The code is in [`scripts/sim.py`](scripts/sim.py), [`scripts/lookup.py`](scripts/lookup.py) and [`scripts/serve_live.py`](scripts/serve_live.py).
+
 The counts come from the model's own walks. They are not real-world odds, and for personal matters they have not been tested against real outcomes. The live world runs on one server and may be offline at times. The [earlier demo](https://innovation64.github.io/tomorrow-mirror/classic.html), with public days whose outcomes are known, works without it.
 
 ## Why check it
@@ -106,6 +120,14 @@ python3 -m mirror ask "Will ... happen by 31 March 2027?" --closes 2027-03-31 --
 
 For a hosted service, set `MIRROR_API`, `MIRROR_KEY` and `MIRROR_MODEL`. Add `MIRROR_PLAIN=1` if it rejects structured output.
 
+**Run the live world yourself.** It needs a server with an OpenAI-style API that can keep to a JSON schema. The demo uses Qwen4-35B-A3B on vLLM.
+
+```bash
+python3 scripts/serve_live.py --url http://127.0.0.1:8000/v1 --model MODEL    # then open http://127.0.0.1:8378
+```
+
+Search works without a key, through OpenAlex and Wikipedia. Set `TAVILY_API_KEY` to search the open web instead, and `MIRROR_KEY` if your model server asks for a key. For voice, start [`scripts/serve_voice.py`](scripts/serve_voice.py) and [`scripts/serve_ear.py`](scripts/serve_ear.py) and pass their addresses with `--voice` and `--ear`; both need a GPU. Making your own event on the earlier demo page does not work yet, because its table of old stories is not published.
+
 **Use the world model in Python.**
 
 ```python
@@ -174,7 +196,7 @@ Training needs a GPU with 80 GB. Install the two optional packages named in `req
 | Path | What is in it |
 |---|---|
 | `mirror/` | the library: news, world model, agents, crowd, scoring |
-| `scripts/` | build data, train, predict, evaluate, build the demo |
+| `scripts/` | build data, train, predict, evaluate; the live world, its search and its voice |
 | `data/` | the questions, [described here](data/README.md) |
 | `results/` | every forecast behind the results table |
 | `docs/` | the web demo and design notes |
