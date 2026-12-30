@@ -21,15 +21,34 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--model", required=True)
     p.add_argument("--port", type=int, default=8791)
+    p.add_argument("--device", default="cuda:0", help='"cpu" leaves the card to the language model')
+    p.add_argument("--threads", type=int, default=16, help="processor threads when --device is cpu")
     a = p.parse_args()
 
     import torch
     from transformers import AutoProcessor, Qwen3ASRForConditionalGeneration
     processor = AutoProcessor.from_pretrained(a.model)
-    model, lock = Qwen3ASRForConditionalGeneration.from_pretrained(a.model, dtype=torch.bfloat16, device_map="cuda:0").eval(), threading.Lock()
+    model, lock = Qwen3ASRForConditionalGeneration.from_pretrained(a.model, dtype=torch.bfloat16, device_map=a.device).eval(), threading.Lock()
+    if a.device == "cpu":  # lay the weights out once instead of at every step
+        from torch.utils.mkldnn import MkldnnLinear
+
+        class Packed(torch.nn.Module):
+            def __init__(self, layer):
+                super().__init__()
+                self.weight, self.packed = layer.weight, MkldnnLinear(layer, torch.bfloat16)
+
+            def forward(self, x):
+                return self.packed(x)
+
+        for part in list(model.modules()):
+            for name, layer in list(part.named_children()):
+                if type(layer) is torch.nn.Linear:
+                    setattr(part, name, Packed(layer))
 
     def hear(sound, lang):
         x = processor.apply_transcription_request(audio=[sound], language=[lang] if lang else None).to(model.device, model.dtype)
+        if a.device == "cpu":
+            torch.set_num_threads(a.threads)  # counts for the calling thread only, and each request has its own
         with lock, torch.inference_mode():
             y = model.generate(**x, max_new_tokens=200, do_sample=False)
         text = processor.decode(y[:, x["input_ids"].shape[1]:], return_format="transcription_only")[0].strip()

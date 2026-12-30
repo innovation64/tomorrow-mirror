@@ -120,13 +120,13 @@ python3 -m mirror ask "Will ... happen by 31 March 2027?" --closes 2027-03-31 --
 
 For a hosted service, set `MIRROR_API`, `MIRROR_KEY` and `MIRROR_MODEL`. Add `MIRROR_PLAIN=1` if it rejects structured output.
 
-**Run the live world yourself.** It needs a server with an OpenAI-style API that can keep to a JSON schema. The demo uses Qwen4-35B-A3B on vLLM.
+**Run the live world yourself.** It needs a server with an OpenAI-style API that can keep to a JSON schema. The demo uses Qwen4-35B-A3B on vLLM. The model and the speaking voice share one 80 GB card, with the model started as `vllm serve … --engram-config '{"cpu_offload":true}' --gpu-memory-utilization 0.89 --max-num-seqs 32 --max-num-batched-tokens 4096 --max-model-len 24576`, which keeps its 41 GB look-up table in main memory. With six people playing at once a step takes about 14 seconds instead of 9 on two cards; for one person the two are close.
 
 ```bash
 python3 scripts/serve_live.py --url http://127.0.0.1:8000/v1 --model MODEL    # then open http://127.0.0.1:8378
 ```
 
-Search works without a key, through OpenAlex and Wikipedia. Set `TAVILY_API_KEY` to search the open web instead, and `MIRROR_KEY` if your model server asks for a key. For voice, start [`scripts/serve_voice.py`](scripts/serve_voice.py) and [`scripts/serve_ear.py`](scripts/serve_ear.py) and pass their addresses with `--voice` and `--ear`; both need a GPU. Making your own event on the earlier demo page does not work yet, because its table of old stories is not published.
+Search works without a key, through OpenAlex and Wikipedia. Set `TAVILY_API_KEY` to search the open web instead, and `MIRROR_KEY` if your model server asks for a key. For voice, start [`scripts/serve_voice.py`](scripts/serve_voice.py) and [`scripts/serve_ear.py`](scripts/serve_ear.py) and pass their addresses with `--voice` and `--ear`. The speaking voice needs a GPU; listening can run on the processor with `--device cpu`. Making your own event on the earlier demo page does not work yet, because its table of old stories is not published.
 
 **Use the world model in Python.**
 

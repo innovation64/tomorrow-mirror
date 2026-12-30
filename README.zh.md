@@ -120,7 +120,9 @@ python3 -m mirror ask "Will ... happen by 31 March 2027?" --closes 2027-03-31 --
 python3 scripts/serve_live.py --url http://127.0.0.1:8000/v1 --model MODEL    # 然后打开 http://127.0.0.1:8378
 ```
 
-搜索不用 key，查的是 OpenAlex 和维基百科；设置 `TAVILY_API_KEY` 可以改查整个网页。模型服务要 key 时设置 `MIRROR_KEY`。要语音，就先启动 [`scripts/serve_voice.py`](scripts/serve_voice.py) 和 [`scripts/serve_ear.py`](scripts/serve_ear.py)，再用 `--voice`、`--ear` 传入地址，两个都要显卡。之前那版演示里「自己写一件事」暂时跑不了，因为它用的故事表还没公开。
+演示里，模型和说话共用一张 80 GB 的卡。启动时加 `--engram-config '{"cpu_offload":true}' --gpu-memory-utilization 0.89 --max-num-seqs 32 --max-num-batched-tokens 4096 --max-model-len 24576`，把 41 GB 的查找表放在内存里。六个人同时玩时，走一步约 14 秒，两张卡约 9 秒；一个人玩时差别不大。
+
+搜索不用 key，查的是 OpenAlex 和维基百科；设置 `TAVILY_API_KEY` 可以改查整个网页。模型服务要 key 时设置 `MIRROR_KEY`。要语音，就先启动 [`scripts/serve_voice.py`](scripts/serve_voice.py) 和 [`scripts/serve_ear.py`](scripts/serve_ear.py)，再用 `--voice`、`--ear` 传入地址。说话要显卡，听写加 `--device cpu` 就能只用处理器。之前那版演示里「自己写一件事」暂时跑不了，因为它用的故事表还没公开。
 
 ## 镜子里的世界
 
