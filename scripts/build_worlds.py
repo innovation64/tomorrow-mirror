@@ -325,8 +325,9 @@ def retrace(a, q, state, told, days, step, seed, ways):
     ends = "outcome" in ways[0]
     check = lambda x: slip(q, x, between(days, step)[1], [w.get("yes") for w in ways])
     each = obj(chance={"type": "integer", "minimum": 0, "maximum": 99}, event=BOTH, **({"outcome": BOTH} if ends else {}), state=several(len(state), BOTH))
+    ending = lambda w: " Outcome: " + w["outcome"]["en"] + (" (reached)." if w["yes"] else " (fell short).") if ends else ""
     r = ask(a, CHANGE + (OWN_CHANGE if ends else ""), "\n".join(told + [f"The period from {days[step]} to {days[step + 1]} in the world without the change" + (f" (it ends {between(days, step)[1]} days after today):" if "ask" in q else ":")]
-                                 + [f"{i}. {w['label']['en']}. {w['event']['en']}{" Outcome: " + w["outcome"]["en"] + (" (reached)." if w["yes"] else " (fell short).") if ends else ""} Chance {round(100 * w['p'])}%. State at the end: "
+                                 + [f"{i}. {w['label']['en']}. {w['event']['en']}{ending(w)} Chance {round(100 * w['p'])}%. State at the end: "
                                     + "; ".join(v["en"] for v in w["state"]) for i, w in enumerate(ways, 1)]),
             obj(reach={"type": "string", "enum": ["none", "faint", "clear", "strong"]}, link=BOTH, ways=several(3, each)), seed, 0.5, check)
     if check(r):  # still wrong after every try: no effect is better than a false one
